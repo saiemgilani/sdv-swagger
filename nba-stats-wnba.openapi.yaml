@@ -3995,6 +3995,126 @@ paths:
       summary: GET /stats/gamerotation
       tags:
       - stats
+  /stats/gravityleaders:
+    get:
+      operationId: gravityleaders
+      parameters:
+      - description: ''
+        in: query
+        name: LeagueID
+        required: false
+        schema:
+          default: '10'
+          enum:
+          - '00'
+          - '01'
+          - '10'
+          - '15'
+          - '20'
+          type: string
+      - description: ''
+        in: query
+        name: Season
+        required: false
+        schema:
+          type: string
+      - description: ''
+        in: query
+        name: SeasonType
+        required: false
+        schema:
+          default: Regular Season
+          example: Regular Season
+          type: string
+      - description: ''
+        in: query
+        name: TeamID
+        required: false
+        schema:
+          default: '0'
+          example: '0'
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                properties:
+                  leaders:
+                    items:
+                      properties:
+                        AST:
+                          type: number
+                        AVGGRAVITYSCORE:
+                          type: number
+                        AVGOFFBALLINTERIORGRAVITYSCORE:
+                          type: number
+                        AVGOFFBALLPERIMETERGRAVITYSCORE:
+                          type: number
+                        AVGONBALLINTERIORGRAVITYSCORE:
+                          type: number
+                        AVGONBALLPERIMETERGRAVITYSCORE:
+                          type: number
+                        FIRSTNAME:
+                          type: string
+                        FRAMES:
+                          type: integer
+                        GAMESPLAYED:
+                          type: integer
+                        GRAVITYSCORE:
+                          type: number
+                        JERSEYNUM:
+                          type: string
+                        LASTNAME:
+                          type: string
+                        MINUTES:
+                          type: number
+                        OFFBALLINTERIORFRAMES:
+                          type: integer
+                        OFFBALLINTERIORGRAVITYSCORE:
+                          type: number
+                        OFFBALLPERIMETERFRAMES:
+                          type: integer
+                        OFFBALLPERIMETERGRAVITYSCORE:
+                          type: number
+                        ONBALLINTERIORFRAMES:
+                          type: integer
+                        ONBALLINTERIORGRAVITYSCORE:
+                          type: number
+                        ONBALLPERIMETERFRAMES:
+                          type: integer
+                        ONBALLPERIMETERGRAVITYSCORE:
+                          type: number
+                        PLAYERID:
+                          type: integer
+                        PTS:
+                          type: number
+                        REB:
+                          type: number
+                        TEAMABBREVIATION:
+                          type: string
+                        TEAMCITY:
+                          type: string
+                        TEAMID:
+                          type: integer
+                        TEAMNAME:
+                          type: string
+                      type: object
+                    type: array
+                  params:
+                    properties:
+                      leagueId:
+                        type: string
+                      seasonType:
+                        type: string
+                      seasonYear:
+                        type: string
+                    type: object
+                type: object
+          description: One list of row objects (no resultSets envelope).
+      summary: GET /stats/gravityleaders
+      tags:
+      - stats
   /stats/infographicfanduelplayer:
     get:
       operationId: infographicfanduelplayer
@@ -17103,6 +17223,190 @@ paths:
                   type: object
           description: stats.nba.com resultSets envelope.
       summary: GET /stats/shotchartlineupdetail
+      tags:
+      - stats
+  /stats/shotqualityleaders:
+    get:
+      operationId: shotqualityleaders
+      parameters:
+      - description: ''
+        in: query
+        name: LeagueID
+        required: false
+        schema:
+          default: '10'
+          enum:
+          - '00'
+          - '01'
+          - '10'
+          - '15'
+          - '20'
+          type: string
+      - description: ''
+        in: query
+        name: Season
+        required: false
+        schema:
+          type: string
+      - description: ''
+        in: query
+        name: SeasonType
+        required: false
+        schema:
+          default: Regular Season
+          example: Regular Season
+          type: string
+      - description: ''
+        in: query
+        name: TeamID
+        required: false
+        schema:
+          default: '0'
+          example: '0'
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                properties:
+                  params:
+                    properties:
+                      leagueId:
+                        type: string
+                      seasonType:
+                        type: string
+                      seasonYear:
+                        type: string
+                    type: object
+                  shots:
+                    items:
+                      properties:
+                        AVGDEFENDERBALLDISTANCE:
+                          type: number
+                        AVGDEFENDERBALLDISTANCE_RANK:
+                          type: integer
+                        AVGDEFENDERPRESSURESCORE:
+                          type: number
+                        AVGDEFENDERPRESSURESCORE_RANK:
+                          type: integer
+                        AVGDEFENSIVEHANDHEIGHT:
+                          type: number
+                        AVGDEFENSIVEHANDHEIGHT_RANK:
+                          type: integer
+                        AVGMADESHOTQUALITY:
+                          type: number
+                        AVGMADESHOTQUALITY2PT:
+                          type: number
+                        AVGMADESHOTQUALITY2PT_RANK:
+                          type: integer
+                        AVGMADESHOTQUALITY3PT:
+                          type: number
+                        AVGMADESHOTQUALITY3PT_RANK:
+                          type: integer
+                        AVGMADESHOTQUALITY_RANK:
+                          type: integer
+                        AVGMISSEDSHOTQUALITY:
+                          type: number
+                        AVGMISSEDSHOTQUALITY2PT:
+                          type: number
+                        AVGMISSEDSHOTQUALITY2PT_RANK:
+                          type: integer
+                        AVGMISSEDSHOTQUALITY3PT:
+                          type: number
+                        AVGMISSEDSHOTQUALITY3PT_RANK:
+                          type: integer
+                        AVGMISSEDSHOTQUALITY_RANK:
+                          type: integer
+                        AVGROTATIONDEGREES:
+                          type: number
+                        AVGROTATIONDEGREES_RANK:
+                          type: integer
+                        AVGSHOOTERSPEED:
+                          type: number
+                        AVGSHOOTERSPEED_RANK:
+                          type: integer
+                        AVGSHOTQUALITY:
+                          type: number
+                        AVGSHOTQUALITY2PT:
+                          type: number
+                        AVGSHOTQUALITY2PT_RANK:
+                          type: integer
+                        AVGSHOTQUALITY3PT:
+                          type: number
+                        AVGSHOTQUALITY3PT_RANK:
+                          type: integer
+                        AVGSHOTQUALITY_RANK:
+                          type: integer
+                        FG2A:
+                          type: integer
+                        FG2A_RANK:
+                          type: integer
+                        FG2M:
+                          type: integer
+                        FG2M_RANK:
+                          type: integer
+                        FG3A:
+                          type: integer
+                        FG3A_RANK:
+                          type: integer
+                        FG3M:
+                          type: integer
+                        FG3M_RANK:
+                          type: integer
+                        FG3PCT:
+                          type: number
+                        FG3PCTABOVEEXPECTED:
+                          type: number
+                        FG3PCTABOVEEXPECTED_RANK:
+                          type: integer
+                        FG3PCT_RANK:
+                          type: integer
+                        FGA:
+                          type: integer
+                        FGA_RANK:
+                          type: integer
+                        FGM:
+                          type: integer
+                        FGM_RANK:
+                          type: integer
+                        FGPCT:
+                          type: number
+                        FGPCTABOVEEXPECTED:
+                          type: number
+                        FGPCTABOVEEXPECTED_RANK:
+                          type: integer
+                        FGPCT_RANK:
+                          type: integer
+                        FIRSTNAME:
+                          type: string
+                        JERSEYNUM:
+                          type: string
+                        LASTNAME:
+                          type: string
+                        MINSHOTQUALITYONMAKE:
+                          type: number
+                        MINSHOTQUALITYONMAKE_RANK:
+                          type: integer
+                        PLAYERID:
+                          type: integer
+                        PLAYERNAME:
+                          type: string
+                        POSITION:
+                          type: string
+                        TEAMABBREVIATION:
+                          type: string
+                        TEAMCITY:
+                          type: string
+                        TEAMID:
+                          type: integer
+                        TEAMNAME:
+                          type: string
+                      type: object
+                    type: array
+                type: object
+          description: One list of row objects (no resultSets envelope).
+      summary: GET /stats/shotqualityleaders
       tags:
       - stats
   /stats/teamdashboardbyclutch:

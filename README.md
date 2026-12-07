@@ -100,6 +100,11 @@ uses concrete file-level CDN URLs with `application/json` response bodies (per-g
 `game_id` path parameter). Note: `stats.nba.com` TLS-fingerprint-blocks plain HTTP clients — the
 sdv-py runtime uses `curl_cffi` with `impersonate="chrome"`.
 
+The nba.com "Inside the Game" endpoints (`shotqualityleaders`, `gravityleaders`,
+`leverageleaders`, `zonedefenseteamleaders`, `handlescore`, `dunkscoreleaders`) return one list of
+row objects instead of `resultSets`; their 200 responses document that body as captured. History
+starts 2025-26 (`dunkscoreleaders` 2024-25); WNBA serves only shot quality and gravity (2025 on).
+
 | Spec | API host / scope | Source |
 |---|---|---|
 | `nba-stats.openapi.yaml` | `stats.nba.com` — unified spec covering NBA (`LeagueID=00`) + G-League (`20`) + Summer League (`15`) + WNBA (`stats.wnba.com`, `LeagueID=10`); 151 NBA-side + 115 WNBA-side wrappers | sdv-internal-refs `nba/tools/build.py` — live captures |
