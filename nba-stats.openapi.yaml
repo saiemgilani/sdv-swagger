@@ -4970,6 +4970,7 @@ paths:
         name: Season
         required: false
         schema:
+          example: 2024-25
           type: string
       - description: ''
         in: query
@@ -4978,6 +4979,24 @@ paths:
         schema:
           default: Regular Season
           example: Regular Season
+          type: string
+      - description: ''
+        in: query
+        name: PlayerID
+        required: false
+        schema:
+          type: string
+      - description: ''
+        in: query
+        name: TeamID
+        required: false
+        schema:
+          type: string
+      - description: ''
+        in: query
+        name: GameID
+        required: false
+        schema:
           type: string
       responses:
         '200':
@@ -5103,17 +5122,23 @@ paths:
                   params:
                     properties:
                       gameId:
-                        type: string
+                        type:
+                        - string
+                        - 'null'
                       leagueId:
                         type: string
                       playerId:
-                        type: string
+                        type:
+                        - string
+                        - 'null'
                       seasonType:
                         type: string
                       seasonYear:
                         type: string
                       teamId:
-                        type: string
+                        type:
+                        - string
+                        - 'null'
                     type: object
                 type: object
           description: One list of row objects (no resultSets envelope).
@@ -6060,7 +6085,9 @@ paths:
                         GRAVITYSCORE:
                           type: number
                         JERSEYNUM:
-                          type: string
+                          type:
+                          - string
+                          - 'null'
                         LASTNAME:
                           type: string
                         MINUTES:
@@ -6799,9 +6826,13 @@ paths:
                         istGroupRank:
                           type: integer
                         istKnockoutRank:
-                          type: integer
+                          type:
+                          - integer
+                          - 'null'
                         istWildcardGb:
-                          type: number
+                          type:
+                          - number
+                          - 'null'
                         istWildcardRank:
                           type: integer
                         losses:
@@ -33670,7 +33701,7 @@ paths:
         schema:
           default: defense
           example: defense
-          pattern: ^(defense)|(offense)$
+          pattern: ^(defense|offense)$
           type: string
       responses:
         '200':
