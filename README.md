@@ -101,8 +101,9 @@ uses concrete file-level CDN URLs with `application/json` response bodies (per-g
 sdv-py runtime uses `curl_cffi` with `impersonate="chrome"`.
 
 The nba.com "Inside the Game" endpoints (`shotqualityleaders`, `gravityleaders`,
-`leverageleaders`, `zonedefenseteamleaders`, `handlescore`, `dunkscoreleaders`) return one list of
-row objects instead of `resultSets`; their 200 responses document that body as captured. History
+`leverageleaders`, `zonedefenseteamleaders`, `handlescore`, `dunkscoreleaders`) return a JSON object
+whose one named array holds the rows (for example `shots`, `leaders` or `handleScores`) instead of
+`resultSets`; each 200 response names that array and documents the body as captured. History
 starts 2025-26 (`dunkscoreleaders` 2024-25); WNBA serves only shot quality and gravity (2025 on).
 
 | Spec | API host / scope | Source |
