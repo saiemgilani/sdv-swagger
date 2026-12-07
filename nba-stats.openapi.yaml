@@ -114,7 +114,7 @@ paths:
         schema:
           default: PerGame
           example: PerGame
-          pattern: ^(Totals)|(PerGame)$
+          pattern: ^((Totals)|(PerGame))$
           type: string
       - description: ''
         in: query
@@ -123,7 +123,7 @@ paths:
         schema:
           default: Team
           example: Team
-          pattern: ^(Player)|(Team)$
+          pattern: ^((Player)|(Team))$
           type: string
       - description: ''
         in: query
@@ -139,7 +139,7 @@ paths:
         schema:
           default: Regular Season
           example: Regular Season
-          pattern: ^(Regular Season)|(Pre Season)|(Playoffs)|(Pre-Season)$
+          pattern: ^((Regular Season)|(Pre Season)|(Playoffs)|(Pre-Season))$
           type: string
       responses:
         '200':
@@ -315,7 +315,7 @@ paths:
         schema:
           default: PerGame
           example: PerGame
-          pattern: ^(Totals)|(PerGame)$
+          pattern: ^((Totals)|(PerGame))$
           type: string
       - description: ''
         in: query
@@ -351,7 +351,7 @@ paths:
         schema:
           default: Regular Season
           example: Regular Season
-          pattern: ^(Regular Season)|(Pre Season)|(Playoffs)|(All Star)$
+          pattern: ^((Regular Season)|(Pre Season)|(Playoffs)|(All Star))$
           type: string
       - description: ''
         in: query
@@ -3446,7 +3446,7 @@ paths:
         schema:
           default: Regular Season
           example: Regular Season
-          pattern: ^(Regular Season)|(Pre Season)|(Playoffs)|(All Star)$
+          pattern: ^((Regular Season)|(Pre Season)|(Playoffs)|(All Star))$
           type: string
       responses:
         '200':
@@ -3631,7 +3631,7 @@ paths:
         schema:
           default: Regular Season
           example: Regular Season
-          pattern: ^(Regular Season)|(Pre Season)|(Playoffs)|(All Star)$
+          pattern: ^((Regular Season)|(Pre Season)|(Playoffs)|(All Star))$
           type: string
       - description: ''
         in: query
@@ -3732,7 +3732,7 @@ paths:
         schema:
           default: Regular Season
           example: Regular Season
-          pattern: ^(Regular Season)|(Pre Season)|(Playoffs)|(All Star)$
+          pattern: ^((Regular Season)|(Pre Season)|(Playoffs)|(All Star))$
           type: string
       - description: ''
         in: query
@@ -3927,7 +3927,7 @@ paths:
         schema:
           default: Regular Season
           example: Regular Season
-          pattern: ^(Regular Season)|(Pre Season)|(Playoffs)|(All Star)$
+          pattern: ^((Regular Season)|(Pre Season)|(Playoffs)|(All Star))$
           type: string
       - description: ''
         in: query
@@ -4007,7 +4007,7 @@ paths:
         schema:
           default: Season
           example: Season
-          pattern: ^(Season)|(Last 10)|(Yesterday)|(Finals)$
+          pattern: ^((Season)|(Last 10)|(Yesterday)|(Finals))$
           type: string
       - description: ''
         in: query
@@ -4030,7 +4030,7 @@ paths:
         schema:
           default: Team
           example: Team
-          pattern: ^(Player)|(Team)$
+          pattern: ^((Player)|(Team))$
           type: string
       - description: ''
         in: query
@@ -4039,7 +4039,7 @@ paths:
         schema:
           default: All Players
           example: All Players
-          pattern: ^(All Players)|(Rookies)$
+          pattern: ^((All Players)|(Rookies))$
           type: string
       - description: ''
         in: query
@@ -4054,7 +4054,7 @@ paths:
         schema:
           default: Regular Season
           example: Regular Season
-          pattern: ^(Regular Season)|(Pre Season)|(Playoffs)$
+          pattern: ^((Regular Season)|(Pre Season)|(Playoffs))$
           type: string
       responses:
         '200':
@@ -4689,7 +4689,7 @@ paths:
         name: SeasonYear
         required: true
         schema:
-          pattern: ^(\d{4}-\d{2})|(All Time)$
+          pattern: ^((\d{4}-\d{2})|(All Time))$
           type: string
       responses:
         '200':
@@ -4960,16 +4960,13 @@ paths:
           default: '00'
           enum:
           - '00'
-          - '01'
-          - '10'
-          - '15'
-          - '20'
           type: string
       - description: ''
         in: query
         name: Season
         required: false
         schema:
+          example: 2024-25
           type: string
       - description: ''
         in: query
@@ -4979,31 +4976,165 @@ paths:
           default: Regular Season
           example: Regular Season
           type: string
+      - description: ''
+        in: query
+        name: PlayerID
+        required: false
+        schema:
+          type: string
+      - description: ''
+        in: query
+        name: TeamID
+        required: false
+        schema:
+          type: string
+      - description: ''
+        in: query
+        name: GameID
+        required: false
+        schema:
+          type: string
       responses:
         '200':
           content:
             application/json:
               schema:
                 properties:
-                  resource:
-                    type: string
-                  resultSets:
+                  dunks:
                     items:
                       properties:
-                        headers:
-                          items:
-                            type: string
-                          type: array
-                        name:
+                        alleyOop:
+                          type: boolean
+                        ballDistanceTraveled:
+                          type: number
+                        ballReachBack:
+                          type: number
+                        ballSpeedThroughRim:
+                          type: number
+                        catchDistance:
+                          type: number
+                        catchingHand:
                           type: string
-                        rowSet:
-                          items:
-                            type: array
-                          type: array
+                        defensiveContestLevel:
+                          type: number
+                        defensiveContestSubscore:
+                          type: number
+                        dunk360:
+                          type: boolean
+                        dunkScore:
+                          type: number
+                        dunkingHand:
+                          type: string
+                        eventNum:
+                          type: integer
+                        firstName:
+                          type: string
+                        gameClockTime:
+                          type: string
+                        gameDate:
+                          type: string
+                        gameId:
+                          type: string
+                        hangTime:
+                          type: number
+                        jumpSubscore:
+                          type: number
+                        jumpingFoot:
+                          type: string
+                        lastName:
+                          type: string
+                        lateralCatchDistance:
+                          type: number
+                        matchup:
+                          type: string
+                        maxBallHeight:
+                          type: number
+                        passLength:
+                          type: number
+                        passReleasePoint:
+                          type: string
+                        passerFirstName:
+                          type: string
+                        passerId:
+                          type: integer
+                        passerLastName:
+                          type: string
+                        passerName:
+                          type: string
+                        period:
+                          type: integer
+                        playerId:
+                          type: integer
+                        playerLateralSpeed:
+                          type: number
+                        playerName:
+                          type: string
+                        playerRotation:
+                          type: number
+                        playerVertical:
+                          type: number
+                        possibleAttemptedCharge:
+                          type: boolean
+                        powerSubscore:
+                          type: number
+                        reverseDunk:
+                          type: boolean
+                        selfOop:
+                          type: boolean
+                        shooterFirstName:
+                          type: string
+                        shooterId:
+                          type: integer
+                        shooterLastName:
+                          type: string
+                        shooterName:
+                          type: string
+                        shotLength:
+                          type: number
+                        shotReleasePoint:
+                          type: string
+                        styleSubscore:
+                          type: number
+                        takeoffDistance:
+                          type: number
+                        teamAbbreviation:
+                          type: string
+                        teamCity:
+                          type: string
+                        teamId:
+                          type: integer
+                        teamName:
+                          type: string
+                        throughTheLegs:
+                          type: boolean
+                        tipIn:
+                          type: boolean
+                        totalBallAcceleration:
+                          type: number
+                        videoAvailable:
+                          type: boolean
                       type: object
                     type: array
+                  params:
+                    properties:
+                      gameId:
+                        type: 'null'
+                      leagueId:
+                        type: string
+                      playerId:
+                        type: 'null'
+                      seasonType:
+                        type: string
+                      seasonYear:
+                        type: string
+                      teamId:
+                        type: 'null'
+                    type: object
+                required:
+                - dunks
                 type: object
-          description: stats.nba.com resultSets envelope.
+          description: An object whose `dunks` array holds the rows (no resultSets
+            envelope).
       summary: GET /stats/dunkscoreleaders
       tags:
       - stats
@@ -5018,7 +5149,7 @@ paths:
         schema:
           default: N
           example: N
-          pattern: ^(Y)|(N)$
+          pattern: ^((Y)|(N))$
           type: string
       - description: ''
         in: query
@@ -5130,7 +5261,7 @@ paths:
         schema:
           default: Regular Season
           example: Regular Season
-          pattern: ^(Regular Season)|(Pre Season)|(Playoffs)|(All Star)$
+          pattern: ^((Regular Season)|(Pre Season)|(Playoffs)|(All Star))$
           type: string
       - description: ''
         in: query
@@ -5155,7 +5286,7 @@ paths:
         schema:
           default: N
           example: N
-          pattern: ^(Y)|(N)$
+          pattern: ^((Y)|(N))$
           type: string
       - description: ''
         in: query
@@ -5603,7 +5734,7 @@ paths:
         schema:
           default: Totals
           example: Totals
-          pattern: ^(Totals)|(PerGame)|(MinutesPer)|(Per48)|(Per40)|(Per36)|(PerMinute)|(PerPossession)|(PerPlay)|(Per100Possessions)|(Per100Plays)$
+          pattern: ^((Totals)|(PerGame)|(MinutesPer)|(Per48)|(Per40)|(Per36)|(PerMinute)|(PerPossession)|(PerPlay)|(Per100Possessions)|(Per100Plays))$
           type: string
       - description: ''
         in: query
@@ -5612,7 +5743,7 @@ paths:
         schema:
           default: Regular Season
           example: Playoffs
-          pattern: ^(Regular Season)|(Pre Season)|(Playoffs)|(All Star)$
+          pattern: ^((Regular Season)|(Pre Season)|(Playoffs)|(All Star))$
           type: string
       - description: ''
         in: query
@@ -5889,16 +6020,136 @@ paths:
           default: '00'
           enum:
           - '00'
-          - '01'
           - '10'
-          - '15'
-          - '20'
           type: string
       - description: ''
         in: query
         name: Season
         required: false
         schema:
+          example: 2025-26
+          type: string
+      - description: ''
+        in: query
+        name: SeasonType
+        required: false
+        schema:
+          default: Regular Season
+          example: Regular Season
+          type: string
+      - description: ''
+        in: query
+        name: TeamID
+        required: false
+        schema:
+          default: '0'
+          example: '0'
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                properties:
+                  leaders:
+                    items:
+                      properties:
+                        AST:
+                          type: number
+                        AVGGRAVITYSCORE:
+                          type: number
+                        AVGOFFBALLINTERIORGRAVITYSCORE:
+                          type: number
+                        AVGOFFBALLPERIMETERGRAVITYSCORE:
+                          type: number
+                        AVGONBALLINTERIORGRAVITYSCORE:
+                          type: number
+                        AVGONBALLPERIMETERGRAVITYSCORE:
+                          type: number
+                        FIRSTNAME:
+                          type: string
+                        FRAMES:
+                          type: integer
+                        GAMESPLAYED:
+                          type: integer
+                        GRAVITYSCORE:
+                          type: number
+                        JERSEYNUM:
+                          type:
+                          - string
+                          - 'null'
+                        LASTNAME:
+                          type: string
+                        MINUTES:
+                          type: number
+                        OFFBALLINTERIORFRAMES:
+                          type: integer
+                        OFFBALLINTERIORGRAVITYSCORE:
+                          type: number
+                        OFFBALLPERIMETERFRAMES:
+                          type: integer
+                        OFFBALLPERIMETERGRAVITYSCORE:
+                          type: number
+                        ONBALLINTERIORFRAMES:
+                          type: integer
+                        ONBALLINTERIORGRAVITYSCORE:
+                          type: number
+                        ONBALLPERIMETERFRAMES:
+                          type: integer
+                        ONBALLPERIMETERGRAVITYSCORE:
+                          type: number
+                        PLAYERID:
+                          type: integer
+                        PTS:
+                          type: number
+                        REB:
+                          type: number
+                        TEAMABBREVIATION:
+                          type: string
+                        TEAMCITY:
+                          type: string
+                        TEAMID:
+                          type: integer
+                        TEAMNAME:
+                          type: string
+                      type: object
+                    type: array
+                  params:
+                    properties:
+                      leagueId:
+                        type: string
+                      seasonType:
+                        type: string
+                      seasonYear:
+                        type: string
+                    type: object
+                required:
+                - leaders
+                type: object
+          description: An object whose `leaders` array holds the rows (no resultSets
+            envelope).
+      summary: GET /stats/gravityleaders
+      tags:
+      - stats
+  /stats/handlescore:
+    get:
+      operationId: handlescore
+      parameters:
+      - description: ''
+        in: query
+        name: LeagueID
+        required: false
+        schema:
+          default: '00'
+          enum:
+          - '00'
+          type: string
+      - description: ''
+        in: query
+        name: Season
+        required: false
+        schema:
+          example: 2025-26
           type: string
       - description: ''
         in: query
@@ -5914,26 +6165,124 @@ paths:
             application/json:
               schema:
                 properties:
-                  resource:
-                    type: string
-                  resultSets:
+                  handleScores:
                     items:
                       properties:
-                        headers:
-                          items:
-                            type: string
-                          type: array
-                        name:
+                        AVG_PRIMARY_DEFENDER_DISTANCE:
+                          type: number
+                        AWAY_TEAM_ABBREVIATION:
                           type: string
-                        rowSet:
-                          items:
-                            type: array
-                          type: array
+                        AWAY_TEAM_CITY:
+                          type: string
+                        AWAY_TEAM_ID:
+                          type: integer
+                        AWAY_TEAM_NAME:
+                          type: string
+                        BEHIND_BACK_COUNT:
+                          type: integer
+                        DEFENDER_ON_GROUND:
+                          type: boolean
+                        DRIBBLES:
+                          type: integer
+                        END_DISTANCE_TO_BASKET:
+                          type: number
+                        END_GAME_CLOCK:
+                          type: string
+                        GAME_DATE:
+                          type: string
+                        GAME_ID:
+                          type: string
+                        HANDLE_SCORE:
+                          type: number
+                        HAND_SWITCH_COUNT:
+                          type: integer
+                        HOME_TEAM_ABBREVIATION:
+                          type: string
+                        HOME_TEAM_CITY:
+                          type: string
+                        HOME_TEAM_ID:
+                          type: integer
+                        HOME_TEAM_NAME:
+                          type: string
+                        MAX_SPEED:
+                          type: number
+                        NET_DISTANCE_CHANGE:
+                          type: number
+                        PERIOD:
+                          type: integer
+                        PLAYER_ID:
+                          type: integer
+                        PLAYER_NAME:
+                          type: string
+                        POSSESSION:
+                          type: integer
+                        SPIN_COUNT:
+                          type: integer
+                        START_DISTANCE_TO_BASKET:
+                          type: number
+                        START_GAME_CLOCK:
+                          type: string
+                        TEAM_ABBREVIATION:
+                          type: string
+                        TEAM_CITY:
+                          type: string
+                        TEAM_ID:
+                          type: integer
+                        TEAM_NAME:
+                          type: string
+                        THROUGH_LEGS_COUNT:
+                          type: integer
+                        TOTAL_DISTANCE:
+                          type: number
+                        TOTAL_MANEUVERS:
+                          type: integer
+                        VIDEO_DATA:
+                          properties:
+                            DURATION:
+                              type: integer
+                            GUID:
+                              type: string
+                            LARGE_HLS_URL:
+                              type: string
+                            LARGE_THUMB:
+                              type: string
+                            LARGE_URL:
+                              type: string
+                            MED_HLS_URL:
+                              type: string
+                            MED_THUMB:
+                              type: string
+                            MED_URL:
+                              type: string
+                            PLAYLIST:
+                              type: string
+                            SCC:
+                              type: string
+                            SMALL_HLS_URL:
+                              type: string
+                            SMALL_THUMB:
+                              type: string
+                            SMALL_URL:
+                              type: string
+                            SRT:
+                              type: string
+                            VTT:
+                              type: string
+                          type: object
                       type: object
                     type: array
+                  leagueId:
+                    type: string
+                  seasonType:
+                    type: string
+                  seasonYear:
+                    type: string
+                required:
+                - handleScores
                 type: object
-          description: stats.nba.com resultSets envelope.
-      summary: GET /stats/gravityleaders
+          description: An object whose `handleScores` array holds the rows (no resultSets
+            envelope).
+      summary: GET /stats/handlescore
       tags:
       - stats
   /stats/homepageleaders:
@@ -5948,7 +6297,7 @@ paths:
         schema:
           default: Season
           example: Season
-          pattern: ^(Season)|(Last 10)|(Yesterday)|(Finals)$
+          pattern: ^((Season)|(Last 10)|(Yesterday)|(Finals))$
           type: string
       - description: ''
         in: query
@@ -5971,7 +6320,7 @@ paths:
         schema:
           default: Team
           example: Team
-          pattern: ^(Player)|(Team)$
+          pattern: ^((Player)|(Team))$
           type: string
       - description: ''
         in: query
@@ -5980,7 +6329,7 @@ paths:
         schema:
           default: All Players
           example: All Players
-          pattern: ^(All Players)|(Rookies)$
+          pattern: ^((All Players)|(Rookies))$
           type: string
       - description: ''
         in: query
@@ -5995,7 +6344,7 @@ paths:
         schema:
           default: Regular Season
           example: Regular Season
-          pattern: ^(Regular Season)|(Pre Season)|(Playoffs)$
+          pattern: ^((Regular Season)|(Pre Season)|(Playoffs))$
           type: string
       - description: ''
         in: query
@@ -6004,8 +6353,8 @@ paths:
         schema:
           default: Points
           example: Points
-          pattern: ^(Points)|(Rebounds)|(Assists)|(Defense)|(Clutch)|(Playmaking)|(Efficiency)|(Fast
-            Break)|(Scoring Breakdown)$
+          pattern: ^((Points)|(Rebounds)|(Assists)|(Defense)|(Clutch)|(Playmaking)|(Efficiency)|(Fast
+            Break)|(Scoring Breakdown))$
           type: string
       responses:
         '200':
@@ -6072,7 +6421,7 @@ paths:
         schema:
           default: Season
           example: Season
-          pattern: ^(Season)|(Last 10)|(Yesterday)|(Finals)$
+          pattern: ^((Season)|(Last 10)|(Yesterday)|(Finals))$
           type: string
       - description: ''
         in: query
@@ -6095,7 +6444,7 @@ paths:
         schema:
           default: Team
           example: Team
-          pattern: ^(Player)|(Team)$
+          pattern: ^((Player)|(Team))$
           type: string
       - description: ''
         in: query
@@ -6104,7 +6453,7 @@ paths:
         schema:
           default: All Players
           example: All Players
-          pattern: ^(All Players)|(Rookies)$
+          pattern: ^((All Players)|(Rookies))$
           type: string
       - description: ''
         in: query
@@ -6119,7 +6468,7 @@ paths:
         schema:
           default: Regular Season
           example: Regular Season
-          pattern: ^(Regular Season)|(Pre Season)|(Playoffs)$
+          pattern: ^((Regular Season)|(Pre Season)|(Playoffs))$
           type: string
       - description: ''
         in: query
@@ -6128,7 +6477,7 @@ paths:
         schema:
           default: Traditional
           example: Traditional
-          pattern: ^(Traditional)|(Advanced)|(Tracking)$
+          pattern: ^((Traditional)|(Advanced)|(Tracking))$
           type: string
       responses:
         '200':
@@ -6416,7 +6765,7 @@ paths:
         schema:
           default: group
           example: group
-          pattern: ^(group)|(wildcard)$
+          pattern: ^((group)|(wildcard))$
           type: string
       responses:
         '200':
@@ -6424,124 +6773,91 @@ paths:
             application/json:
               schema:
                 properties:
-                  resource:
+                  leagueId:
                     type: string
-                  resultSets:
+                  seasonYear:
+                    type: string
+                  teams:
                     items:
                       properties:
-                        headers:
-                          items:
-                            type: string
-                          type: array
-                        name:
+                        clinchIndicator:
                           type: string
-                        rowSet:
+                        clinchedIstGroup:
+                          type: integer
+                        clinchedIstKnockout:
+                          type: integer
+                        clinchedIstWildcard:
+                          type: integer
+                        conference:
+                          type: string
+                        diff:
+                          type: integer
+                        games:
                           items:
-                            type: array
+                            properties:
+                              gameId:
+                                type: string
+                              gameNumber:
+                                type: integer
+                              gameStatus:
+                                type: integer
+                              gameStatusText:
+                                type: string
+                              location:
+                                type: string
+                              opponentTeamAbbreviation:
+                                type: string
+                              outcome:
+                                type: string
+                            type: object
                           type: array
+                        istGroup:
+                          type: string
+                        istGroupGb:
+                          type: number
+                        istGroupRank:
+                          type: integer
+                        istKnockoutRank:
+                          type:
+                          - integer
+                          - 'null'
+                        istWildcardGb:
+                          type:
+                          - number
+                          - 'null'
+                        istWildcardRank:
+                          type: integer
+                        losses:
+                          type: integer
+                        oppPts:
+                          type: integer
+                        pct:
+                          type: number
+                        pts:
+                          type: integer
+                        teamAbbreviation:
+                          type: string
+                        teamCity:
+                          type: string
+                        teamId:
+                          type: integer
+                        teamName:
+                          type: string
+                        teamSlug:
+                          type: string
+                        wins:
+                          type: integer
                       type: object
                     type: array
+                  timeStampUtc:
+                    type: string
+                  unixTimeStamp:
+                    type: integer
+                required:
+                - teams
                 type: object
-                x-result-set-example:
-                  properties:
-                    clinchedistgroup:
-                      type: string
-                    clinchedistknockout:
-                      type: string
-                    clinchedistwildcard:
-                      type: string
-                    clinchindicator:
-                      type: string
-                    conference:
-                      type: string
-                    diff:
-                      type: string
-                    gameid1:
-                      type: string
-                    gameid2:
-                      type: string
-                    gameid3:
-                      type: string
-                    gameid4:
-                      type: string
-                    gamestatus1:
-                      type: string
-                    gamestatus2:
-                      type: string
-                    gamestatus3:
-                      type: string
-                    gamestatus4:
-                      type: string
-                    gamestatustext1:
-                      type: string
-                    gamestatustext2:
-                      type: string
-                    gamestatustext3:
-                      type: string
-                    gamestatustext4:
-                      type: string
-                    istgroup:
-                      type: string
-                    istgroupgb:
-                      type: string
-                    istgrouprank:
-                      type: string
-                    istknockoutrank:
-                      type: string
-                    istwildcardgb:
-                      type: string
-                    istwildcardrank:
-                      type: string
-                    leagueid:
-                      type: string
-                    location1:
-                      type: string
-                    location2:
-                      type: string
-                    location3:
-                      type: string
-                    location4:
-                      type: string
-                    losses:
-                      type: string
-                    opponentteamabbreviation1:
-                      type: string
-                    opponentteamabbreviation2:
-                      type: string
-                    opponentteamabbreviation3:
-                      type: string
-                    opponentteamabbreviation4:
-                      type: string
-                    opppts:
-                      type: string
-                    outcome1:
-                      type: string
-                    outcome2:
-                      type: string
-                    outcome3:
-                      type: string
-                    outcome4:
-                      type: string
-                    pct:
-                      type: number
-                    pts:
-                      type: string
-                    seasonyear:
-                      type: string
-                    teamabbreviation:
-                      type: string
-                    teamcity:
-                      type: string
-                    teamid:
-                      type: string
-                    teamname:
-                      type: string
-                    teamslug:
-                      type: string
-                    wins:
-                      type: string
-                  type: object
-          description: stats.nba.com resultSets envelope.
+          description: An object whose `teams` array holds the rows (no resultSets
+            envelope).
       summary: GET /stats/iststandings
       tags:
       - stats
@@ -6557,7 +6873,7 @@ paths:
         schema:
           default: Season
           example: Season
-          pattern: ^(Season)|(Last 10)|(Yesterday)|(Finals)$
+          pattern: ^((Season)|(Last 10)|(Yesterday)|(Finals))$
           type: string
       - description: ''
         in: query
@@ -6580,7 +6896,7 @@ paths:
         schema:
           default: Team
           example: Team
-          pattern: ^(Player)|(Team)$
+          pattern: ^((Player)|(Team))$
           type: string
       - description: ''
         in: query
@@ -6589,7 +6905,7 @@ paths:
         schema:
           default: All Players
           example: All Players
-          pattern: ^(All Players)|(Rookies)$
+          pattern: ^((All Players)|(Rookies))$
           type: string
       - description: ''
         in: query
@@ -6604,7 +6920,7 @@ paths:
         schema:
           default: Regular Season
           example: Regular Season
-          pattern: ^(Regular Season)|(Pre Season)|(Playoffs)$
+          pattern: ^((Regular Season)|(Pre Season)|(Playoffs))$
           type: string
       - description: ''
         in: query
@@ -6613,7 +6929,7 @@ paths:
         schema:
           default: PTS
           example: PTS
-          pattern: ^(PTS)|(REB)|(AST)|(FG_PCT)|(FT_PCT)|(FG3_PCT)|(STL)|(BLK)$
+          pattern: ^((PTS)|(REB)|(AST)|(FG_PCT)|(FT_PCT)|(FG3_PCT)|(STL)|(BLK))$
           type: string
       responses:
         '200':
@@ -6752,7 +7068,7 @@ paths:
         schema:
           default: Base
           example: Base
-          pattern: ^(Base)|(Advanced)|(Misc)|(Four Factors)|(Scoring)|(Opponent)|(Usage)|(Defense)$
+          pattern: ^((Base)|(Advanced)|(Misc)|(Four Factors)|(Scoring)|(Opponent)|(Usage)|(Defense))$
           type: string
       - description: ''
         in: query
@@ -6794,7 +7110,7 @@ paths:
         schema:
           default: N
           example: N
-          pattern: ^(Y)|(N)$
+          pattern: ^((Y)|(N))$
           type: string
       - description: ''
         in: query
@@ -6803,7 +7119,7 @@ paths:
         schema:
           default: Totals
           example: Totals
-          pattern: ^(Totals)|(PerGame)|(MinutesPer)|(Per48)|(Per40)|(Per36)|(PerMinute)|(PerPossession)|(PerPlay)|(Per100Possessions)|(Per100Plays)$
+          pattern: ^((Totals)|(PerGame)|(MinutesPer)|(Per48)|(Per40)|(Per36)|(PerMinute)|(PerPossession)|(PerPlay)|(Per100Possessions)|(Per100Plays))$
           type: string
       - description: ''
         in: query
@@ -6820,7 +7136,7 @@ paths:
         schema:
           default: N
           example: N
-          pattern: ^(Y)|(N)$
+          pattern: ^((Y)|(N))$
           type: string
       - description: ''
         in: query
@@ -6829,7 +7145,7 @@ paths:
         schema:
           default: N
           example: N
-          pattern: ^(Y)|(N)$
+          pattern: ^((Y)|(N))$
           type: string
       - description: ''
         in: query
@@ -6853,7 +7169,7 @@ paths:
         schema:
           default: Regular Season
           example: Regular Season
-          pattern: ^(Regular Season)|(Pre Season)|(Playoffs)|(All Star)$
+          pattern: ^((Regular Season)|(Pre Season)|(Playoffs)|(All Star))$
           type: string
       - description: ''
         in: query
@@ -7180,7 +7496,7 @@ paths:
         schema:
           default: Totals
           example: Totals
-          pattern: ^(Totals)|(PerGame)$
+          pattern: ^((Totals)|(PerGame))$
           type: string
       - description: ''
         in: query
@@ -7212,7 +7528,7 @@ paths:
         schema:
           default: Regular Season
           example: Regular Season
-          pattern: ^(Regular Season)|(Pre Season)|(Playoffs)|(All Star)$
+          pattern: ^((Regular Season)|(Pre Season)|(Playoffs)|(All Star))$
           type: string
       - description: ''
         in: query
@@ -7497,7 +7813,7 @@ paths:
         schema:
           default: Totals
           example: Totals
-          pattern: ^(Totals)|(PerGame)$
+          pattern: ^((Totals)|(PerGame))$
           type: string
       - description: ''
         in: query
@@ -7547,7 +7863,7 @@ paths:
         schema:
           default: Regular Season
           example: Regular Season
-          pattern: ^(Regular Season)|(Pre Season)|(Playoffs)|(All Star)$
+          pattern: ^((Regular Season)|(Pre Season)|(Playoffs)|(All Star))$
           type: string
       - description: ''
         in: query
@@ -7831,7 +8147,7 @@ paths:
         schema:
           default: Base
           example: Base
-          pattern: ^(Base)|(Advanced)|(Misc)|(Four Factors)|(Scoring)|(Opponent)|(Usage)|(Defense)$
+          pattern: ^((Base)|(Advanced)|(Misc)|(Four Factors)|(Scoring)|(Opponent)|(Usage)|(Defense))$
           type: string
       - description: ''
         in: query
@@ -7873,7 +8189,7 @@ paths:
         schema:
           default: N
           example: N
-          pattern: ^(Y)|(N)$
+          pattern: ^((Y)|(N))$
           type: string
       - description: ''
         in: query
@@ -7882,7 +8198,7 @@ paths:
         schema:
           default: Totals
           example: Totals
-          pattern: ^(Totals)|(PerGame)|(MinutesPer)|(Per48)|(Per40)|(Per36)|(PerMinute)|(PerPossession)|(PerPlay)|(Per100Possessions)|(Per100Plays)$
+          pattern: ^((Totals)|(PerGame)|(MinutesPer)|(Per48)|(Per40)|(Per36)|(PerMinute)|(PerPossession)|(PerPlay)|(Per100Possessions)|(Per100Plays))$
           type: string
       - description: ''
         in: query
@@ -7917,7 +8233,7 @@ paths:
         schema:
           default: N
           example: N
-          pattern: ^(Y)|(N)$
+          pattern: ^((Y)|(N))$
           type: string
       - description: ''
         in: query
@@ -7934,7 +8250,7 @@ paths:
         schema:
           default: N
           example: N
-          pattern: ^(Y)|(N)$
+          pattern: ^((Y)|(N))$
           type: string
       - description: ''
         in: query
@@ -7958,7 +8274,7 @@ paths:
         schema:
           default: Regular Season
           example: Regular Season
-          pattern: ^(Regular Season)|(Pre Season)|(Playoffs)|(All Star)$
+          pattern: ^((Regular Season)|(Pre Season)|(Playoffs)|(All Star))$
           type: string
       - description: ''
         in: query
@@ -8362,7 +8678,7 @@ paths:
         schema:
           default: Totals
           example: Totals
-          pattern: ^(Totals)|(PerGame)$
+          pattern: ^((Totals)|(PerGame))$
           type: string
       - description: ''
         in: query
@@ -8410,7 +8726,7 @@ paths:
         schema:
           default: Regular Season
           example: Regular Season
-          pattern: ^(Regular Season)|(Pre Season)|(Playoffs)|(All Star)$
+          pattern: ^((Regular Season)|(Pre Season)|(Playoffs)|(All Star))$
           type: string
       - description: ''
         in: query
@@ -8599,7 +8915,7 @@ paths:
         schema:
           default: By Zone
           example: By Zone
-          pattern: ^(5ft Range)|(8ft Range)|(By Zone)$
+          pattern: ^((5ft Range)|(8ft Range)|(By Zone))$
           type: string
       - description: ''
         in: query
@@ -8689,7 +9005,7 @@ paths:
         schema:
           default: Base
           example: Base
-          pattern: ^(Base)|(Opponent)$
+          pattern: ^((Base)|(Opponent))$
           type: string
       - description: ''
         in: query
@@ -8731,7 +9047,7 @@ paths:
         schema:
           default: N
           example: N
-          pattern: ^(Y)|(N)$
+          pattern: ^((Y)|(N))$
           type: string
       - description: ''
         in: query
@@ -8740,7 +9056,7 @@ paths:
         schema:
           default: Totals
           example: Totals
-          pattern: ^(Totals)|(PerGame)|(MinutesPer)|(Per48)|(Per40)|(Per36)|(PerMinute)|(PerPossession)|(PerPlay)|(Per100Possessions)|(Per100Plays)$
+          pattern: ^((Totals)|(PerGame)|(MinutesPer)|(Per48)|(Per40)|(Per36)|(PerMinute)|(PerPossession)|(PerPlay)|(Per100Possessions)|(Per100Plays))$
           type: string
       - description: ''
         in: query
@@ -8775,7 +9091,7 @@ paths:
         schema:
           default: N
           example: N
-          pattern: ^(Y)|(N)$
+          pattern: ^((Y)|(N))$
           type: string
       - description: ''
         in: query
@@ -8784,7 +9100,7 @@ paths:
         schema:
           default: N
           example: N
-          pattern: ^(Y)|(N)$
+          pattern: ^((Y)|(N))$
           type: string
       - description: ''
         in: query
@@ -8808,7 +9124,7 @@ paths:
         schema:
           default: Regular Season
           example: Regular Season
-          pattern: ^(Regular Season)|(Pre Season)|(Playoffs)|(All Star)$
+          pattern: ^((Regular Season)|(Pre Season)|(Playoffs)|(All Star))$
           type: string
       - description: ''
         in: query
@@ -9093,7 +9409,7 @@ paths:
         schema:
           default: Base
           example: Base
-          pattern: ^(Base)|(Advanced)|(Misc)|(Four Factors)|(Scoring)|(Opponent)|(Usage)|(Defense)$
+          pattern: ^((Base)|(Advanced)|(Misc)|(Four Factors)|(Scoring)|(Opponent)|(Usage)|(Defense))$
           type: string
       - description: ''
         in: query
@@ -9135,7 +9451,7 @@ paths:
         schema:
           default: N
           example: N
-          pattern: ^(Y)|(N)$
+          pattern: ^((Y)|(N))$
           type: string
       - description: ''
         in: query
@@ -9144,7 +9460,7 @@ paths:
         schema:
           default: Totals
           example: Totals
-          pattern: ^(Totals)|(PerGame)|(MinutesPer)|(Per48)|(Per40)|(Per36)|(PerMinute)|(PerPossession)|(PerPlay)|(Per100Possessions)|(Per100Plays)$
+          pattern: ^((Totals)|(PerGame)|(MinutesPer)|(Per48)|(Per40)|(Per36)|(PerMinute)|(PerPossession)|(PerPlay)|(Per100Possessions)|(Per100Plays))$
           type: string
       - description: ''
         in: query
@@ -9179,7 +9495,7 @@ paths:
         schema:
           default: N
           example: N
-          pattern: ^(Y)|(N)$
+          pattern: ^((Y)|(N))$
           type: string
       - description: ''
         in: query
@@ -9188,7 +9504,7 @@ paths:
         schema:
           default: N
           example: N
-          pattern: ^(Y)|(N)$
+          pattern: ^((Y)|(N))$
           type: string
       - description: ''
         in: query
@@ -9212,7 +9528,7 @@ paths:
         schema:
           default: Regular Season
           example: Regular Season
-          pattern: ^(Regular Season)|(Pre Season)|(Playoffs)|(All Star)$
+          pattern: ^((Regular Season)|(Pre Season)|(Playoffs)|(All Star))$
           type: string
       - description: ''
         in: query
@@ -9608,7 +9924,7 @@ paths:
         schema:
           default: Totals
           example: Totals
-          pattern: ^(Totals)|(PerGame)$
+          pattern: ^((Totals)|(PerGame))$
           type: string
       - description: ''
         in: query
@@ -9664,7 +9980,7 @@ paths:
         schema:
           default: Regular Season
           example: Regular Season
-          pattern: ^(Regular Season)|(Pre Season)|(Playoffs)|(All Star)$
+          pattern: ^((Regular Season)|(Pre Season)|(Playoffs)|(All Star))$
           type: string
       - description: ''
         in: query
@@ -9924,7 +10240,7 @@ paths:
         schema:
           default: PerGame
           example: PerGame
-          pattern: ^(Totals)|(PerGame)$
+          pattern: ^((Totals)|(PerGame))$
           type: string
       - description: ''
         in: query
@@ -9942,7 +10258,7 @@ paths:
         schema:
           default: Player
           example: Player
-          pattern: ^(Player)|(Team)$
+          pattern: ^((Player)|(Team))$
           type: string
       - description: ''
         in: query
@@ -9960,7 +10276,7 @@ paths:
         schema:
           default: Drives
           example: Drives
-          pattern: ^(SpeedDistance)|(Rebounding)|(Possessions)|(CatchShoot)|(PullUpShot)|(Defense)|(Drives)|(Passing)|(ElbowTouch)|(PostTouch)|(PaintTouch)|(Efficiency)$
+          pattern: ^((SpeedDistance)|(Rebounding)|(Possessions)|(CatchShoot)|(PullUpShot)|(Defense)|(Drives)|(Passing)|(ElbowTouch)|(PostTouch)|(PaintTouch)|(Efficiency))$
           type: string
       - description: ''
         in: query
@@ -9984,7 +10300,7 @@ paths:
         schema:
           default: Regular Season
           example: Regular Season
-          pattern: ^(Regular Season)|(Pre Season)|(Playoffs)|(All Star)$
+          pattern: ^((Regular Season)|(Pre Season)|(Playoffs)|(All Star))$
           type: string
       - description: ''
         in: query
@@ -10218,7 +10534,7 @@ paths:
         schema:
           default: PerGame
           example: PerGame
-          pattern: ^(Totals)|(PerGame)$
+          pattern: ^((Totals)|(PerGame))$
           type: string
       - description: ''
         in: query
@@ -10250,7 +10566,7 @@ paths:
         schema:
           default: Regular Season
           example: Regular Season
-          pattern: ^(Regular Season)|(Pre Season)|(Playoffs)|(All Star)$
+          pattern: ^((Regular Season)|(Pre Season)|(Playoffs)|(All Star))$
           type: string
       - description: ''
         in: query
@@ -10443,7 +10759,7 @@ paths:
         schema:
           default: Base
           example: Base
-          pattern: ^(Base)|(Advanced)|(Misc)|(Four Factors)|(Scoring)|(Opponent)|(Usage)|(Defense)$
+          pattern: ^((Base)|(Advanced)|(Misc)|(Four Factors)|(Scoring)|(Opponent)|(Usage)|(Defense))$
           type: string
       - description: ''
         in: query
@@ -10485,7 +10801,7 @@ paths:
         schema:
           default: N
           example: N
-          pattern: ^(Y)|(N)$
+          pattern: ^((Y)|(N))$
           type: string
       - description: ''
         in: query
@@ -10494,7 +10810,7 @@ paths:
         schema:
           default: Totals
           example: Totals
-          pattern: ^(Totals)|(PerGame)|(MinutesPer)|(Per48)|(Per40)|(Per36)|(PerMinute)|(PerPossession)|(PerPlay)|(Per100Possessions)|(Per100Plays)$
+          pattern: ^((Totals)|(PerGame)|(MinutesPer)|(Per48)|(Per40)|(Per36)|(PerMinute)|(PerPossession)|(PerPlay)|(Per100Possessions)|(Per100Plays))$
           type: string
       - description: ''
         in: query
@@ -10529,7 +10845,7 @@ paths:
         schema:
           default: N
           example: N
-          pattern: ^(Y)|(N)$
+          pattern: ^((Y)|(N))$
           type: string
       - description: ''
         in: query
@@ -10546,7 +10862,7 @@ paths:
         schema:
           default: N
           example: N
-          pattern: ^(Y)|(N)$
+          pattern: ^((Y)|(N))$
           type: string
       - description: ''
         in: query
@@ -10570,7 +10886,7 @@ paths:
         schema:
           default: Regular Season
           example: Regular Season
-          pattern: ^(Regular Season)|(Pre Season)|(Playoffs)|(All Star)$
+          pattern: ^((Regular Season)|(Pre Season)|(Playoffs)|(All Star))$
           type: string
       - description: ''
         in: query
@@ -10898,7 +11214,7 @@ paths:
         schema:
           default: Totals
           example: Totals
-          pattern: ^(Totals)|(PerGame)$
+          pattern: ^((Totals)|(PerGame))$
           type: string
       - description: ''
         in: query
@@ -10930,7 +11246,7 @@ paths:
         schema:
           default: Regular Season
           example: Regular Season
-          pattern: ^(Regular Season)|(Pre Season)|(Playoffs)|(All Star)$
+          pattern: ^((Regular Season)|(Pre Season)|(Playoffs)|(All Star))$
           type: string
       - description: ''
         in: query
@@ -11083,7 +11399,7 @@ paths:
         schema:
           default: By Zone
           example: By Zone
-          pattern: ^(5ft Range)|(8ft Range)|(By Zone)$
+          pattern: ^((5ft Range)|(8ft Range)|(By Zone))$
           type: string
       - description: ''
         in: query
@@ -11149,7 +11465,7 @@ paths:
         schema:
           default: Base
           example: Base
-          pattern: ^(Base)|(Opponent)$
+          pattern: ^((Base)|(Opponent))$
           type: string
       - description: ''
         in: query
@@ -11191,7 +11507,7 @@ paths:
         schema:
           default: N
           example: N
-          pattern: ^(Y)|(N)$
+          pattern: ^((Y)|(N))$
           type: string
       - description: ''
         in: query
@@ -11200,7 +11516,7 @@ paths:
         schema:
           default: Totals
           example: Totals
-          pattern: ^(Totals)|(PerGame)|(MinutesPer)|(Per48)|(Per40)|(Per36)|(PerMinute)|(PerPossession)|(PerPlay)|(Per100Possessions)|(Per100Plays)$
+          pattern: ^((Totals)|(PerGame)|(MinutesPer)|(Per48)|(Per40)|(Per36)|(PerMinute)|(PerPossession)|(PerPlay)|(Per100Possessions)|(Per100Plays))$
           type: string
       - description: ''
         in: query
@@ -11235,7 +11551,7 @@ paths:
         schema:
           default: N
           example: N
-          pattern: ^(Y)|(N)$
+          pattern: ^((Y)|(N))$
           type: string
       - description: ''
         in: query
@@ -11244,7 +11560,7 @@ paths:
         schema:
           default: N
           example: N
-          pattern: ^(Y)|(N)$
+          pattern: ^((Y)|(N))$
           type: string
       - description: ''
         in: query
@@ -11268,7 +11584,7 @@ paths:
         schema:
           default: Regular Season
           example: Regular Season
-          pattern: ^(Regular Season)|(Pre Season)|(Playoffs)|(All Star)$
+          pattern: ^((Regular Season)|(Pre Season)|(Playoffs)|(All Star))$
           type: string
       - description: ''
         in: query
@@ -11497,7 +11813,7 @@ paths:
         schema:
           default: Base
           example: Base
-          pattern: ^(Base)|(Advanced)|(Misc)|(Four Factors)|(Scoring)|(Opponent)|(Usage)|(Defense)$
+          pattern: ^((Base)|(Advanced)|(Misc)|(Four Factors)|(Scoring)|(Opponent)|(Usage)|(Defense))$
           type: string
       - description: ''
         in: query
@@ -11539,7 +11855,7 @@ paths:
         schema:
           default: N
           example: N
-          pattern: ^(Y)|(N)$
+          pattern: ^((Y)|(N))$
           type: string
       - description: ''
         in: query
@@ -11548,7 +11864,7 @@ paths:
         schema:
           default: Totals
           example: Totals
-          pattern: ^(Totals)|(PerGame)|(MinutesPer)|(Per48)|(Per40)|(Per36)|(PerMinute)|(PerPossession)|(PerPlay)|(Per100Possessions)|(Per100Plays)$
+          pattern: ^((Totals)|(PerGame)|(MinutesPer)|(Per48)|(Per40)|(Per36)|(PerMinute)|(PerPossession)|(PerPlay)|(Per100Possessions)|(Per100Plays))$
           type: string
       - description: ''
         in: query
@@ -11579,7 +11895,7 @@ paths:
         schema:
           default: N
           example: N
-          pattern: ^(Y)|(N)$
+          pattern: ^((Y)|(N))$
           type: string
       - description: ''
         in: query
@@ -11588,7 +11904,7 @@ paths:
         schema:
           default: N
           example: N
-          pattern: ^(Y)|(N)$
+          pattern: ^((Y)|(N))$
           type: string
       - description: ''
         in: query
@@ -11612,7 +11928,7 @@ paths:
         schema:
           default: Regular Season
           example: Regular Season
-          pattern: ^(Regular Season)|(Pre Season)|(Playoffs)|(All Star)$
+          pattern: ^((Regular Season)|(Pre Season)|(Playoffs)|(All Star))$
           type: string
       - description: ''
         in: query
@@ -12438,7 +12754,7 @@ paths:
         schema:
           default: T
           example: T
-          pattern: ^(P)|(T)$
+          pattern: ^((P)|(T))$
           type: string
       - description: ''
         in: query
@@ -12640,7 +12956,7 @@ paths:
         schema:
           default: ASC
           example: ASC
-          pattern: ^(ASC)|(DESC)$
+          pattern: ^((ASC)|(DESC))$
           type: string
       - description: ''
         in: query
@@ -12662,7 +12978,7 @@ paths:
         schema:
           default: T
           example: T
-          pattern: ^(P)|(T)$
+          pattern: ^((P)|(T))$
           type: string
       - description: ''
         in: query
@@ -12677,7 +12993,7 @@ paths:
         schema:
           default: Regular Season
           example: Regular Season
-          pattern: ^(Regular Season)|(Pre Season)|(Playoffs)|(All Star)|(All-Star)$
+          pattern: ^((Regular Season)|(Pre Season)|(Playoffs)|(All Star)|(All-Star))$
           type: string
       - description: ''
         in: query
@@ -12914,7 +13230,7 @@ paths:
         schema:
           default: Totals
           example: Totals
-          pattern: ^(Totals)|(PerGame)|(Per48)|(Per40)|(Per36)|(PerMinute)$
+          pattern: ^((Totals)|(PerGame)|(Per48)|(Per40)|(Per36)|(PerMinute))$
           type: string
       - description: ''
         in: query
@@ -12953,7 +13269,7 @@ paths:
         schema:
           default: Regular Season
           example: Regular Season
-          pattern: ^(Regular Season)|(Pre Season)|(Playoffs)|(All Star)$
+          pattern: ^((Regular Season)|(Pre Season)|(Playoffs)|(All Star))$
           type: string
       - description: ''
         in: query
@@ -13447,7 +13763,7 @@ paths:
         schema:
           default: Totals
           example: Totals
-          pattern: ^(Totals)|(PerGame)|(Per48)|(Per40)|(Per36)|(PerMinute)$
+          pattern: ^((Totals)|(PerGame)|(Per48)|(Per40)|(Per36)|(PerMinute))$
           type: string
       - description: ''
         in: query
@@ -13486,7 +13802,7 @@ paths:
         schema:
           default: Regular Season
           example: Regular Season
-          pattern: ^(Regular Season)|(Pre Season)|(Playoffs)|(All Star)$
+          pattern: ^((Regular Season)|(Pre Season)|(Playoffs)|(All Star))$
           type: string
       - description: ''
         in: query
@@ -13860,7 +14176,7 @@ paths:
         schema:
           default: Totals
           example: Totals
-          pattern: ^(Totals)|(PerGame)|(Per48)$
+          pattern: ^((Totals)|(PerGame)|(Per48))$
           type: string
       - description: ''
         in: query
@@ -13869,7 +14185,7 @@ paths:
         schema:
           default: S
           example: S
-          pattern: ^(RS)|(S)|(Rookies)$
+          pattern: ^((RS)|(S)|(Rookies))$
           type: string
       - description: ''
         in: query
@@ -13884,7 +14200,7 @@ paths:
         schema:
           default: Regular Season
           example: Regular Season
-          pattern: ^(Regular Season)|(Playoffs)|(All Star)|(Pre Season)$
+          pattern: ^((Regular Season)|(Playoffs)|(All Star)|(Pre Season))$
           type: string
       - description: ''
         in: query
@@ -14069,7 +14385,7 @@ paths:
         schema:
           default: Base
           example: Base
-          pattern: ^(Base)|(Advanced)|(Misc)|(Four Factors)|(Scoring)|(Opponent)|(Usage)|(Defense)$
+          pattern: ^((Base)|(Advanced)|(Misc)|(Four Factors)|(Scoring)|(Opponent)|(Usage)|(Defense))$
           type: string
       - description: ''
         in: query
@@ -14119,7 +14435,7 @@ paths:
         schema:
           default: N
           example: N
-          pattern: ^(Y)|(N)$
+          pattern: ^((Y)|(N))$
           type: string
       - description: ''
         in: query
@@ -14128,7 +14444,7 @@ paths:
         schema:
           default: Totals
           example: Totals
-          pattern: ^(Totals)|(PerGame)|(MinutesPer)|(Per48)|(Per40)|(Per36)|(PerMinute)|(PerPossession)|(PerPlay)|(Per100Possessions)|(Per100Plays)$
+          pattern: ^((Totals)|(PerGame)|(MinutesPer)|(Per48)|(Per40)|(Per36)|(PerMinute)|(PerPossession)|(PerPlay)|(Per100Possessions)|(Per100Plays))$
           type: string
       - description: ''
         in: query
@@ -14145,7 +14461,7 @@ paths:
         schema:
           default: N
           example: N
-          pattern: ^(Y)|(N)$
+          pattern: ^((Y)|(N))$
           type: string
       - description: ''
         in: query
@@ -14154,7 +14470,7 @@ paths:
         schema:
           default: N
           example: N
-          pattern: ^(Y)|(N)$
+          pattern: ^((Y)|(N))$
           type: string
       - description: ''
         in: query
@@ -14178,7 +14494,7 @@ paths:
         schema:
           default: Regular Season
           example: Regular Season
-          pattern: ^(Regular Season)|(Pre Season)|(Playoffs)|(All Star)$
+          pattern: ^((Regular Season)|(Pre Season)|(Playoffs)|(All Star))$
           type: string
       - description: ''
         in: query
@@ -14363,7 +14679,7 @@ paths:
         schema:
           default: Base
           example: Base
-          pattern: ^(Base)|(Advanced)|(Misc)|(Four Factors)|(Scoring)|(Opponent)|(Usage)|(Defense)$
+          pattern: ^((Base)|(Advanced)|(Misc)|(Four Factors)|(Scoring)|(Opponent)|(Usage)|(Defense))$
           type: string
       - description: ''
         in: query
@@ -14397,7 +14713,7 @@ paths:
         schema:
           default: N
           example: N
-          pattern: ^(Y)|(N)$
+          pattern: ^((Y)|(N))$
           type: string
       - description: ''
         in: query
@@ -14406,7 +14722,7 @@ paths:
         schema:
           default: Totals
           example: Totals
-          pattern: ^(Totals)|(PerGame)|(MinutesPer)|(Per48)|(Per40)|(Per36)|(PerMinute)|(PerPossession)|(PerPlay)|(Per100Possessions)|(Per100Plays)$
+          pattern: ^((Totals)|(PerGame)|(MinutesPer)|(Per48)|(Per40)|(Per36)|(PerMinute)|(PerPossession)|(PerPlay)|(Per100Possessions)|(Per100Plays))$
           type: string
       - description: ''
         in: query
@@ -14423,7 +14739,7 @@ paths:
         schema:
           default: N
           example: N
-          pattern: ^(Y)|(N)$
+          pattern: ^((Y)|(N))$
           type: string
       - description: ''
         in: query
@@ -14432,7 +14748,7 @@ paths:
         schema:
           default: N
           example: N
-          pattern: ^(Y)|(N)$
+          pattern: ^((Y)|(N))$
           type: string
       - description: ''
         in: query
@@ -14456,7 +14772,7 @@ paths:
         schema:
           default: Regular Season
           example: Regular Season
-          pattern: ^(Regular Season)|(Pre Season)|(Playoffs)|(All Star)$
+          pattern: ^((Regular Season)|(Pre Season)|(Playoffs)|(All Star))$
           type: string
       - description: ''
         in: query
@@ -14690,7 +15006,7 @@ paths:
         schema:
           default: Totals
           example: Totals
-          pattern: ^(Totals)|(PerGame)$
+          pattern: ^((Totals)|(PerGame))$
           type: string
       - description: ''
         in: query
@@ -14706,7 +15022,7 @@ paths:
         schema:
           default: Regular Season
           example: Regular Season
-          pattern: ^(Regular Season)|(Pre Season)|(Playoffs)|(Pre-Season)$
+          pattern: ^((Regular Season)|(Pre Season)|(Playoffs)|(Pre-Season))$
           type: string
       responses:
         '200':
@@ -14822,7 +15138,7 @@ paths:
         schema:
           default: Regular Season
           example: Regular Season
-          pattern: ^(Regular Season)|(Pre Season)$
+          pattern: ^((Regular Season)|(Pre Season))$
           type: string
       - description: ''
         in: query
@@ -15056,7 +15372,7 @@ paths:
         schema:
           default: Regular Season
           example: Regular Season
-          pattern: ^(Regular Season)|(Pre Season)$
+          pattern: ^((Regular Season)|(Pre Season))$
           type: string
       - description: ''
         in: query
@@ -15281,6 +15597,102 @@ paths:
       summary: GET /stats/leaguestandingsv3
       tags:
       - stats
+  /stats/leverageleaders:
+    get:
+      operationId: leverageleaders
+      parameters:
+      - description: ''
+        in: query
+        name: LeagueID
+        required: false
+        schema:
+          default: '00'
+          enum:
+          - '00'
+          type: string
+      - description: ''
+        in: query
+        name: Season
+        required: false
+        schema:
+          example: 2025-26
+          type: string
+      - description: ''
+        in: query
+        name: SeasonType
+        required: false
+        schema:
+          default: Regular Season
+          example: Regular Season
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                properties:
+                  leaders:
+                    items:
+                      properties:
+                        AST:
+                          type: number
+                        CREATION:
+                          type: number
+                        DEFENSE:
+                          type: number
+                        FIRSTNAME:
+                          type: string
+                        FULL:
+                          type: number
+                        GAMESPLAYED:
+                          type: integer
+                        LASTNAME:
+                          type: string
+                        MINUTES:
+                          type: number
+                        OFFENSE:
+                          type: number
+                        ONBALLDEF:
+                          type: number
+                        PLAYERID:
+                          type: integer
+                        PTS:
+                          type: number
+                        REB:
+                          type: number
+                        REBOUNDS:
+                          type: number
+                        SHOOTING:
+                          type: number
+                        TEAMABBREVIATION:
+                          type: string
+                        TEAMCITY:
+                          type: string
+                        TEAMID:
+                          type: integer
+                        TEAMNAME:
+                          type: string
+                        TURNOVERS:
+                          type: number
+                      type: object
+                    type: array
+                  params:
+                    properties:
+                      leagueId:
+                        type: string
+                      seasonType:
+                        type: string
+                      seasonYear:
+                        type: string
+                    type: object
+                required:
+                - leaders
+                type: object
+          description: An object whose `leaders` array holds the rows (no resultSets
+            envelope).
+      summary: GET /stats/leverageleaders
+      tags:
+      - stats
   /stats/matchupsrollup:
     get:
       operationId: matchupsrollup
@@ -15353,7 +15765,7 @@ paths:
         schema:
           default: Regular Season
           example: Regular Season
-          pattern: ^(Regular Season)|(Pre Season)|(Playoffs)|(Pre-Season)$
+          pattern: ^((Regular Season)|(Pre Season)|(Playoffs)|(Pre-Season))$
           type: string
       responses:
         '200':
@@ -15861,7 +16273,7 @@ paths:
         schema:
           default: Regular Season
           example: Regular Season
-          pattern: ^(Regular Season)|(Pre Season)|(Playoffs)|(All Star)$
+          pattern: ^((Regular Season)|(Pre Season)|(Playoffs)|(All Star))$
           type: string
       responses:
         '200':
@@ -15978,7 +16390,7 @@ paths:
         schema:
           default: Regular Season
           example: Regular Season
-          pattern: ^(Regular Season)|(Pre Season)|(Playoffs)|(All Star)$
+          pattern: ^((Regular Season)|(Pre Season)|(Playoffs)|(All Star))$
           type: string
       responses:
         '200':
@@ -16083,7 +16495,7 @@ paths:
         schema:
           default: Totals
           example: Totals
-          pattern: ^(Totals)|(PerGame)|(Per36)$
+          pattern: ^((Totals)|(PerGame)|(Per36))$
           type: string
       - description: ''
         in: query
@@ -16259,7 +16671,7 @@ paths:
         schema:
           default: Base
           example: Base
-          pattern: ^(Base)|(Advanced)|(Misc)|(Four Factors)|(Scoring)|(Opponent)|(Usage)|(Defense)$
+          pattern: ^((Base)|(Advanced)|(Misc)|(Four Factors)|(Scoring)|(Opponent)|(Usage)|(Defense))$
           type: string
       - description: ''
         in: query
@@ -16293,7 +16705,7 @@ paths:
         schema:
           default: N
           example: N
-          pattern: ^(Y)|(N)$
+          pattern: ^((Y)|(N))$
           type: string
       - description: ''
         in: query
@@ -16302,7 +16714,7 @@ paths:
         schema:
           default: Totals
           example: Totals
-          pattern: ^(Totals)|(PerGame)|(MinutesPer)|(Per48)|(Per40)|(Per36)|(PerMinute)|(PerPossession)|(PerPlay)|(Per100Possessions)|(Per100Plays)$
+          pattern: ^((Totals)|(PerGame)|(MinutesPer)|(Per48)|(Per40)|(Per36)|(PerMinute)|(PerPossession)|(PerPlay)|(Per100Possessions)|(Per100Plays))$
           type: string
       - description: ''
         in: query
@@ -16325,7 +16737,7 @@ paths:
         schema:
           default: N
           example: N
-          pattern: ^(Y)|(N)$
+          pattern: ^((Y)|(N))$
           type: string
       - description: ''
         in: query
@@ -16334,7 +16746,7 @@ paths:
         schema:
           default: N
           example: N
-          pattern: ^(Y)|(N)$
+          pattern: ^((Y)|(N))$
           type: string
       - description: ''
         in: query
@@ -16360,7 +16772,7 @@ paths:
         schema:
           default: Regular Season
           example: Regular Season
-          pattern: ^(Regular Season)|(Pre Season)|(Playoffs)$
+          pattern: ^((Regular Season)|(Pre Season)|(Playoffs))$
           type: string
       - description: ''
         in: query
@@ -16539,7 +16951,7 @@ paths:
         schema:
           default: Base
           example: Base
-          pattern: ^(Base)|(Advanced)|(Misc)|(Four Factors)|(Scoring)|(Opponent)|(Usage)$
+          pattern: ^((Base)|(Advanced)|(Misc)|(Four Factors)|(Scoring)|(Opponent)|(Usage))$
           type: string
       - description: ''
         in: query
@@ -16581,7 +16993,7 @@ paths:
         schema:
           default: N
           example: N
-          pattern: ^(Y)|(N)$
+          pattern: ^((Y)|(N))$
           type: string
       - description: ''
         in: query
@@ -16590,7 +17002,7 @@ paths:
         schema:
           default: Totals
           example: Totals
-          pattern: ^(Totals)|(PerGame)|(MinutesPer)|(Per48)|(Per40)|(Per36)|(PerMinute)|(PerPossession)|(PerPlay)|(Per100Possessions)|(Per100Plays)$
+          pattern: ^((Totals)|(PerGame)|(MinutesPer)|(Per48)|(Per40)|(Per36)|(PerMinute)|(PerPossession)|(PerPlay)|(Per100Possessions)|(Per100Plays))$
           type: string
       - description: ''
         in: query
@@ -16615,7 +17027,7 @@ paths:
         schema:
           default: N
           example: N
-          pattern: ^(Y)|(N)$
+          pattern: ^((Y)|(N))$
           type: string
       - description: ''
         in: query
@@ -16624,7 +17036,7 @@ paths:
         schema:
           default: N
           example: N
-          pattern: ^(Y)|(N)$
+          pattern: ^((Y)|(N))$
           type: string
       - description: ''
         in: query
@@ -16648,7 +17060,7 @@ paths:
         schema:
           default: Regular Season
           example: Regular Season
-          pattern: ^(Regular Season)|(Pre Season)|(Playoffs)$
+          pattern: ^((Regular Season)|(Pre Season)|(Playoffs))$
           type: string
       - description: ''
         in: query
@@ -16901,7 +17313,7 @@ paths:
         schema:
           default: Base
           example: Base
-          pattern: ^(Base)|(Advanced)|(Misc)|(Four Factors)|(Scoring)|(Opponent)|(Usage)$
+          pattern: ^((Base)|(Advanced)|(Misc)|(Four Factors)|(Scoring)|(Opponent)|(Usage))$
           type: string
       - description: ''
         in: query
@@ -16943,7 +17355,7 @@ paths:
         schema:
           default: N
           example: N
-          pattern: ^(Y)|(N)$
+          pattern: ^((Y)|(N))$
           type: string
       - description: ''
         in: query
@@ -16952,7 +17364,7 @@ paths:
         schema:
           default: Totals
           example: Totals
-          pattern: ^(Totals)|(PerGame)|(MinutesPer)|(Per48)|(Per40)|(Per36)|(PerMinute)|(PerPossession)|(PerPlay)|(Per100Possessions)|(Per100Plays)$
+          pattern: ^((Totals)|(PerGame)|(MinutesPer)|(Per48)|(Per40)|(Per36)|(PerMinute)|(PerPossession)|(PerPlay)|(Per100Possessions)|(Per100Plays))$
           type: string
       - description: ''
         in: query
@@ -16977,7 +17389,7 @@ paths:
         schema:
           default: N
           example: N
-          pattern: ^(Y)|(N)$
+          pattern: ^((Y)|(N))$
           type: string
       - description: ''
         in: query
@@ -16986,7 +17398,7 @@ paths:
         schema:
           default: N
           example: N
-          pattern: ^(Y)|(N)$
+          pattern: ^((Y)|(N))$
           type: string
       - description: ''
         in: query
@@ -17010,7 +17422,7 @@ paths:
         schema:
           default: Regular Season
           example: Regular Season
-          pattern: ^(Regular Season)|(Pre Season)|(Playoffs)$
+          pattern: ^((Regular Season)|(Pre Season)|(Playoffs))$
           type: string
       - description: ''
         in: query
@@ -17263,7 +17675,7 @@ paths:
         schema:
           default: Base
           example: Base
-          pattern: ^(Base)|(Advanced)|(Misc)|(Four Factors)|(Scoring)|(Opponent)|(Usage)$
+          pattern: ^((Base)|(Advanced)|(Misc)|(Four Factors)|(Scoring)|(Opponent)|(Usage))$
           type: string
       - description: ''
         in: query
@@ -17305,7 +17717,7 @@ paths:
         schema:
           default: N
           example: N
-          pattern: ^(Y)|(N)$
+          pattern: ^((Y)|(N))$
           type: string
       - description: ''
         in: query
@@ -17314,7 +17726,7 @@ paths:
         schema:
           default: Totals
           example: Totals
-          pattern: ^(Totals)|(PerGame)|(MinutesPer)|(Per48)|(Per40)|(Per36)|(PerMinute)|(PerPossession)|(PerPlay)|(Per100Possessions)|(Per100Plays)$
+          pattern: ^((Totals)|(PerGame)|(MinutesPer)|(Per48)|(Per40)|(Per36)|(PerMinute)|(PerPossession)|(PerPlay)|(Per100Possessions)|(Per100Plays))$
           type: string
       - description: ''
         in: query
@@ -17339,7 +17751,7 @@ paths:
         schema:
           default: N
           example: N
-          pattern: ^(Y)|(N)$
+          pattern: ^((Y)|(N))$
           type: string
       - description: ''
         in: query
@@ -17348,7 +17760,7 @@ paths:
         schema:
           default: N
           example: N
-          pattern: ^(Y)|(N)$
+          pattern: ^((Y)|(N))$
           type: string
       - description: ''
         in: query
@@ -17372,7 +17784,7 @@ paths:
         schema:
           default: Regular Season
           example: Regular Season
-          pattern: ^(Regular Season)|(Pre Season)|(Playoffs)$
+          pattern: ^((Regular Season)|(Pre Season)|(Playoffs))$
           type: string
       - description: ''
         in: query
@@ -17625,7 +18037,7 @@ paths:
         schema:
           default: Base
           example: Base
-          pattern: ^(Base)|(Advanced)|(Misc)|(Four Factors)|(Scoring)|(Opponent)|(Usage)$
+          pattern: ^((Base)|(Advanced)|(Misc)|(Four Factors)|(Scoring)|(Opponent)|(Usage))$
           type: string
       - description: ''
         in: query
@@ -17667,7 +18079,7 @@ paths:
         schema:
           default: N
           example: N
-          pattern: ^(Y)|(N)$
+          pattern: ^((Y)|(N))$
           type: string
       - description: ''
         in: query
@@ -17676,7 +18088,7 @@ paths:
         schema:
           default: Totals
           example: Totals
-          pattern: ^(Totals)|(PerGame)|(MinutesPer)|(Per48)|(Per40)|(Per36)|(PerMinute)|(PerPossession)|(PerPlay)|(Per100Possessions)|(Per100Plays)$
+          pattern: ^((Totals)|(PerGame)|(MinutesPer)|(Per48)|(Per40)|(Per36)|(PerMinute)|(PerPossession)|(PerPlay)|(Per100Possessions)|(Per100Plays))$
           type: string
       - description: ''
         in: query
@@ -17701,7 +18113,7 @@ paths:
         schema:
           default: N
           example: N
-          pattern: ^(Y)|(N)$
+          pattern: ^((Y)|(N))$
           type: string
       - description: ''
         in: query
@@ -17710,7 +18122,7 @@ paths:
         schema:
           default: N
           example: N
-          pattern: ^(Y)|(N)$
+          pattern: ^((Y)|(N))$
           type: string
       - description: ''
         in: query
@@ -17734,7 +18146,7 @@ paths:
         schema:
           default: Regular Season
           example: Regular Season
-          pattern: ^(Regular Season)|(Pre Season)|(Playoffs)$
+          pattern: ^((Regular Season)|(Pre Season)|(Playoffs))$
           type: string
       - description: ''
         in: query
@@ -18335,7 +18747,7 @@ paths:
         schema:
           default: Base
           example: Base
-          pattern: ^(Base)|(Advanced)|(Misc)|(Four Factors)|(Scoring)|(Opponent)|(Usage)$
+          pattern: ^((Base)|(Advanced)|(Misc)|(Four Factors)|(Scoring)|(Opponent)|(Usage))$
           type: string
       - description: ''
         in: query
@@ -18377,7 +18789,7 @@ paths:
         schema:
           default: N
           example: N
-          pattern: ^(Y)|(N)$
+          pattern: ^((Y)|(N))$
           type: string
       - description: ''
         in: query
@@ -18386,7 +18798,7 @@ paths:
         schema:
           default: Totals
           example: Totals
-          pattern: ^(Totals)|(PerGame)|(MinutesPer)|(Per48)|(Per40)|(Per36)|(PerMinute)|(PerPossession)|(PerPlay)|(Per100Possessions)|(Per100Plays)$
+          pattern: ^((Totals)|(PerGame)|(MinutesPer)|(Per48)|(Per40)|(Per36)|(PerMinute)|(PerPossession)|(PerPlay)|(Per100Possessions)|(Per100Plays))$
           type: string
       - description: ''
         in: query
@@ -18411,7 +18823,7 @@ paths:
         schema:
           default: N
           example: N
-          pattern: ^(Y)|(N)$
+          pattern: ^((Y)|(N))$
           type: string
       - description: ''
         in: query
@@ -18420,7 +18832,7 @@ paths:
         schema:
           default: N
           example: N
-          pattern: ^(Y)|(N)$
+          pattern: ^((Y)|(N))$
           type: string
       - description: ''
         in: query
@@ -18444,7 +18856,7 @@ paths:
         schema:
           default: Regular Season
           example: Regular Season
-          pattern: ^(Regular Season)|(Pre Season)|(Playoffs)$
+          pattern: ^((Regular Season)|(Pre Season)|(Playoffs))$
           type: string
       - description: ''
         in: query
@@ -18633,7 +19045,7 @@ paths:
         schema:
           default: Base
           example: Base
-          pattern: ^(Base)|(Advanced)|(Misc)|(Four Factors)|(Scoring)|(Opponent)|(Usage)$
+          pattern: ^((Base)|(Advanced)|(Misc)|(Four Factors)|(Scoring)|(Opponent)|(Usage))$
           type: string
       - description: ''
         in: query
@@ -18675,7 +19087,7 @@ paths:
         schema:
           default: N
           example: N
-          pattern: ^(Y)|(N)$
+          pattern: ^((Y)|(N))$
           type: string
       - description: ''
         in: query
@@ -18684,7 +19096,7 @@ paths:
         schema:
           default: Totals
           example: Totals
-          pattern: ^(Totals)|(PerGame)|(MinutesPer)|(Per48)|(Per40)|(Per36)|(PerMinute)|(PerPossession)|(PerPlay)|(Per100Possessions)|(Per100Plays)$
+          pattern: ^((Totals)|(PerGame)|(MinutesPer)|(Per48)|(Per40)|(Per36)|(PerMinute)|(PerPossession)|(PerPlay)|(Per100Possessions)|(Per100Plays))$
           type: string
       - description: ''
         in: query
@@ -18709,7 +19121,7 @@ paths:
         schema:
           default: N
           example: N
-          pattern: ^(Y)|(N)$
+          pattern: ^((Y)|(N))$
           type: string
       - description: ''
         in: query
@@ -18718,7 +19130,7 @@ paths:
         schema:
           default: N
           example: N
-          pattern: ^(Y)|(N)$
+          pattern: ^((Y)|(N))$
           type: string
       - description: ''
         in: query
@@ -18742,7 +19154,7 @@ paths:
         schema:
           default: Regular Season
           example: Regular Season
-          pattern: ^(Regular Season)|(Pre Season)|(Playoffs)$
+          pattern: ^((Regular Season)|(Pre Season)|(Playoffs))$
           type: string
       - description: ''
         in: query
@@ -18999,7 +19411,7 @@ paths:
         schema:
           default: Base
           example: Base
-          pattern: ^(Base)|(Advanced)|(Misc)|(Four Factors)|(Scoring)|(Opponent)|(Usage)$
+          pattern: ^((Base)|(Advanced)|(Misc)|(Four Factors)|(Scoring)|(Opponent)|(Usage))$
           type: string
       - description: ''
         in: query
@@ -19041,7 +19453,7 @@ paths:
         schema:
           default: N
           example: N
-          pattern: ^(Y)|(N)$
+          pattern: ^((Y)|(N))$
           type: string
       - description: ''
         in: query
@@ -19050,7 +19462,7 @@ paths:
         schema:
           default: Totals
           example: Totals
-          pattern: ^(Totals)|(PerGame)|(MinutesPer)|(Per48)|(Per40)|(Per36)|(PerMinute)|(PerPossession)|(PerPlay)|(Per100Possessions)|(Per100Plays)$
+          pattern: ^((Totals)|(PerGame)|(MinutesPer)|(Per48)|(Per40)|(Per36)|(PerMinute)|(PerPossession)|(PerPlay)|(Per100Possessions)|(Per100Plays))$
           type: string
       - description: ''
         in: query
@@ -19075,7 +19487,7 @@ paths:
         schema:
           default: N
           example: N
-          pattern: ^(Y)|(N)$
+          pattern: ^((Y)|(N))$
           type: string
       - description: ''
         in: query
@@ -19084,7 +19496,7 @@ paths:
         schema:
           default: N
           example: N
-          pattern: ^(Y)|(N)$
+          pattern: ^((Y)|(N))$
           type: string
       - description: ''
         in: query
@@ -19108,7 +19520,7 @@ paths:
         schema:
           default: Regular Season
           example: Regular Season
-          pattern: ^(Regular Season)|(Pre Season)|(Playoffs)$
+          pattern: ^((Regular Season)|(Pre Season)|(Playoffs))$
           type: string
       - description: ''
         in: query
@@ -19383,7 +19795,7 @@ paths:
         schema:
           default: Totals
           example: Totals
-          pattern: ^(Totals)|(PerGame)$
+          pattern: ^((Totals)|(PerGame))$
           type: string
       - description: ''
         in: query
@@ -19415,7 +19827,7 @@ paths:
         schema:
           default: Regular Season
           example: Regular Season
-          pattern: ^(Regular Season)|(Pre Season)|(Playoffs)|(All Star)$
+          pattern: ^((Regular Season)|(Pre Season)|(Playoffs)|(All Star))$
           type: string
       - description: ''
         in: query
@@ -19607,7 +20019,7 @@ paths:
         schema:
           default: Totals
           example: Totals
-          pattern: ^(Totals)|(PerGame)$
+          pattern: ^((Totals)|(PerGame))$
           type: string
       - description: ''
         in: query
@@ -19647,7 +20059,7 @@ paths:
         schema:
           default: Regular Season
           example: Regular Season
-          pattern: ^(Regular Season)|(Pre Season)|(Playoffs)|(All Star)$
+          pattern: ^((Regular Season)|(Pre Season)|(Playoffs)|(All Star))$
           type: string
       - description: ''
         in: query
@@ -19831,7 +20243,7 @@ paths:
         schema:
           default: Totals
           example: Totals
-          pattern: ^(Totals)|(PerGame)$
+          pattern: ^((Totals)|(PerGame))$
           type: string
       - description: ''
         in: query
@@ -19871,7 +20283,7 @@ paths:
         schema:
           default: Regular Season
           example: Regular Season
-          pattern: ^(Regular Season)|(Pre Season)|(Playoffs)|(All Star)$
+          pattern: ^((Regular Season)|(Pre Season)|(Playoffs)|(All Star))$
           type: string
       - description: ''
         in: query
@@ -20041,7 +20453,7 @@ paths:
         schema:
           default: Totals
           example: Totals
-          pattern: ^(Totals)|(PerGame)$
+          pattern: ^((Totals)|(PerGame))$
           type: string
       - description: ''
         in: query
@@ -20081,7 +20493,7 @@ paths:
         schema:
           default: Regular Season
           example: Regular Season
-          pattern: ^(Regular Season)|(Pre Season)|(Playoffs)|(All Star)$
+          pattern: ^((Regular Season)|(Pre Season)|(Playoffs)|(All Star))$
           type: string
       - description: ''
         in: query
@@ -20518,7 +20930,7 @@ paths:
         schema:
           default: Regular Season
           example: Regular Season
-          pattern: ^(Regular Season)|(Pre Season)|(Playoffs)|(All Star)$
+          pattern: ^((Regular Season)|(Pre Season)|(Playoffs)|(All Star))$
           type: string
       responses:
         '200':
@@ -20635,7 +21047,7 @@ paths:
         schema:
           default: Regular Season
           example: Regular Season
-          pattern: ^(Regular Season)|(Pre Season)|(Playoffs)|(All-Star)|(All Star)$
+          pattern: ^((Regular Season)|(Pre Season)|(Playoffs)|(All-Star)|(All Star))$
           type: string
       responses:
         '200':
@@ -22063,7 +22475,7 @@ paths:
         name: Season
         required: true
         schema:
-          pattern: ^(\d{4}-\d{2})|(ALL)$
+          pattern: ^((\d{4}-\d{2})|(ALL))$
           type: string
       - description: ''
         in: query
@@ -22072,7 +22484,7 @@ paths:
         schema:
           default: Regular Season
           example: Regular Season
-          pattern: ^(Regular Season)|(Pre Season)|(Playoffs)|(All-Star)|(All Star)$
+          pattern: ^((Regular Season)|(Pre Season)|(Playoffs)|(All-Star)|(All Star))$
           type: string
       responses:
         '200':
@@ -22155,7 +22567,7 @@ paths:
         schema:
           default: Totals
           example: Totals
-          pattern: ^(Totals)|(PerGame)|(Per36)$
+          pattern: ^((Totals)|(PerGame)|(Per36))$
           type: string
       - description: ''
         in: query
@@ -22316,7 +22728,7 @@ paths:
         schema:
           default: Base
           example: Base
-          pattern: ^(Base)|(Advanced)|(Misc)|(Four Factors)|(Scoring)|(Opponent)|(Usage)|(Defense)$
+          pattern: ^((Base)|(Advanced)|(Misc)|(Four Factors)|(Scoring)|(Opponent)|(Usage)|(Defense))$
           type: string
       - description: ''
         in: query
@@ -22350,7 +22762,7 @@ paths:
         schema:
           default: N
           example: N
-          pattern: ^(Y)|(N)$
+          pattern: ^((Y)|(N))$
           type: string
       - description: ''
         in: query
@@ -22359,7 +22771,7 @@ paths:
         schema:
           default: Totals
           example: Totals
-          pattern: ^(Totals)|(PerGame)|(MinutesPer)|(Per48)|(Per40)|(Per36)|(PerMinute)|(PerPossession)|(PerPlay)|(Per100Possessions)|(Per100Plays)$
+          pattern: ^((Totals)|(PerGame)|(MinutesPer)|(Per48)|(Per40)|(Per36)|(PerMinute)|(PerPossession)|(PerPlay)|(Per100Possessions)|(Per100Plays))$
           type: string
       - description: ''
         in: query
@@ -22384,7 +22796,7 @@ paths:
         schema:
           default: N
           example: N
-          pattern: ^(Y)|(N)$
+          pattern: ^((Y)|(N))$
           type: string
       - description: ''
         in: query
@@ -22393,7 +22805,7 @@ paths:
         schema:
           default: N
           example: N
-          pattern: ^(Y)|(N)$
+          pattern: ^((Y)|(N))$
           type: string
       - description: ''
         in: query
@@ -22417,7 +22829,7 @@ paths:
         schema:
           default: Regular Season
           example: Regular Season
-          pattern: ^(Regular Season)|(Pre Season)|(Playoffs)$
+          pattern: ^((Regular Season)|(Pre Season)|(Playoffs))$
           type: string
       - description: ''
         in: query
@@ -23560,7 +23972,7 @@ paths:
         schema:
           default: Regular Season
           example: Regular Season
-          pattern: ^(Regular Season)|(Pre Season)|(Playoffs)|(All Star)$
+          pattern: ^((Regular Season)|(Pre Season)|(Playoffs)|(All Star))$
           type: string
       - description: ''
         in: query
@@ -23896,7 +24308,7 @@ paths:
         schema:
           default: Regular Season
           example: Regular Season
-          pattern: ^(Regular Season)|(Pre Season)|(Playoffs)|(All Star)$
+          pattern: ^((Regular Season)|(Pre Season)|(Playoffs)|(All Star))$
           type: string
       - description: ''
         in: query
@@ -24007,6 +24419,191 @@ paths:
       summary: GET /stats/shotchartlineupdetail
       tags:
       - stats
+  /stats/shotqualityleaders:
+    get:
+      operationId: shotqualityleaders
+      parameters:
+      - description: ''
+        in: query
+        name: LeagueID
+        required: false
+        schema:
+          default: '00'
+          enum:
+          - '00'
+          - '10'
+          type: string
+      - description: ''
+        in: query
+        name: Season
+        required: false
+        schema:
+          example: 2025-26
+          type: string
+      - description: ''
+        in: query
+        name: SeasonType
+        required: false
+        schema:
+          default: Regular Season
+          example: Regular Season
+          type: string
+      - description: ''
+        in: query
+        name: TeamID
+        required: false
+        schema:
+          default: '0'
+          example: '0'
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                properties:
+                  params:
+                    properties:
+                      leagueId:
+                        type: string
+                      seasonType:
+                        type: string
+                      seasonYear:
+                        type: string
+                    type: object
+                  shots:
+                    items:
+                      properties:
+                        AVGDEFENDERBALLDISTANCE:
+                          type: number
+                        AVGDEFENDERBALLDISTANCE_RANK:
+                          type: integer
+                        AVGDEFENDERPRESSURESCORE:
+                          type: number
+                        AVGDEFENDERPRESSURESCORE_RANK:
+                          type: integer
+                        AVGDEFENSIVEHANDHEIGHT:
+                          type: number
+                        AVGDEFENSIVEHANDHEIGHT_RANK:
+                          type: integer
+                        AVGMADESHOTQUALITY:
+                          type: number
+                        AVGMADESHOTQUALITY2PT:
+                          type: number
+                        AVGMADESHOTQUALITY2PT_RANK:
+                          type: integer
+                        AVGMADESHOTQUALITY3PT:
+                          type: number
+                        AVGMADESHOTQUALITY3PT_RANK:
+                          type: integer
+                        AVGMADESHOTQUALITY_RANK:
+                          type: integer
+                        AVGMISSEDSHOTQUALITY:
+                          type: number
+                        AVGMISSEDSHOTQUALITY2PT:
+                          type: number
+                        AVGMISSEDSHOTQUALITY2PT_RANK:
+                          type: integer
+                        AVGMISSEDSHOTQUALITY3PT:
+                          type: number
+                        AVGMISSEDSHOTQUALITY3PT_RANK:
+                          type: integer
+                        AVGMISSEDSHOTQUALITY_RANK:
+                          type: integer
+                        AVGROTATIONDEGREES:
+                          type: number
+                        AVGROTATIONDEGREES_RANK:
+                          type: integer
+                        AVGSHOOTERSPEED:
+                          type: number
+                        AVGSHOOTERSPEED_RANK:
+                          type: integer
+                        AVGSHOTQUALITY:
+                          type: number
+                        AVGSHOTQUALITY2PT:
+                          type: number
+                        AVGSHOTQUALITY2PT_RANK:
+                          type: integer
+                        AVGSHOTQUALITY3PT:
+                          type: number
+                        AVGSHOTQUALITY3PT_RANK:
+                          type: integer
+                        AVGSHOTQUALITY_RANK:
+                          type: integer
+                        FG2A:
+                          type: integer
+                        FG2A_RANK:
+                          type: integer
+                        FG2M:
+                          type: integer
+                        FG2M_RANK:
+                          type: integer
+                        FG3A:
+                          type: integer
+                        FG3A_RANK:
+                          type: integer
+                        FG3M:
+                          type: integer
+                        FG3M_RANK:
+                          type: integer
+                        FG3PCT:
+                          type: number
+                        FG3PCTABOVEEXPECTED:
+                          type: number
+                        FG3PCTABOVEEXPECTED_RANK:
+                          type: integer
+                        FG3PCT_RANK:
+                          type: integer
+                        FGA:
+                          type: integer
+                        FGA_RANK:
+                          type: integer
+                        FGM:
+                          type: integer
+                        FGM_RANK:
+                          type: integer
+                        FGPCT:
+                          type: number
+                        FGPCTABOVEEXPECTED:
+                          type: number
+                        FGPCTABOVEEXPECTED_RANK:
+                          type: integer
+                        FGPCT_RANK:
+                          type: integer
+                        FIRSTNAME:
+                          type: string
+                        JERSEYNUM:
+                          type: string
+                        LASTNAME:
+                          type: string
+                        MINSHOTQUALITYONMAKE:
+                          type: number
+                        MINSHOTQUALITYONMAKE_RANK:
+                          type: integer
+                        PLAYERID:
+                          type: integer
+                        PLAYERNAME:
+                          type: string
+                        POSITION:
+                          type: string
+                        TEAMABBREVIATION:
+                          type: string
+                        TEAMCITY:
+                          type: string
+                        TEAMID:
+                          type: integer
+                        TEAMNAME:
+                          type: string
+                      type: object
+                    type: array
+                required:
+                - shots
+                type: object
+          description: An object whose `shots` array holds the rows (no resultSets
+            envelope).
+      summary: GET /stats/shotqualityleaders
+      tags:
+      - stats
   /stats/synergyplaytypes:
     get:
       operationId: synergyplaytypes
@@ -24032,7 +24629,7 @@ paths:
         schema:
           default: PerGame
           example: PerGame
-          pattern: ^(Totals)|(PerGame)$
+          pattern: ^((Totals)|(PerGame))$
           type: string
       - description: ''
         in: query
@@ -24049,7 +24646,7 @@ paths:
         schema:
           default: P
           example: P
-          pattern: ^(P)|(T)$
+          pattern: ^((P)|(T))$
           type: string
       - description: ''
         in: query
@@ -24058,14 +24655,14 @@ paths:
         schema:
           default: Regular Season
           example: Regular Season
-          pattern: ^(Regular Season)|(Pre Season)|(Playoffs)|(All Star)|(All-Star)$
+          pattern: ^((Regular Season)|(Pre Season)|(Playoffs)|(All Star)|(All-Star))$
           type: string
       - description: ''
         in: query
         name: SeasonYear
         required: true
         schema:
-          pattern: ^(\d{4}-\d{2})|(\d{4})$
+          pattern: ^((\d{4}-\d{2})|(\d{4}))$
           type: string
       - description: ''
         in: query
@@ -24237,7 +24834,7 @@ paths:
         schema:
           default: Base
           example: Base
-          pattern: ^(Base)|(Advanced)|(Misc)|(Four Factors)|(Scoring)|(Opponent)|(Usage)|(Defense)$
+          pattern: ^((Base)|(Advanced)|(Misc)|(Four Factors)|(Scoring)|(Opponent)|(Usage)|(Defense))$
           type: string
       - description: ''
         in: query
@@ -24271,7 +24868,7 @@ paths:
         schema:
           default: N
           example: N
-          pattern: ^(Y)|(N)$
+          pattern: ^((Y)|(N))$
           type: string
       - description: ''
         in: query
@@ -24280,7 +24877,7 @@ paths:
         schema:
           default: Totals
           example: Totals
-          pattern: ^(Totals)|(PerGame)|(MinutesPer)|(Per48)|(Per40)|(Per36)|(PerMinute)|(PerPossession)|(PerPlay)|(Per100Possessions)|(Per100Plays)$
+          pattern: ^((Totals)|(PerGame)|(MinutesPer)|(Per48)|(Per40)|(Per36)|(PerMinute)|(PerPossession)|(PerPlay)|(Per100Possessions)|(Per100Plays))$
           type: string
       - description: ''
         in: query
@@ -24337,7 +24934,7 @@ paths:
         schema:
           default: N
           example: N
-          pattern: ^(Y)|(N)$
+          pattern: ^((Y)|(N))$
           type: string
       - description: ''
         in: query
@@ -24346,7 +24943,7 @@ paths:
         schema:
           default: N
           example: N
-          pattern: ^(Y)|(N)$
+          pattern: ^((Y)|(N))$
           type: string
       - description: ''
         in: query
@@ -24372,7 +24969,7 @@ paths:
         schema:
           default: Regular Season
           example: Regular Season
-          pattern: ^(Regular Season)|(Pre Season)|(Playoffs)$
+          pattern: ^((Regular Season)|(Pre Season)|(Playoffs))$
           type: string
       - description: ''
         in: query
@@ -25265,7 +25862,7 @@ paths:
         schema:
           default: Base
           example: Base
-          pattern: ^(Base)|(Advanced)|(Misc)|(Four Factors)|(Scoring)|(Opponent)|(Usage)|(Defense)$
+          pattern: ^((Base)|(Advanced)|(Misc)|(Four Factors)|(Scoring)|(Opponent)|(Usage)|(Defense))$
           type: string
       - description: ''
         in: query
@@ -25307,7 +25904,7 @@ paths:
         schema:
           default: N
           example: N
-          pattern: ^(Y)|(N)$
+          pattern: ^((Y)|(N))$
           type: string
       - description: ''
         in: query
@@ -25316,7 +25913,7 @@ paths:
         schema:
           default: Totals
           example: Totals
-          pattern: ^(Totals)|(PerGame)|(MinutesPer)|(Per48)|(Per40)|(Per36)|(PerMinute)|(PerPossession)|(PerPlay)|(Per100Possessions)|(Per100Plays)$
+          pattern: ^((Totals)|(PerGame)|(MinutesPer)|(Per48)|(Per40)|(Per36)|(PerMinute)|(PerPossession)|(PerPlay)|(Per100Possessions)|(Per100Plays))$
           type: string
       - description: ''
         in: query
@@ -25333,7 +25930,7 @@ paths:
         schema:
           default: N
           example: N
-          pattern: ^(Y)|(N)$
+          pattern: ^((Y)|(N))$
           type: string
       - description: ''
         in: query
@@ -25342,7 +25939,7 @@ paths:
         schema:
           default: N
           example: N
-          pattern: ^(Y)|(N)$
+          pattern: ^((Y)|(N))$
           type: string
       - description: ''
         in: query
@@ -25366,7 +25963,7 @@ paths:
         schema:
           default: Regular Season
           example: Regular Season
-          pattern: ^(Regular Season)|(Pre Season)|(Playoffs)|(All Star)$
+          pattern: ^((Regular Season)|(Pre Season)|(Playoffs)|(All Star))$
           type: string
       - description: ''
         in: query
@@ -26271,7 +26868,7 @@ paths:
         schema:
           default: Base
           example: Base
-          pattern: ^(Base)|(Advanced)|(Misc)|(Four Factors)|(Scoring)|(Opponent)|(Usage)|(Defense)$
+          pattern: ^((Base)|(Advanced)|(Misc)|(Four Factors)|(Scoring)|(Opponent)|(Usage)|(Defense))$
           type: string
       - description: ''
         in: query
@@ -26313,7 +26910,7 @@ paths:
         schema:
           default: N
           example: N
-          pattern: ^(Y)|(N)$
+          pattern: ^((Y)|(N))$
           type: string
       - description: ''
         in: query
@@ -26322,7 +26919,7 @@ paths:
         schema:
           default: Totals
           example: Totals
-          pattern: ^(Totals)|(PerGame)|(MinutesPer)|(Per48)|(Per40)|(Per36)|(PerMinute)|(PerPossession)|(PerPlay)|(Per100Possessions)|(Per100Plays)$
+          pattern: ^((Totals)|(PerGame)|(MinutesPer)|(Per48)|(Per40)|(Per36)|(PerMinute)|(PerPossession)|(PerPlay)|(Per100Possessions)|(Per100Plays))$
           type: string
       - description: ''
         in: query
@@ -26339,7 +26936,7 @@ paths:
         schema:
           default: N
           example: N
-          pattern: ^(Y)|(N)$
+          pattern: ^((Y)|(N))$
           type: string
       - description: ''
         in: query
@@ -26348,7 +26945,7 @@ paths:
         schema:
           default: N
           example: N
-          pattern: ^(Y)|(N)$
+          pattern: ^((Y)|(N))$
           type: string
       - description: ''
         in: query
@@ -26372,7 +26969,7 @@ paths:
         schema:
           default: Regular Season
           example: Regular Season
-          pattern: ^(Regular Season)|(Pre Season)|(Playoffs)|(All Star)$
+          pattern: ^((Regular Season)|(Pre Season)|(Playoffs)|(All Star))$
           type: string
       - description: ''
         in: query
@@ -27250,7 +27847,7 @@ paths:
         schema:
           default: Base
           example: Base
-          pattern: ^(Base)|(Advanced)|(Misc)|(Four Factors)|(Scoring)|(Opponent)|(Usage)|(Defense)$
+          pattern: ^((Base)|(Advanced)|(Misc)|(Four Factors)|(Scoring)|(Opponent)|(Usage)|(Defense))$
           type: string
       - description: ''
         in: query
@@ -27292,7 +27889,7 @@ paths:
         schema:
           default: N
           example: N
-          pattern: ^(Y)|(N)$
+          pattern: ^((Y)|(N))$
           type: string
       - description: ''
         in: query
@@ -27301,7 +27898,7 @@ paths:
         schema:
           default: Totals
           example: Totals
-          pattern: ^(Totals)|(PerGame)|(MinutesPer)|(Per48)|(Per40)|(Per36)|(PerMinute)|(PerPossession)|(PerPlay)|(Per100Possessions)|(Per100Plays)$
+          pattern: ^((Totals)|(PerGame)|(MinutesPer)|(Per48)|(Per40)|(Per36)|(PerMinute)|(PerPossession)|(PerPlay)|(Per100Possessions)|(Per100Plays))$
           type: string
       - description: ''
         in: query
@@ -27318,7 +27915,7 @@ paths:
         schema:
           default: N
           example: N
-          pattern: ^(Y)|(N)$
+          pattern: ^((Y)|(N))$
           type: string
       - description: ''
         in: query
@@ -27327,7 +27924,7 @@ paths:
         schema:
           default: N
           example: N
-          pattern: ^(Y)|(N)$
+          pattern: ^((Y)|(N))$
           type: string
       - description: ''
         in: query
@@ -27351,7 +27948,7 @@ paths:
         schema:
           default: Regular Season
           example: Regular Season
-          pattern: ^(Regular Season)|(Pre Season)|(Playoffs)|(All Star)$
+          pattern: ^((Regular Season)|(Pre Season)|(Playoffs)|(All Star))$
           type: string
       - description: ''
         in: query
@@ -27616,7 +28213,7 @@ paths:
         schema:
           default: Totals
           example: Totals
-          pattern: ^(Totals)|(PerGame)$
+          pattern: ^((Totals)|(PerGame))$
           type: string
       - description: ''
         in: query
@@ -27640,7 +28237,7 @@ paths:
         schema:
           default: Regular Season
           example: Regular Season
-          pattern: ^(Regular Season)|(Pre Season)|(Playoffs)|(All Star)$
+          pattern: ^((Regular Season)|(Pre Season)|(Playoffs)|(All Star))$
           type: string
       - description: ''
         in: query
@@ -27826,7 +28423,7 @@ paths:
         schema:
           default: Totals
           example: Totals
-          pattern: ^(Totals)|(PerGame)$
+          pattern: ^((Totals)|(PerGame))$
           type: string
       - description: ''
         in: query
@@ -27858,7 +28455,7 @@ paths:
         schema:
           default: Regular Season
           example: Regular Season
-          pattern: ^(Regular Season)|(Pre Season)|(Playoffs)|(All Star)$
+          pattern: ^((Regular Season)|(Pre Season)|(Playoffs)|(All Star))$
           type: string
       - description: ''
         in: query
@@ -28042,7 +28639,7 @@ paths:
         schema:
           default: Totals
           example: Totals
-          pattern: ^(Totals)|(PerGame)$
+          pattern: ^((Totals)|(PerGame))$
           type: string
       - description: ''
         in: query
@@ -28074,7 +28671,7 @@ paths:
         schema:
           default: Regular Season
           example: Regular Season
-          pattern: ^(Regular Season)|(Pre Season)|(Playoffs)|(All Star)$
+          pattern: ^((Regular Season)|(Pre Season)|(Playoffs)|(All Star))$
           type: string
       - description: ''
         in: query
@@ -28402,7 +28999,7 @@ paths:
         schema:
           default: Regular Season
           example: Regular Season
-          pattern: ^(Regular Season)|(Pre Season)|(Playoffs)|(All-Star)|(All Star)|(Preseason)$
+          pattern: ^((Regular Season)|(Pre Season)|(Playoffs)|(All-Star)|(All Star)|(Preseason))$
           type: string
       - description: ''
         in: query
@@ -30646,7 +31243,7 @@ paths:
         schema:
           default: Base
           example: Base
-          pattern: ^(Base)|(Advanced)|(Misc)|(Four Factors)|(Scoring)|(Opponent)|(Usage)|(Defense)$
+          pattern: ^((Base)|(Advanced)|(Misc)|(Four Factors)|(Scoring)|(Opponent)|(Usage)|(Defense))$
           type: string
       - description: ''
         in: query
@@ -30688,7 +31285,7 @@ paths:
         schema:
           default: N
           example: N
-          pattern: ^(Y)|(N)$
+          pattern: ^((Y)|(N))$
           type: string
       - description: ''
         in: query
@@ -30697,7 +31294,7 @@ paths:
         schema:
           default: Totals
           example: Totals
-          pattern: ^(Totals)|(PerGame)|(MinutesPer)|(Per48)|(Per40)|(Per36)|(PerMinute)|(PerPossession)|(PerPlay)|(Per100Possessions)|(Per100Plays)$
+          pattern: ^((Totals)|(PerGame)|(MinutesPer)|(Per48)|(Per40)|(Per36)|(PerMinute)|(PerPossession)|(PerPlay)|(Per100Possessions)|(Per100Plays))$
           type: string
       - description: ''
         in: query
@@ -30714,7 +31311,7 @@ paths:
         schema:
           default: N
           example: N
-          pattern: ^(Y)|(N)$
+          pattern: ^((Y)|(N))$
           type: string
       - description: ''
         in: query
@@ -30723,7 +31320,7 @@ paths:
         schema:
           default: N
           example: N
-          pattern: ^(Y)|(N)$
+          pattern: ^((Y)|(N))$
           type: string
       - description: ''
         in: query
@@ -30747,7 +31344,7 @@ paths:
         schema:
           default: Regular Season
           example: Regular Season
-          pattern: ^(Regular Season)|(Pre Season)|(Playoffs)|(All Star)$
+          pattern: ^((Regular Season)|(Pre Season)|(Playoffs)|(All Star))$
           type: string
       - description: ''
         in: query
@@ -31012,7 +31609,7 @@ paths:
         schema:
           default: Base
           example: Base
-          pattern: ^(Base)|(Advanced)|(Misc)|(Four Factors)|(Scoring)|(Opponent)|(Usage)|(Defense)$
+          pattern: ^((Base)|(Advanced)|(Misc)|(Four Factors)|(Scoring)|(Opponent)|(Usage)|(Defense))$
           type: string
       - description: ''
         in: query
@@ -31046,7 +31643,7 @@ paths:
         schema:
           default: N
           example: N
-          pattern: ^(Y)|(N)$
+          pattern: ^((Y)|(N))$
           type: string
       - description: ''
         in: query
@@ -31055,7 +31652,7 @@ paths:
         schema:
           default: Totals
           example: Totals
-          pattern: ^(Totals)|(PerGame)|(MinutesPer)|(Per48)|(Per40)|(Per36)|(PerMinute)|(PerPossession)|(PerPlay)|(Per100Possessions)|(Per100Plays)$
+          pattern: ^((Totals)|(PerGame)|(MinutesPer)|(Per48)|(Per40)|(Per36)|(PerMinute)|(PerPossession)|(PerPlay)|(Per100Possessions)|(Per100Plays))$
           type: string
       - description: ''
         in: query
@@ -31072,7 +31669,7 @@ paths:
         schema:
           default: N
           example: N
-          pattern: ^(Y)|(N)$
+          pattern: ^((Y)|(N))$
           type: string
       - description: ''
         in: query
@@ -31081,7 +31678,7 @@ paths:
         schema:
           default: N
           example: N
-          pattern: ^(Y)|(N)$
+          pattern: ^((Y)|(N))$
           type: string
       - description: ''
         in: query
@@ -31105,7 +31702,7 @@ paths:
         schema:
           default: Regular Season
           example: Regular Season
-          pattern: ^(Regular Season)|(Pre Season)|(Playoffs)|(All Star)$
+          pattern: ^((Regular Season)|(Pre Season)|(Playoffs)|(All Star))$
           type: string
       - description: ''
         in: query
@@ -31348,7 +31945,7 @@ paths:
         schema:
           default: Base
           example: Base
-          pattern: ^(Base)|(Advanced)|(Misc)|(Four Factors)|(Scoring)|(Opponent)|(Usage)|(Defense)$
+          pattern: ^((Base)|(Advanced)|(Misc)|(Four Factors)|(Scoring)|(Opponent)|(Usage)|(Defense))$
           type: string
       - description: ''
         in: query
@@ -31382,7 +31979,7 @@ paths:
         schema:
           default: N
           example: N
-          pattern: ^(Y)|(N)$
+          pattern: ^((Y)|(N))$
           type: string
       - description: ''
         in: query
@@ -31391,7 +31988,7 @@ paths:
         schema:
           default: Totals
           example: Totals
-          pattern: ^(Totals)|(PerGame)|(MinutesPer)|(Per48)|(Per40)|(Per36)|(PerMinute)|(PerPossession)|(PerPlay)|(Per100Possessions)|(Per100Plays)$
+          pattern: ^((Totals)|(PerGame)|(MinutesPer)|(Per48)|(Per40)|(Per36)|(PerMinute)|(PerPossession)|(PerPlay)|(Per100Possessions)|(Per100Plays))$
           type: string
       - description: ''
         in: query
@@ -31408,7 +32005,7 @@ paths:
         schema:
           default: N
           example: N
-          pattern: ^(Y)|(N)$
+          pattern: ^((Y)|(N))$
           type: string
       - description: ''
         in: query
@@ -31417,7 +32014,7 @@ paths:
         schema:
           default: N
           example: N
-          pattern: ^(Y)|(N)$
+          pattern: ^((Y)|(N))$
           type: string
       - description: ''
         in: query
@@ -31441,7 +32038,7 @@ paths:
         schema:
           default: Regular Season
           example: Regular Season
-          pattern: ^(Regular Season)|(Pre Season)|(Playoffs)|(All Star)$
+          pattern: ^((Regular Season)|(Pre Season)|(Playoffs)|(All Star))$
           type: string
       - description: ''
         in: query
@@ -31680,7 +32277,7 @@ paths:
         schema:
           default: Base
           example: Base
-          pattern: ^(Base)|(Advanced)|(Misc)|(Four Factors)|(Scoring)|(Opponent)|(Usage)|(Defense)$
+          pattern: ^((Base)|(Advanced)|(Misc)|(Four Factors)|(Scoring)|(Opponent)|(Usage)|(Defense))$
           type: string
       - description: ''
         in: query
@@ -31714,7 +32311,7 @@ paths:
         schema:
           default: N
           example: N
-          pattern: ^(Y)|(N)$
+          pattern: ^((Y)|(N))$
           type: string
       - description: ''
         in: query
@@ -31723,7 +32320,7 @@ paths:
         schema:
           default: Totals
           example: Totals
-          pattern: ^(Totals)|(PerGame)|(MinutesPer)|(Per48)|(Per40)|(Per36)|(PerMinute)|(PerPossession)|(PerPlay)|(Per100Possessions)|(Per100Plays)$
+          pattern: ^((Totals)|(PerGame)|(MinutesPer)|(Per48)|(Per40)|(Per36)|(PerMinute)|(PerPossession)|(PerPlay)|(Per100Possessions)|(Per100Plays))$
           type: string
       - description: ''
         in: query
@@ -31748,7 +32345,7 @@ paths:
         schema:
           default: N
           example: N
-          pattern: ^(Y)|(N)$
+          pattern: ^((Y)|(N))$
           type: string
       - description: ''
         in: query
@@ -31757,7 +32354,7 @@ paths:
         schema:
           default: N
           example: N
-          pattern: ^(Y)|(N)$
+          pattern: ^((Y)|(N))$
           type: string
       - description: ''
         in: query
@@ -31781,7 +32378,7 @@ paths:
         schema:
           default: Regular Season
           example: Regular Season
-          pattern: ^(Regular Season)|(Pre Season)|(Playoffs)$
+          pattern: ^((Regular Season)|(Pre Season)|(Playoffs))$
           type: string
       - description: ''
         in: query
@@ -32001,7 +32598,7 @@ paths:
         schema:
           default: Totals
           example: Totals
-          pattern: ^(Totals)|(PerGame)$
+          pattern: ^((Totals)|(PerGame))$
           type: string
       - description: ''
         in: query
@@ -32010,7 +32607,7 @@ paths:
         schema:
           default: Regular Season
           example: Regular Season
-          pattern: ^(Regular Season)|(Pre Season)|(Playoffs)|(All Star)$
+          pattern: ^((Regular Season)|(Pre Season)|(Playoffs)|(All Star))$
           type: string
       - description: ''
         in: query
@@ -33057,6 +33654,160 @@ paths:
                   type: object
           description: stats.nba.com resultSets envelope.
       summary: GET /stats/winprobabilitypbp
+      tags:
+      - stats
+  /stats/zonedefenseteamleaders:
+    get:
+      operationId: zonedefenseteamleaders
+      parameters:
+      - description: ''
+        in: query
+        name: LeagueID
+        required: false
+        schema:
+          default: '00'
+          enum:
+          - '00'
+          type: string
+      - description: ''
+        in: query
+        name: Season
+        required: false
+        schema:
+          example: 2025-26
+          type: string
+      - description: ''
+        in: query
+        name: SeasonType
+        required: false
+        schema:
+          default: Regular Season
+          example: Regular Season
+          type: string
+      - description: ''
+        in: query
+        name: type
+        required: false
+        schema:
+          default: defense
+          example: defense
+          pattern: ^(defense|offense)$
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                properties:
+                  leagueId:
+                    type: string
+                  seasonType:
+                    type: string
+                  seasonYear:
+                    type: string
+                  teamZoneDefense:
+                    items:
+                      properties:
+                        DREB_PCT_NO_ZONE:
+                          type: number
+                        DREB_PCT_NO_ZONE_RANK:
+                          type: integer
+                        DREB_PCT_ZONE:
+                          type: number
+                        DREB_PCT_ZONE_RANK:
+                          type: integer
+                        FG3_PCT_NO_ZONE:
+                          type: number
+                        FG3_PCT_NO_ZONE_RANK:
+                          type: integer
+                        FG3_PCT_ZONE:
+                          type: number
+                        FG3_PCT_ZONE_RANK:
+                          type: integer
+                        FG_PCT_NO_ZONE:
+                          type: number
+                        FG_PCT_NO_ZONE_RANK:
+                          type: integer
+                        FG_PCT_ZONE:
+                          type: number
+                        FG_PCT_ZONE_RANK:
+                          type: integer
+                        GP:
+                          type: integer
+                        GP_RANK:
+                          type: integer
+                        OREB_PCT_NO_ZONE:
+                          type: number
+                        OREB_PCT_NO_ZONE_RANK:
+                          type: integer
+                        OREB_PCT_ZONE:
+                          type: number
+                        OREB_PCT_ZONE_RANK:
+                          type: integer
+                        PCT_FGA_2PT_NO_ZONE:
+                          type: number
+                        PCT_FGA_2PT_NO_ZONE_RANK:
+                          type: integer
+                        PCT_FGA_2PT_ZONE:
+                          type: number
+                        PCT_FGA_2PT_ZONE_RANK:
+                          type: integer
+                        PCT_FGA_3PT_NO_ZONE:
+                          type: number
+                        PCT_FGA_3PT_NO_ZONE_RANK:
+                          type: integer
+                        PCT_FGA_3PT_ZONE:
+                          type: number
+                        PCT_FGA_3PT_ZONE_RANK:
+                          type: integer
+                        PCT_POSS_NO_ZONE:
+                          type: number
+                        PCT_POSS_NO_ZONE_RANK:
+                          type: integer
+                        PCT_POSS_ZONE:
+                          type: number
+                        PCT_POSS_ZONE_RANK:
+                          type: integer
+                        PCT_TOV_NO_ZONE:
+                          type: number
+                        PCT_TOV_NO_ZONE_RANK:
+                          type: integer
+                        PCT_TOV_ZONE:
+                          type: number
+                        PCT_TOV_ZONE_RANK:
+                          type: integer
+                        POSS:
+                          type: integer
+                        POSS_ZONE:
+                          type: integer
+                        POSS_ZONE_PTS:
+                          type: integer
+                        PTS_PER_POSS_NO_ZONE:
+                          type: number
+                        PTS_PER_POSS_NO_ZONE_RANK:
+                          type: integer
+                        PTS_PER_POSS_ZONE:
+                          type: number
+                        PTS_PER_POSS_ZONE_RANK:
+                          type: integer
+                        TEAM_ABBREVIATION:
+                          type: string
+                        TEAM_CITY:
+                          type: string
+                        TEAM_ID:
+                          type: integer
+                        TEAM_NAME:
+                          type: string
+                      type: object
+                    type: array
+                  typeGrouping:
+                    type: string
+                required:
+                - teamZoneDefense
+                type: object
+          description: An object whose `teamZoneDefense` array holds the rows (no
+            resultSets envelope).
+      summary: GET /stats/zonedefenseteamleaders
       tags:
       - stats
 servers:
