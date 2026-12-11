@@ -1021,6 +1021,8 @@ components:
             type: string
           restrictionType:
             type: string
+          restrictionTypeSubId:
+            type: integer
           rosterLocktimeType:
             type: string
           scoringItemStatIds:
@@ -1431,6 +1433,36 @@ components:
                     type: integer
                   draftRanksByRankType:
                     properties:
+                      ELIMINATION:
+                        properties:
+                          auctionValue:
+                            type: integer
+                          published:
+                            type: boolean
+                          rank:
+                            type: integer
+                          rankSourceId:
+                            type: integer
+                          rankType:
+                            type: string
+                          slotId:
+                            type: integer
+                        type: object
+                      PPR:
+                        properties:
+                          auctionValue:
+                            type: integer
+                          published:
+                            type: boolean
+                          rank:
+                            type: integer
+                          rankSourceId:
+                            type: integer
+                          rankType:
+                            type: string
+                          slotId:
+                            type: integer
+                        type: object
                       ROTO:
                         properties:
                           auctionValue:
@@ -1447,6 +1479,21 @@ components:
                             type: integer
                         type: object
                       STANDARD:
+                        properties:
+                          auctionValue:
+                            type: integer
+                          published:
+                            type: boolean
+                          rank:
+                            type: integer
+                          rankSourceId:
+                            type: integer
+                          rankType:
+                            type: string
+                          slotId:
+                            type: integer
+                        type: object
+                      SUPERFLEX:
                         properties:
                           auctionValue:
                             type: integer
@@ -1484,6 +1531,15 @@ components:
                     type: string
                   lastNewsDate:
                     type: integer
+                  lastVideoDate:
+                    type: integer
+                  outlooks:
+                    properties:
+                      outlooksByWeek:
+                        additionalProperties:
+                          type: string
+                        type: object
+                    type: object
                   ownership:
                     properties:
                       activityLevel:
@@ -1510,6 +1566,27 @@ components:
                     type: object
                   proTeamId:
                     type: integer
+                  rankings:
+                    additionalProperties:
+                      items:
+                        properties:
+                          auctionValue:
+                            type: integer
+                          averageRank:
+                            type: number
+                          published:
+                            type: boolean
+                          rank:
+                            type: integer
+                          rankSourceId:
+                            type: integer
+                          rankType:
+                            type: string
+                          slotId:
+                            type: integer
+                        type: object
+                      type: array
+                    type: object
                   seasonOutlook:
                     type: string
                   stats:
@@ -1563,6 +1640,25 @@ components:
                 type: boolean
             type: object
           type: array
+        positionAgainstOpponent:
+          properties:
+            positionalRatings:
+              additionalProperties:
+                properties:
+                  average:
+                    type: number
+                  ratingsByOpponent:
+                    additionalProperties:
+                      properties:
+                        average:
+                          type: number
+                        rank:
+                          type: integer
+                      type: object
+                    type: object
+                type: object
+              type: object
+          type: object
         schedule:
           items:
             properties:
@@ -2202,7 +2298,13 @@ components:
                     type: integer
                   type: object
                 lineupSlotStatLimits:
-                  properties: {}
+                  additionalProperties:
+                    properties:
+                      limitValue:
+                        type: number
+                      statId:
+                        type: integer
+                    type: object
                   type: object
                 moveLimit:
                   type: integer
@@ -2246,6 +2348,10 @@ components:
                   type: integer
                 playoffMatchupPeriodLength:
                   type: integer
+                playoffMatchupPeriodLengthByRound:
+                  additionalProperties:
+                    type: integer
+                  type: object
                 playoffReseed:
                   type: boolean
                 playoffSeedingRule:
@@ -2346,9 +2452,13 @@ components:
                   type:
                   - 'null'
                 platform:
-                  type: string
+                  type:
+                  - string
+                  - 'null'
                 source:
-                  type: string
+                  type:
+                  - string
+                  - 'null'
               type: object
             latestScoringPeriod:
               type: integer
@@ -2544,6 +2654,36 @@ components:
                                   type: integer
                                 draftRanksByRankType:
                                   properties:
+                                    ELIMINATION:
+                                      properties:
+                                        auctionValue:
+                                          type: integer
+                                        published:
+                                          type: boolean
+                                        rank:
+                                          type: integer
+                                        rankSourceId:
+                                          type: integer
+                                        rankType:
+                                          type: string
+                                        slotId:
+                                          type: integer
+                                      type: object
+                                    PPR:
+                                      properties:
+                                        auctionValue:
+                                          type: integer
+                                        published:
+                                          type: boolean
+                                        rank:
+                                          type: integer
+                                        rankSourceId:
+                                          type: integer
+                                        rankType:
+                                          type: string
+                                        slotId:
+                                          type: integer
+                                      type: object
                                     ROTO:
                                       properties:
                                         auctionValue:
@@ -2560,6 +2700,21 @@ components:
                                           type: integer
                                       type: object
                                     STANDARD:
+                                      properties:
+                                        auctionValue:
+                                          type: integer
+                                        published:
+                                          type: boolean
+                                        rank:
+                                          type: integer
+                                        rankSourceId:
+                                          type: integer
+                                        rankType:
+                                          type: string
+                                        slotId:
+                                          type: integer
+                                      type: object
+                                    SUPERFLEX:
                                       properties:
                                         auctionValue:
                                           type: integer
@@ -2595,6 +2750,15 @@ components:
                                   type: string
                                 lastNewsDate:
                                   type: integer
+                                lastVideoDate:
+                                  type: integer
+                                outlooks:
+                                  properties:
+                                    outlooksByWeek:
+                                      additionalProperties:
+                                        type: string
+                                      type: object
+                                  type: object
                                 ownership:
                                   properties:
                                     auctionValueAverage:
@@ -2620,6 +2784,27 @@ components:
                                   type: object
                                 proTeamId:
                                   type: integer
+                                rankings:
+                                  additionalProperties:
+                                    items:
+                                      properties:
+                                        auctionValue:
+                                          type: integer
+                                        averageRank:
+                                          type: number
+                                        published:
+                                          type: boolean
+                                        rank:
+                                          type: integer
+                                        rankSourceId:
+                                          type: integer
+                                        rankType:
+                                          type: string
+                                        slotId:
+                                          type: integer
+                                      type: object
+                                    type: array
+                                  type: object
                                 seasonOutlook:
                                   type: string
                                 stats:
@@ -3250,23 +3435,32 @@ paths:
       x-captured:
         league_kona_player_info:
         - fba
+        - ffl
         league_mBoxscore:
         - fba
+        - ffl
         league_mDraftDetail:
         - fba
+        - ffl
         league_mMatchupScore:
         - fba
+        - ffl
         league_mRoster:
         - fba
+        - ffl
         league_mSettings:
         - fba
+        - ffl
         league_mTeam:
         - fba
+        - ffl
         league_mTransactions2:
         - fba
+        - ffl
       x-view-keys:
         kona_player_info:
         - players
+        - positionAgainstOpponent
         mBoxscore:
         - draftDetail
         - gameId
