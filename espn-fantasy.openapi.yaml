@@ -2298,7 +2298,13 @@ components:
                     type: integer
                   type: object
                 lineupSlotStatLimits:
-                  properties: {}
+                  additionalProperties:
+                    properties:
+                      limitValue:
+                        type: number
+                      statId:
+                        type: integer
+                    type: object
                   type: object
                 moveLimit:
                   type: integer
@@ -2343,7 +2349,8 @@ components:
                 playoffMatchupPeriodLength:
                   type: integer
                 playoffMatchupPeriodLengthByRound:
-                  properties: {}
+                  additionalProperties:
+                    type: integer
                   type: object
                 playoffReseed:
                   type: boolean
