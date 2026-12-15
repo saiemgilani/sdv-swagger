@@ -28,7 +28,7 @@ Coverage by provider:
   `nba-live-cdn.openapi.yaml` (concrete CDN file-level URLs, `cdn.nba.com`/`cdn.wnba.com`);
   `nba-openapi.json` (data.nba.com), `pbpstats.json` (api.pbpstats.com),
   `cbbd-openapi.json` (CBBD, `api.collegebasketballdata.com`).
-- **Football** — `nfl_api_openapi.yaml` (NFL.com Shield), `cfbd-swagger.json` (CFBD),
+- **Football** — `nfl_api_openapi.yaml` (NFL.com Shield), `cfbd-swagger.json` (CFBD, `api.collegefootballdata.com`),
   `247sports-recruit-database.openapi.yaml` (RDB, guest-JWT) + `247sports-site-pages.openapi.yaml`
   (247sports.com front-end page-JSON, auth-free, 35 routes),
   `on3-recruit-database.openapi.yaml` (On3 **public** RDB, `api.on3.com/public/rdb/v1`,
