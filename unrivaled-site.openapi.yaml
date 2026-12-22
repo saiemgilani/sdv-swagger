@@ -1,0 +1,778 @@
+components:
+  schemas:
+    BoxScore:
+      properties:
+        tables:
+          items:
+            properties:
+              columns:
+                items:
+                  type: string
+                type: array
+              rows:
+                items:
+                  properties:
+                    cells:
+                      description: The row's cells in column order.
+                      items:
+                        type: string
+                      type: array
+                    href:
+                      description: The row's first link; holds the player, team or game id.
+                      type:
+                      - string
+                      - 'null'
+                    image:
+                      description: The row's first image name; the team of a play or the opponent of a
+                        game.
+                      x-observed: null in every capture
+                  type: object
+                type: array
+              title:
+                type: string
+            type: object
+          type: array
+      type: object
+    GameSummary:
+      properties:
+        tables:
+          items:
+            properties:
+              columns:
+                items:
+                  type: string
+                type: array
+              rows:
+                items:
+                  properties:
+                    cells:
+                      description: The row's cells in column order.
+                      items:
+                        type: string
+                      type: array
+                    href:
+                      description: The row's first link; holds the player, team or game id.
+                      type:
+                      - string
+                      - 'null'
+                    image:
+                      description: The row's first image name; the team of a play or the opponent of a
+                        game.
+                      type:
+                      - string
+                      - 'null'
+                  type: object
+                type: array
+              title:
+                type: string
+            type: object
+          type: array
+      type: object
+    PlayByPlay:
+      properties:
+        tables:
+          items:
+            properties:
+              columns:
+                items:
+                  type: string
+                type: array
+              rows:
+                items:
+                  properties:
+                    cells:
+                      description: The row's cells in column order.
+                      items:
+                        type: string
+                      type: array
+                    href:
+                      description: The row's first link; holds the player, team or game id.
+                      x-observed: null in every capture
+                    image:
+                      description: The row's first image name; the team of a play or the opponent of a
+                        game.
+                      type:
+                      - string
+                      - 'null'
+                  type: object
+                type: array
+              title:
+                type: string
+            type: object
+          type: array
+      type: object
+    PlayerGames:
+      properties:
+        tables:
+          items:
+            properties:
+              columns:
+                items:
+                  type: string
+                type: array
+              rows:
+                items:
+                  properties:
+                    cells:
+                      description: The row's cells in column order.
+                      items:
+                        type: string
+                      type: array
+                    href:
+                      description: The row's first link; holds the player, team or game id.
+                      type: string
+                    image:
+                      description: The row's first image name; the team of a play or the opponent of a
+                        game.
+                      type: string
+                  type: object
+                type: array
+              title:
+                type: string
+            type: object
+          type: array
+      type: object
+    PlayerStats:
+      properties:
+        playerStats:
+          items:
+            properties:
+              gamesPlayed:
+                type: integer
+              id:
+                type: string
+              name:
+                type: string
+              stats:
+                properties:
+                  3P%:
+                    properties:
+                      display:
+                        description: The number as the site prints it.
+                        type: string
+                      value:
+                        description: The number.
+                        type: string
+                    type: object
+                  3PA:
+                    properties:
+                      display:
+                        description: The number as the site prints it.
+                        type: string
+                      value:
+                        description: The number.
+                        type: string
+                    type: object
+                  3PM:
+                    properties:
+                      display:
+                        description: The number as the site prints it.
+                        type: string
+                      value:
+                        description: The number.
+                        type: string
+                    type: object
+                  AST:
+                    properties:
+                      display:
+                        description: The number as the site prints it.
+                        type: string
+                      value:
+                        description: The number.
+                        type: string
+                    type: object
+                  BLK:
+                    properties:
+                      display:
+                        description: The number as the site prints it.
+                        type: string
+                      value:
+                        description: The number.
+                        type: string
+                    type: object
+                  DR:
+                    properties:
+                      display:
+                        description: The number as the site prints it.
+                        type: string
+                      value:
+                        description: The number.
+                        type: string
+                    type: object
+                  FG%:
+                    properties:
+                      display:
+                        description: The number as the site prints it.
+                        type: string
+                      value:
+                        description: The number.
+                        type: string
+                    type: object
+                  FGA:
+                    properties:
+                      display:
+                        description: The number as the site prints it.
+                        type: string
+                      value:
+                        description: The number.
+                        type: string
+                    type: object
+                  FGM:
+                    properties:
+                      display:
+                        description: The number as the site prints it.
+                        type: string
+                      value:
+                        description: The number.
+                        type: string
+                    type: object
+                  FT%:
+                    properties:
+                      display:
+                        description: The number as the site prints it.
+                        type: string
+                      value:
+                        description: The number.
+                        type: string
+                    type: object
+                  FTA:
+                    properties:
+                      display:
+                        description: The number as the site prints it.
+                        type: string
+                      value:
+                        description: The number.
+                        type: string
+                    type: object
+                  FTM:
+                    properties:
+                      display:
+                        description: The number as the site prints it.
+                        type: string
+                      value:
+                        description: The number.
+                        type: string
+                    type: object
+                  GP:
+                    properties:
+                      display:
+                        description: The number as the site prints it.
+                        type: string
+                      value:
+                        description: The number.
+                        type: integer
+                    type: object
+                  MIN:
+                    properties:
+                      display:
+                        description: The number as the site prints it.
+                        type: string
+                      value:
+                        description: The number.
+                        type: string
+                    type: object
+                  OR:
+                    properties:
+                      display:
+                        description: The number as the site prints it.
+                        type: string
+                      value:
+                        description: The number.
+                        type: string
+                    type: object
+                  PF:
+                    properties:
+                      display:
+                        description: The number as the site prints it.
+                        type: string
+                      value:
+                        description: The number.
+                        type: string
+                    type: object
+                  PTS:
+                    properties:
+                      display:
+                        description: The number as the site prints it.
+                        type: string
+                      value:
+                        description: The number.
+                        type: string
+                    type: object
+                  REB:
+                    properties:
+                      display:
+                        description: The number as the site prints it.
+                        type: string
+                      value:
+                        description: The number.
+                        type: string
+                    type: object
+                  STL:
+                    properties:
+                      display:
+                        description: The number as the site prints it.
+                        type: string
+                      value:
+                        description: The number.
+                        type: string
+                    type: object
+                  TO:
+                    properties:
+                      display:
+                        description: The number as the site prints it.
+                        type: string
+                      value:
+                        description: The number.
+                        type: string
+                    type: object
+                type: object
+              teamLogo:
+                type: string
+              totalSeconds:
+                description: Seconds played in the season.
+                type: integer
+            type: object
+          type: array
+      type: object
+    Players:
+      properties:
+        players:
+          items:
+            properties:
+              firstName:
+                type: string
+              headshot:
+                type:
+                - string
+                - 'null'
+              headshotAsset:
+                properties:
+                  alt:
+                    x-observed: null in every capture
+                  focalX:
+                    type: number
+                  focalY:
+                    type: number
+                  hasAlpha:
+                    type: boolean
+                  height:
+                    type: integer
+                  key:
+                    type: string
+                  thumbhash:
+                    type: string
+                  width:
+                    type: integer
+                type:
+                - object
+                - 'null'
+              height:
+                type: string
+              id:
+                type: string
+              jerseyNumber:
+                description: Jersey number.
+                x-observed: null in every capture
+              lastName:
+                type: string
+              position:
+                type:
+                - string
+                - 'null'
+              team:
+                properties:
+                  kind:
+                    type: string
+                  logo:
+                    type: string
+                  name:
+                    type: string
+                  slug:
+                    type: string
+                type: object
+            type: object
+          type: array
+      type: object
+    Schedule:
+      properties:
+        articles:
+          items:
+            properties:
+              date:
+                type: string
+              id:
+                type: string
+              links:
+                items:
+                  properties:
+                    href:
+                      description: The row's first link; holds the player, team or game id.
+                      type: string
+                    label:
+                      description: What the link says; for a game, both teams with the score or the start
+                        time.
+                      type: string
+                  type: object
+                type: array
+              texts:
+                items:
+                  type: string
+                type: array
+              title:
+                type: string
+            type: object
+          type: array
+      type: object
+    Standings:
+      properties:
+        tables:
+          items:
+            properties:
+              columns:
+                items:
+                  type: string
+                type: array
+              rows:
+                items:
+                  properties:
+                    cells:
+                      description: The row's cells in column order.
+                      items:
+                        type: string
+                      type: array
+                    href:
+                      description: The row's first link; holds the player, team or game id.
+                      type: string
+                    image:
+                      description: The row's first image name; the team of a play or the opponent of a
+                        game.
+                      type: string
+                  type: object
+                type: array
+              title:
+                type: string
+            type: object
+          type: array
+      type: object
+    TeamStats:
+      properties:
+        rows:
+          items:
+            properties:
+              gamesPlayed:
+                type: integer
+              id:
+                type: string
+              image:
+                description: The row's first image name; the team of a play or the opponent of a game.
+                type: string
+              name:
+                type: string
+              stats:
+                properties:
+                  assists:
+                    properties:
+                      display:
+                        description: The number as the site prints it.
+                        type: string
+                      value:
+                        description: The number.
+                        type: number
+                    type: object
+                  blocks:
+                    properties:
+                      display:
+                        description: The number as the site prints it.
+                        type: string
+                      value:
+                        description: The number.
+                        type: number
+                    type: object
+                  defRebounds:
+                    properties:
+                      display:
+                        description: The number as the site prints it.
+                        type: string
+                      value:
+                        description: The number.
+                        type: number
+                    type: object
+                  fouls:
+                    properties:
+                      display:
+                        description: The number as the site prints it.
+                        type: string
+                      value:
+                        description: The number.
+                        type: number
+                    type: object
+                  offRebounds:
+                    properties:
+                      display:
+                        description: The number as the site prints it.
+                        type: string
+                      value:
+                        description: The number.
+                        type: number
+                    type: object
+                  points:
+                    properties:
+                      display:
+                        description: The number as the site prints it.
+                        type: string
+                      value:
+                        description: The number.
+                        type: number
+                    type: object
+                  rebounds:
+                    properties:
+                      display:
+                        description: The number as the site prints it.
+                        type: string
+                      value:
+                        description: The number.
+                        type: number
+                    type: object
+                  steals:
+                    properties:
+                      display:
+                        description: The number as the site prints it.
+                        type: string
+                      value:
+                        description: The number.
+                        type: number
+                    type: object
+                  turnovers:
+                    properties:
+                      display:
+                        description: The number as the site prints it.
+                        type: string
+                      value:
+                        description: The number.
+                        type: number
+                    type: object
+                type: object
+            type: object
+          type: array
+        statColumns:
+          items:
+            properties:
+              key:
+                type: string
+              label:
+                description: What the link says; for a game, both teams with the score or the start time.
+                type: string
+            type: object
+          type: array
+      type: object
+info:
+  description: 'Unrivaled, the women''s 3-on-3 league, as its own site prints it. There is no JSON route:
+    the player and team statistics and the roster ride in the page''s app-router stream, and the schedule,
+    box scores, play-by-play and standings are HTML. Each operation here is a page; x-page-data names
+    how its data is read out. Seasons 2025 (the first) on. No key. Shapes from the short excerpts in unrivaled/captures/.
+    Not official or supported.'
+  title: Unrivaled site page data (www.unrivaled.basketball)
+  version: '2026-12-22'
+openapi: 3.1.0
+paths:
+  /game/{game_id}:
+    get:
+      description: 'A game''s score by quarter and team statistics. sdv-py: `unrivaled_game_summary`.'
+      operationId: GameSummary
+      parameters:
+      - description: Game id, from the schedule's links.
+        example: 0ovi1o3gceaf
+        in: path
+        name: game_id
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          content:
+            text/html:
+              schema:
+                $ref: '#/components/schemas/GameSummary'
+          description: OK
+      summary: A game's score by quarter and team statistics.
+      x-page-data: tables
+      x-rows: tables.rows
+  /game/{game_id}/box-score:
+    get:
+      description: 'A game''s player and team box score, one table per club. sdv-py: `unrivaled_box_score`.'
+      operationId: BoxScore
+      parameters:
+      - description: Game id, from the schedule's links.
+        example: 0ovi1o3gceaf
+        in: path
+        name: game_id
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          content:
+            text/html:
+              schema:
+                $ref: '#/components/schemas/BoxScore'
+          description: OK
+      summary: A game's player and team box score, one table per club.
+      x-page-data: tables
+      x-rows: tables.rows
+  /game/{game_id}/play-by-play:
+    get:
+      description: 'Every play of a game; clock, quarter, club, text, running score. sdv-py: `unrivaled_play_by_play`.'
+      operationId: PlayByPlay
+      parameters:
+      - description: Game id, from the schedule's links.
+        example: 0ovi1o3gceaf
+        in: path
+        name: game_id
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          content:
+            text/html:
+              schema:
+                $ref: '#/components/schemas/PlayByPlay'
+          description: OK
+      summary: Every play of a game; clock, quarter, club, text, running score.
+      x-page-data: tables
+      x-rows: tables.rows
+  /player/{player}:
+    get:
+      description: 'A player''s box score in every game of a season. sdv-py: `unrivaled_player_games`.'
+      operationId: PlayerGames
+      parameters:
+      - description: Name and id from a player link (monique-billings-3i2p8x364hv1).
+        example: monique-billings-3i2p8x364hv1
+        in: path
+        name: player
+        required: true
+        schema:
+          type: string
+      - description: Season, named by the year it ends in; omitted, the latest played.
+        example: 2026
+        in: query
+        name: season
+        required: false
+        schema:
+          type: integer
+      responses:
+        '200':
+          content:
+            text/html:
+              schema:
+                $ref: '#/components/schemas/PlayerGames'
+          description: OK
+      summary: A player's box score in every game of a season.
+      x-page-data: tables
+      x-rows: tables.rows
+  /players:
+    get:
+      description: 'The current rosters; position, height, number, club. sdv-py: `unrivaled_players`.'
+      operationId: Players
+      parameters: []
+      responses:
+        '200':
+          content:
+            text/html:
+              schema:
+                $ref: '#/components/schemas/Players'
+          description: OK
+      summary: The current rosters; position, height, number, club.
+      x-page-data: flight:players
+      x-rows: players
+  /schedule:
+    get:
+      description: 'A season''s nights; date, venue, broadcasters and each game with its score or start
+        time. sdv-py: `unrivaled_schedule`.'
+      operationId: Schedule
+      parameters:
+      - description: Season, named by the year it ends in (2026 is January to March 2026).
+        example: 2026
+        in: query
+        name: season
+        required: false
+        schema:
+          type: integer
+      - description: All for past and coming games; omitted, the coming ones.
+        example: All
+        in: query
+        name: games
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          content:
+            text/html:
+              schema:
+                $ref: '#/components/schemas/Schedule'
+          description: OK
+      summary: A season's nights; date, venue, broadcasters and each game with its score or start time.
+      x-page-data: articles
+      x-rows: articles
+  /standings:
+    get:
+      description: 'The standings; wins, losses, games back, points for and against, streak. sdv-py: `unrivaled_standings`.'
+      operationId: Standings
+      parameters: []
+      responses:
+        '200':
+          content:
+            text/html:
+              schema:
+                $ref: '#/components/schemas/Standings'
+          description: OK
+      summary: The standings; wins, losses, games back, points for and against, streak.
+      x-page-data: tables
+      x-rows: tables.rows
+  /stats/player:
+    get:
+      description: 'Every player''s season statistics. sdv-py: `unrivaled_player_stats`.'
+      operationId: PlayerStats
+      parameters:
+      - description: Season, named by the year it ends in (2026 is January to March 2026).
+        example: 2026
+        in: query
+        name: season
+        required: false
+        schema:
+          type: integer
+      responses:
+        '200':
+          content:
+            text/html:
+              schema:
+                $ref: '#/components/schemas/PlayerStats'
+          description: OK
+      summary: Every player's season statistics.
+      x-page-data: flight:playerStats
+      x-rows: playerStats
+  /stats/team:
+    get:
+      description: 'Every club''s season statistics. sdv-py: `unrivaled_team_stats`.'
+      operationId: TeamStats
+      parameters:
+      - description: Season, named by the year it ends in (2026 is January to March 2026).
+        example: 2026
+        in: query
+        name: season
+        required: false
+        schema:
+          type: integer
+      responses:
+        '200':
+          content:
+            text/html:
+              schema:
+                $ref: '#/components/schemas/TeamStats'
+          description: OK
+      summary: Every club's season statistics.
+      x-page-data: flight:rows,statColumns
+      x-rows: rows
+servers:
+- url: https://www.unrivaled.basketball

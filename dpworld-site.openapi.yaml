@@ -1,0 +1,542 @@
+components:
+  schemas:
+    Players:
+      properties:
+        initialPlayerListingData:
+          properties:
+            data:
+              properties:
+                countryList:
+                  items:
+                    properties:
+                      Country:
+                        type: string
+                      CountryCode:
+                        type: string
+                    type: object
+                  type: array
+                exemptionCategories:
+                  items:
+                    properties:
+                      Category:
+                        type: string
+                      CategoryDescription:
+                        type: string
+                      Players:
+                        items:
+                          properties:
+                            CategoryRank:
+                              type: integer
+                            Country:
+                              type: string
+                            CountryCode:
+                              type: string
+                            FirstName:
+                              type: string
+                            LastName:
+                              type: string
+                            PlayerId:
+                              description: Player id.
+                              type: integer
+                          type: object
+                        type: array
+                    type: object
+                  type: array
+                playerFilterList:
+                  items:
+                    properties:
+                      CareerWins:
+                        type: integer
+                      Category:
+                        x-observed: null in every capture
+                      Country:
+                        type: string
+                      CountryCode:
+                        type: string
+                      CurrentPoints:
+                        type: number
+                      CurrentRank:
+                        type: integer
+                      EventWins:
+                        type: integer
+                      EventsPlayed:
+                        type: integer
+                      FirstName:
+                        type: string
+                      LastName:
+                        type: string
+                      PlayerId:
+                        description: Player id.
+                        type: integer
+                      SeasonsPlayed:
+                        items:
+                          type: integer
+                        type: array
+                      TourId:
+                        type: integer
+                      WorldRanking:
+                        type: integer
+                      __typename:
+                        type: string
+                    type: object
+                  type: array
+              type: object
+          type: object
+      type: object
+    Rankings:
+      properties:
+        initialRankingData:
+          properties:
+            Groups:
+              items:
+                properties:
+                  Group:
+                    type: integer
+                  MainGroup:
+                    type: boolean
+                  Markers:
+                    items:
+                      properties:
+                        Message:
+                          type: string
+                        Position:
+                          type: integer
+                      type: object
+                    type: array
+                  Name:
+                    type: string
+                  ShowBonusPool:
+                    type: boolean
+                  ShowDPWTCard:
+                    type: boolean
+                  ShowPGACard:
+                    type: boolean
+                  ShowSeasonAttribute:
+                    type: boolean
+                type: object
+              type: array
+            IsGroupRanking:
+              type: boolean
+            LastEventId:
+              type: integer
+            LastEventName:
+              type: string
+            LastUpdated:
+              type: string
+            Players:
+              items:
+                properties:
+                  Country:
+                    type: string
+                  CountryCode:
+                    type: string
+                  DateOfBirth:
+                    type: string
+                  FirstName:
+                    type: string
+                  LastName:
+                    type: string
+                  PlayerId:
+                    description: Player id.
+                    type: integer
+                  RankingGroups:
+                    items:
+                      properties:
+                        BonusPoolEligible:
+                          type: boolean
+                        CurrentPoints:
+                          type: number
+                        CurrentRank:
+                          type: integer
+                        CurrentRankDesc:
+                          type: string
+                        DPWTCard:
+                          type: boolean
+                        EquipmentSponsor:
+                          type: string
+                        EventWins:
+                          type: integer
+                        EventsPlayed:
+                          type: integer
+                        Group:
+                          type: integer
+                        PGATourCard:
+                          type: boolean
+                        PlacedFourToTen:
+                          type: integer
+                        PlacedSecond:
+                          type: integer
+                        PlacedThird:
+                          type: integer
+                        RankMoved:
+                          type: integer
+                        RankingKeyColour:
+                          type: string
+                        RankingKeyDesc:
+                          type: string
+                      type: object
+                    type: array
+                type: object
+              type: array
+            Season:
+              type: integer
+            TourId:
+              type: integer
+          type: object
+      type: object
+    RecentWinners:
+      properties:
+        initialRecentWinnersData:
+          properties:
+            data:
+              items:
+                properties:
+                  CareerWins:
+                    type: integer
+                  Country:
+                    type: string
+                  CountryCode:
+                    type: string
+                  FirstName:
+                    type: string
+                  LastName:
+                    type: string
+                  PlayerId:
+                    description: Player id.
+                    type: integer
+                  Rank:
+                    type: integer
+                  SortOrder:
+                    type: integer
+                  WorldRanking:
+                    type: integer
+                type: object
+              type: array
+          type: object
+      type: object
+    Schedule:
+      properties:
+        scheduleData:
+          properties:
+            scheduleData:
+              properties:
+                IsGroupSchedule:
+                  type: boolean
+                LastUpdated:
+                  type: string
+                Season:
+                  type: integer
+                TourId:
+                  type: integer
+                completed:
+                  items:
+                    properties:
+                      Events:
+                        items:
+                          properties:
+                            Country:
+                              type: string
+                            CountryCode:
+                              type: string
+                            Courses:
+                              items:
+                                properties:
+                                  CountryCode:
+                                    type: string
+                                  CourseId:
+                                    type: integer
+                                  Location:
+                                    type: string
+                                  Name:
+                                    type: string
+                                  SEO:
+                                    properties:
+                                      address:
+                                        items:
+                                          properties:
+                                            addressCountry:
+                                              type: string
+                                            addressRegion:
+                                              type: string
+                                            streetAddress:
+                                              type: string
+                                          type: object
+                                        type: array
+                                    type: object
+                                type: object
+                              type: array
+                            EndDate:
+                              type: string
+                            EventId:
+                              description: Season and event number in one integer (2027103).
+                              type: integer
+                            EventName:
+                              type: string
+                            FirstName:
+                              type: string
+                            IsRanking:
+                              type: boolean
+                            LastName:
+                              type: string
+                            PlayerId:
+                              description: Player id.
+                              type: integer
+                            Points:
+                              type: integer
+                            PrizeCurrencyCode:
+                              type: string
+                            PrizeMoney:
+                              type: integer
+                            RyderCupPoints:
+                              type: integer
+                            StartDate:
+                              type: string
+                            StartTime:
+                              type: string
+                            Status:
+                              type: integer
+                          type: object
+                        type: array
+                      Group:
+                        type: integer
+                      Name:
+                        type: string
+                      WinnerFirstName:
+                        type: string
+                      WinnerLastName:
+                        type: string
+                      WinnerPlayerId:
+                        type: integer
+                    type: object
+                  type: array
+                upcoming:
+                  items:
+                    properties:
+                      Events:
+                        items:
+                          properties:
+                            Country:
+                              type: string
+                            CountryCode:
+                              type: string
+                            Courses:
+                              items:
+                                properties:
+                                  CountryCode:
+                                    type: string
+                                  CourseId:
+                                    type: integer
+                                  Location:
+                                    type: string
+                                  Name:
+                                    type: string
+                                  SEO:
+                                    properties:
+                                      address:
+                                        items:
+                                          properties:
+                                            addressCountry:
+                                              type: string
+                                            addressRegion:
+                                              type: string
+                                            streetAddress:
+                                              type: string
+                                          type: object
+                                        type: array
+                                    type: object
+                                type: object
+                              type: array
+                            EndDate:
+                              type: string
+                            EventId:
+                              description: Season and event number in one integer (2027103).
+                              type: integer
+                            EventName:
+                              type: string
+                            IsRanking:
+                              type: boolean
+                            Points:
+                              type: integer
+                            PrizeCurrencyCode:
+                              type: string
+                            PrizeMoney:
+                              type: integer
+                            RyderCupPoints:
+                              type: integer
+                            Sponsor:
+                              type: string
+                            StartDate:
+                              type: string
+                            StartTime:
+                              type: string
+                            Status:
+                              type: integer
+                            primary_button:
+                              properties:
+                                content:
+                                  x-observed: null in every capture
+                                display_name:
+                                  type: string
+                                function_name:
+                                  type: string
+                                link_url:
+                                  type: string
+                                open_in_new_tab:
+                                  type: boolean
+                                page_id:
+                                  type: string
+                                selected_option:
+                                  type: string
+                              type: object
+                            secondary_button:
+                              properties:
+                                content:
+                                  x-observed: null in every capture
+                                display_name:
+                                  type: string
+                                function_name:
+                                  type: string
+                                link_url:
+                                  type: string
+                                open_in_new_tab:
+                                  type: boolean
+                                page_id:
+                                  type: string
+                                selected_option:
+                                  type: string
+                              type: object
+                          type: object
+                        type: array
+                      Group:
+                        type: integer
+                      Name:
+                        type: string
+                    type: object
+                  type: array
+              type: object
+          type: object
+      type: object
+info:
+  description: 'DP World Tour, HotelPlanner Tour (the former Challenge Tour) and Legends Tour data that
+    europeantour.com''s pages carry in their Next.js page data. The site''s /api/ routes are closed to
+    robots by its robots.txt and are not used, so this is the current season''s schedule with winners,
+    the season rankings, the player list and recent winners: leaderboards and statistics load from the
+    closed routes and are not here. No key. Shapes from the short excerpts in dpworld/captures/. Not official
+    or supported.'
+  title: DP World Tour site page data (www.europeantour.com)
+  version: '2026-12-22'
+openapi: 3.1.0
+paths:
+  /{tour}/players:
+    get:
+      description: 'The tour''s players with country and exemption category. sdv-py: `dpworld_players`.'
+      operationId: Players
+      parameters:
+      - description: Tour.
+        example: dpworld-tour
+        in: path
+        name: tour
+        required: true
+        schema:
+          enum:
+          - dpworld-tour
+          - hotelplanner-tour
+          - legends-tour
+          type: string
+      responses:
+        '200':
+          content:
+            text/html:
+              schema:
+                $ref: '#/components/schemas/Players'
+          description: OK
+      summary: The tour's players with country and exemption category.
+      x-page-data: next
+      x-partial: initialPlayerListingData.data
+      x-rows: initialPlayerListingData.data.playerFilterList
+  /{tour}/players#RecentWinners:
+    get:
+      description: 'The latest winners on the tour. sdv-py: `dpworld_recent_winners`.'
+      operationId: RecentWinners
+      parameters:
+      - description: Tour.
+        example: dpworld-tour
+        in: path
+        name: tour
+        required: true
+        schema:
+          enum:
+          - dpworld-tour
+          - hotelplanner-tour
+          - legends-tour
+          type: string
+      responses:
+        '200':
+          content:
+            text/html:
+              schema:
+                $ref: '#/components/schemas/RecentWinners'
+          description: OK
+      summary: The latest winners on the tour.
+      x-page-data: next
+      x-partial: initialRecentWinnersData.data
+      x-rows: initialRecentWinnersData.data
+  /{tour}/rankings:
+    get:
+      description: 'The season-long ranking; points and position by player. sdv-py: `dpworld_rankings`.'
+      operationId: Rankings
+      parameters:
+      - description: Tour.
+        example: dpworld-tour
+        in: path
+        name: tour
+        required: true
+        schema:
+          enum:
+          - dpworld-tour
+          - hotelplanner-tour
+          - legends-tour
+          type: string
+      responses:
+        '200':
+          content:
+            text/html:
+              schema:
+                $ref: '#/components/schemas/Rankings'
+          description: OK
+      summary: The season-long ranking; points and position by player.
+      x-page-data: next
+      x-partial: initialRankingData
+      x-rows: initialRankingData.Players
+  /{tour}/schedule:
+    get:
+      description: 'The current season''s events by month; dates, course, purse, points and winners. sdv-py:
+        `dpworld_schedule`.'
+      operationId: Schedule
+      parameters:
+      - description: Tour.
+        example: dpworld-tour
+        in: path
+        name: tour
+        required: true
+        schema:
+          enum:
+          - dpworld-tour
+          - hotelplanner-tour
+          - legends-tour
+          type: string
+      responses:
+        '200':
+          content:
+            text/html:
+              schema:
+                $ref: '#/components/schemas/Schedule'
+          description: OK
+      summary: The current season's events by month; dates, course, purse, points and winners.
+      x-page-data: next
+      x-partial: scheduleData.scheduleData
+      x-rows:
+      - scheduleData.scheduleData.completed.Events
+      - scheduleData.scheduleData.upcoming.Events
+servers:
+- url: https://www.europeantour.com

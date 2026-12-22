@@ -123,6 +123,7 @@ starts 2025-26 (`dunkscoreleaders` 2024-25); WNBA serves only shot quality and g
 | `nba-openapi.json` | `data.nba.com` — NBA Mobile Stats Feed v2022 (live box scores, play-by-play, schedules, rosters; covers NBA / WNBA / G-League) | community / NBA Data Services |
 | `pbpstats.json` | `api.pbpstats.com` — PBP Stats API (player/team/lineup totals, on/off splits, possessions; NBA/WNBA/G-League/NCAA) | community / pbpstats.com |
 | `cbbd-openapi.json` | CollegeBasketballData API (`api.collegebasketballdata.com`) — OpenAPI 3.0, v1.33.0, 45 paths; bearer API key (`Authorization: Bearer <key>`; HTTP bearer scheme named `apiKey`) | CBBD's own spec: `options.swaggerDoc` from `https://api.collegebasketballdata.com/swagger/swagger-ui-init.js`, captured 2026-12-14, written as plain JSON |
+| `unrivaled-site.openapi.yaml` | **Unrivaled** (`www.unrivaled.basketball (page data)`). The 3-on-3 league's own pages, read as data: schedule, standings, box scores, play-by-play, player and team season statistics, rosters, player game logs. 9 operations, no key, no JSON route. Terms bar scrapers: live calls only, no bulk pulls, no published files. NOT official | sdv-internal-refs `unrivaled/` (`_intake/rest_catalog.py`, captures 2026-12-22) |
 
 ## Football
 
@@ -145,8 +146,18 @@ starts 2025-26 (`dunkscoreleaders` 2024-25); WNBA serves only shot quality and g
 | Spec | API | Source |
 |---|---|---|
 | `pgatour-orchestrator.openapi.yaml` | **PGA TOUR** GraphQL API (`orchestrator.pgatour.com/graphql`, AWS AppSync), the API behind www.pgatour.com — 25 operations, each one `POST /graphql` keyed `/graphql#<Operation>` (the fragment is never sent) with its document in `x-graphql-document`, typed `variables`, and a response schema from captures typed by the introspected schema: schedules, tournaments, leaderboards (base64+gzip `*Compressed` payloads, decoded schema in `x-decoded-schema`), hole-by-hole, ShotLink shot detail, tee times, field, past results, course / hole stats, players, season stats, points races, priority rankings, PGA TOUR University ranking; PGA TOUR, Champions, Korn Ferry, Americas, University. Needs an `x-api-key` header — the public key the site's own frontend ships (discovered at run time; `PGA_API_KEY` override). NOT official; wrap-only | sdv-internal-refs `pgatour/` (introspection + captures 2026-11-25 and 2026-12-22) |
+| `lpga-site.openapi.yaml` | **LPGA and Epson Tour** (`www.lpga.com/-/, www.epsontour.com/-/`). The JSON routes behind the LPGA's and the Epson Tour's sites (same code on both hosts): schedules, leaderboards, hole-by-hole scorecards, tournament details, past winners, statistics tables, player pages and results. 16 operations, no key. Terms bar systematic collection: live calls only, no bulk pulls, no published files. NOT official | sdv-internal-refs `lpga/` (`_intake/rest_catalog.py`, captures 2026-12-22) |
+| `dpworld-site.openapi.yaml` | **DP World Tour** (`www.europeantour.com (page data)`). What the DP World Tour, HotelPlanner Tour and Legends Tour pages carry: the current season's schedule with winners, season ranking, players, recent winners. 4 operations, no key; robots.txt closes `/api/`, so no leaderboards. Terms allow personal use only: live calls only, no bulk pulls, no published files. NOT official | sdv-internal-refs `dpworld/` (`_intake/rest_catalog.py`, captures 2026-12-22) |
 
 ESPN's golf surface (`pga`, `lpga`, `liv`, `eur`, `champions-tour`, `ntw`, `tgl`, `wtgl`, `mens-olympics-golf`, `womens-olympics-golf`) is in the ESPN specs above.
+
+## Tennis
+
+| Spec | API | Source |
+|---|---|---|
+| `wta-api.openapi.yaml` | **WTA** (`api.wtatennis.com/tennis`). The API behind wtatennis.com: rankings and their history, players, seasons, matches, head to head, tournaments, draws, entries, match scores and statistics by set, matches in play. 15 operations, no key. Terms bar automated access: live calls only, no bulk pulls, no published files. NOT official | sdv-internal-refs `wta/` (`_intake/rest_catalog.py`, captures 2026-12-22) |
+
+ESPN's tennis surface (`atp`, `wta`) is in the ESPN specs above.
 
 ## Lacrosse
 
