@@ -581,8 +581,8 @@ paths:
         `wagr_event_results`.'
       operationId: EventResults
       parameters:
-      - description: Event name and id, as in the event page's address; the site needs both, joined with
-          hyphens.
+      - description: Event id. The site's own address puts the event's name and a hyphen in front; the
+          id alone answers too.
         example: ben-hogan-collegiate-invitational-presented-by-charles-schwab-272227
         in: path
         name: event
@@ -607,8 +607,8 @@ paths:
       description: 'One event''s dates, power, country, format, organiser and rounds. sdv-py: `wagr_event`.'
       operationId: EventDetails
       parameters:
-      - description: Event name and id, as in the event page's address; the site needs both, joined with
-          hyphens.
+      - description: Event id. The site's own address puts the event's name and a hyphen in front; the
+          id alone answers too.
         example: ben-hogan-collegiate-invitational-presented-by-charles-schwab-272227
         in: path
         name: event
@@ -718,8 +718,8 @@ paths:
       x-rows: ''
   /playerprofile/getPlayerEvents:
     get:
-      description: 'The events that count toward a player''s ranking; finish, points, power and week.
-        sdv-py: `wagr_player_events`.'
+      description: 'A player''s events, counting ones or a year''s; finish, points, power and week. sdv-py:
+        `wagr_player_events`.'
       operationId: PlayerEvents
       parameters:
       - description: Player id.
@@ -729,7 +729,8 @@ paths:
         required: true
         schema:
           type: integer
-      - description: Counting = the events in the current ranking.
+      - description: Counting = the events in the current ranking; a year (2024) = that year's events;
+          All = every event.
         example: Counting
         in: query
         name: tab
@@ -757,7 +758,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/PlayerEvents'
           description: OK
-      summary: The events that count toward a player's ranking; finish, points, power and week.
+      summary: A player's events, counting ones or a year's; finish, points, power and week.
       x-rows: playerProfileEvents
   /playerprofile/getPlayerRankingGraphData:
     get:
