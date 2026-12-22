@@ -41,7 +41,9 @@ Coverage by provider:
   `espn-fantasy.openapi.yaml` (the cookie-free subset, from captures; mirrored from sdv-internal-refs `espn-fantasy/`).
 - **Golf** — `pgatour-orchestrator.openapi.yaml` (PGA TOUR GraphQL, `orchestrator.pgatour.com/graphql`;
   one `POST /graphql` per operation keyed `/graphql#<Operation>`, document in `x-graphql-document`;
-  `x-api-key` discovered from the site at run time, never committed). ESPN golf/lacrosse ride the ESPN specs.
+  `x-api-key` discovered from the site at run time, never committed); `lpga-site` (LPGA and Epson Tour) and `dpworld-site`
+  (page data; `/api/` closed by robots.txt).
+  ESPN golf/lacrosse ride the ESPN specs. **Tennis** — `wta-api`. **3-on-3 basketball** — `unrivaled-site` (page data).
 - **Lacrosse** — `pll-stats.openapi.yaml` (Premier Lacrosse League stats API, `stats.premierlacrosseleague.com/api`;
   25 GET routes, no token: the 21 stats-host routes take a required `Referer` header of the stats site; the four
   main-site routes carry a per-path `servers` and an optional main-site `Referer`).

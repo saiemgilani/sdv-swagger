@@ -1,0 +1,2693 @@
+components:
+  schemas:
+    EpsonResults:
+      properties:
+        processingTime:
+          type: number
+        result:
+          properties:
+            compact:
+              type: boolean
+            entries:
+              items:
+                properties:
+                  ad:
+                    properties:
+                      accountId:
+                        type: string
+                      adUnit:
+                        type: string
+                      sizes:
+                        items:
+                          items:
+                            type: integer
+                          type: array
+                        type: array
+                    type: object
+                  entryId:
+                    description: One player's (or team's) entry in one tournament; the key of a scorecard.
+                    type: integer
+                  noScorecards:
+                    type: boolean
+                  player:
+                    properties:
+                      countryAbbr:
+                        type: string
+                      firstName:
+                        type: string
+                      flagImage:
+                        properties:
+                          altText:
+                            type: string
+                          copyright:
+                            x-observed: null in every capture
+                          description:
+                            x-observed: null in every capture
+                          height:
+                            type: integer
+                          url:
+                            type: string
+                          width:
+                            type: integer
+                        type: object
+                      hasProfile:
+                        type: boolean
+                      isAmateur:
+                        type: boolean
+                      isClubPro:
+                        type: boolean
+                      isSponsored:
+                        type: boolean
+                      lastName:
+                        type: string
+                      playerId:
+                        description: Player id, shared by the two tours' sites.
+                        type: integer
+                      profileImage:
+                        properties:
+                          altText:
+                            type: string
+                          copyright:
+                            x-observed: null in every capture
+                          description:
+                            x-observed: null in every capture
+                          height:
+                            type: integer
+                          url:
+                            type: string
+                          width:
+                            type: integer
+                        type: object
+                      profileLink:
+                        properties:
+                          href:
+                            type: string
+                          pageTags:
+                            items:
+                              type: string
+                            type: array
+                          target:
+                            type: string
+                          text:
+                            type: string
+                        type: object
+                      shortName:
+                        type: string
+                      tags:
+                        items:
+                          type: string
+                        type: array
+                    type: object
+                  players:
+                    x-observed: null in every capture
+                  points:
+                    type: string
+                  position:
+                    type: string
+                  prizeMoney:
+                    description: Prize money as text with the currency sign.
+                    type: string
+                  scores:
+                    items:
+                      type: string
+                    type: array
+                  toPar:
+                    description: Score against par.
+                    type: string
+                  total:
+                    type: integer
+                type: object
+              type: array
+            headers:
+              items:
+                properties:
+                  hideMobile:
+                    type: boolean
+                  tags:
+                    x-observed: null in every capture
+                  text:
+                    type: string
+                  tooltip:
+                    properties:
+                      body:
+                        type: string
+                      title:
+                        type: string
+                    type:
+                    - object
+                    - 'null'
+                type: object
+              type: array
+            includePoints:
+              type: boolean
+            indicatesGolfBallUsageLogo:
+              properties:
+                altText:
+                  type: string
+                copyright:
+                  x-observed: null in every capture
+                description:
+                  x-observed: null in every capture
+                height:
+                  type: integer
+                url:
+                  type: string
+                width:
+                  type: integer
+              type: object
+            labels:
+              properties:
+                allPlayers:
+                  type: string
+                favorites:
+                  type: string
+                playoff:
+                  type: string
+                playoffCourseHole:
+                  type: string
+                playoffHole:
+                  type: string
+                playoffHolePar:
+                  type: string
+              type: object
+            leaderboardPresentedByText:
+              type: string
+            leaderboardSponsorLogo:
+              properties:
+                altText:
+                  type: string
+                copyright:
+                  x-observed: null in every capture
+                description:
+                  x-observed: null in every capture
+                height:
+                  type: integer
+                url:
+                  type: string
+                width:
+                  type: integer
+              type: object
+            noScorecards:
+              type: boolean
+            playerSponsorLogo:
+              properties:
+                altText:
+                  type: string
+                copyright:
+                  x-observed: null in every capture
+                description:
+                  x-observed: null in every capture
+                height:
+                  type: integer
+                url:
+                  type: string
+                width:
+                  type: integer
+              type: object
+            playoffs:
+              x-observed: null in every capture
+            pointsRaceLogo:
+              properties:
+                altText:
+                  type: string
+                copyright:
+                  x-observed: null in every capture
+                description:
+                  x-observed: null in every capture
+                height:
+                  type: integer
+                url:
+                  type: string
+                width:
+                  type: integer
+              type: object
+            showIndicatesGolfBallUsageLogo:
+              type: boolean
+            showLeaderboardSponsorLogo:
+              type: boolean
+            showPlayerSponsors:
+              type: boolean
+            showPointsRaceColumn:
+              type: boolean
+            showPointsRaceLogo:
+              type: boolean
+            tournament:
+              properties:
+                availableYears:
+                  items:
+                    type: integer
+                  type: array
+                endDate:
+                  type: string
+                rounds:
+                  items:
+                    properties:
+                      name:
+                        type: string
+                      roundFormat:
+                        type: string
+                      roundNum:
+                        type: integer
+                      selected:
+                        type: boolean
+                    type: object
+                  type: array
+                startDate:
+                  type: string
+                totalRounds:
+                  type: integer
+                tournamentId:
+                  description: Season and tournament number in one integer (2026077).
+                  type: integer
+                year:
+                  type: integer
+              type: object
+          type: object
+      type: object
+    EpsonScorecard:
+      properties:
+        processingTime:
+          type: number
+        result:
+          properties:
+            hideStats:
+              type: boolean
+            labels:
+              properties:
+                drivingDistance:
+                  type: string
+                fairwaysHit:
+                  type: string
+                greensInRegulation:
+                  type: string
+                hole:
+                  type: string
+                in:
+                  type: string
+                out:
+                  type: string
+                par:
+                  type: string
+                putts:
+                  type: string
+                puttsPerRound:
+                  type: string
+                roundPrefix:
+                  type: string
+                roundStats:
+                  type: string
+                sandSaves:
+                  type: string
+                status:
+                  type: string
+                tot:
+                  type: string
+                totalStats:
+                  type: string
+              type: object
+            scorecards:
+              items:
+                properties:
+                  holes:
+                    items:
+                      properties:
+                        label:
+                          type: string
+                        par:
+                          type: integer
+                        yardage:
+                          type: integer
+                      type: object
+                    type: array
+                  player:
+                    properties:
+                      countryAbbr:
+                        type: string
+                      firstName:
+                        type: string
+                      flagImage:
+                        properties:
+                          altText:
+                            type: string
+                          copyright:
+                            x-observed: null in every capture
+                          description:
+                            x-observed: null in every capture
+                          height:
+                            type: integer
+                          url:
+                            type: string
+                          width:
+                            type: integer
+                        type: object
+                      hasProfile:
+                        type: boolean
+                      isAmateur:
+                        type: boolean
+                      isClubPro:
+                        type: boolean
+                      isSponsored:
+                        type: boolean
+                      lastName:
+                        type: string
+                      playerId:
+                        description: Player id, shared by the two tours' sites.
+                        type: integer
+                      profileImage:
+                        properties:
+                          altText:
+                            type: string
+                          copyright:
+                            x-observed: null in every capture
+                          description:
+                            x-observed: null in every capture
+                          height:
+                            type: integer
+                          url:
+                            type: string
+                          width:
+                            type: integer
+                        type: object
+                      profileLink:
+                        properties:
+                          href:
+                            type: string
+                          pageTags:
+                            items:
+                              type: string
+                            type: array
+                          target:
+                            type: string
+                          text:
+                            type: string
+                        type: object
+                      shortName:
+                        type: string
+                      tags:
+                        items:
+                          type: string
+                        type: array
+                    type: object
+                  roundName:
+                    type: string
+                  roundNum:
+                    type: integer
+                  roundStats:
+                    properties:
+                      driveDist:
+                        type: string
+                      fairways:
+                        type: string
+                      girs:
+                        description: Greens in regulation.
+                        type: string
+                      putts:
+                        type: string
+                      sandSaves:
+                        type: string
+                    type: object
+                  scores:
+                    items:
+                      properties:
+                        holeNum:
+                          type: integer
+                        score:
+                          type: string
+                        toPar:
+                          description: Score against par.
+                          type: string
+                        toParName:
+                          type: string
+                        toParText:
+                          type: string
+                      type: object
+                    type: array
+                  statuses:
+                    items:
+                      type: string
+                    type: array
+                  totals:
+                    properties:
+                      in:
+                        type: integer
+                      out:
+                        type: integer
+                      parIn:
+                        type: integer
+                      parOut:
+                        type: integer
+                      parTotal:
+                        type: integer
+                      toPar:
+                        description: Score against par.
+                        type: string
+                      total:
+                        type: integer
+                    type: object
+                type: object
+              type: array
+            totalStats:
+              properties:
+                driveDist:
+                  type: string
+                fairways:
+                  type: string
+                girs:
+                  description: Greens in regulation.
+                  type: string
+                putts:
+                  type: string
+                sandSaves:
+                  type: string
+              type: object
+          type: object
+      type: object
+    EpsonStatTables:
+      properties:
+        placeholders:
+          items:
+            properties:
+              renderings:
+                items:
+                  properties:
+                    data:
+                      properties:
+                        selector:
+                          properties:
+                            allowCareer:
+                              type: boolean
+                            careerLabel:
+                              type: string
+                            careerYear:
+                              type: integer
+                            list:
+                              items:
+                                properties:
+                                  allowCareer:
+                                    type: boolean
+                                  allowSort:
+                                    type: boolean
+                                  allowTournamentFilter:
+                                    type: boolean
+                                  description:
+                                    type: string
+                                  id:
+                                    type: string
+                                  longDescription:
+                                    type: string
+                                  name:
+                                    type: string
+                                  sponsorshipLogo:
+                                    x-observed: null in every capture
+                                  sponsorshipText:
+                                    type: string
+                                type: object
+                              type: array
+                            tournamentSelectLabel:
+                              type: string
+                            tournamentSelectText:
+                              type: string
+                            years:
+                              items:
+                                type: integer
+                              type: array
+                          type: object
+                      type: object
+                  type: object
+                type: array
+            type: object
+          type: array
+      type: object
+    EpsonStatsTable:
+      properties:
+        processingTime:
+          type: number
+        result:
+          properties:
+            allowCareer:
+              type: boolean
+            allowSort:
+              type: boolean
+            allowTournamentFilter:
+              type: boolean
+            columns:
+              items:
+                properties:
+                  fieldName:
+                    description: Key of the column in this table.
+                    type: string
+                  hideMobile:
+                    type: boolean
+                  mobileWidth:
+                    type: string
+                  text:
+                    type: string
+                  width:
+                    type: string
+                type: object
+              type: array
+            description:
+              type: string
+            rows:
+              items:
+                properties:
+                  fields:
+                    items:
+                      properties:
+                        currentRank:
+                          type: integer
+                        currentRankFormat:
+                          type: string
+                        fieldName:
+                          description: Key of the column in this table.
+                          type: string
+                        isCareer:
+                          type: boolean
+                        isNull:
+                          type: boolean
+                        isPlayer:
+                          type: boolean
+                        isPlayers:
+                          type: boolean
+                        isRankField:
+                          type: boolean
+                        isTournament:
+                          type: boolean
+                        name:
+                          type: string
+                        player:
+                          properties:
+                            countryAbbr:
+                              type: string
+                            firstName:
+                              type: string
+                            flagImage:
+                              properties:
+                                altText:
+                                  x-observed: null in every capture
+                                copyright:
+                                  x-observed: null in every capture
+                                description:
+                                  x-observed: null in every capture
+                                height:
+                                  type: integer
+                                url:
+                                  type: string
+                                width:
+                                  type: integer
+                              type: object
+                            lastName:
+                              type: string
+                            playerId:
+                              description: Player id, shared by the two tours' sites.
+                              type: integer
+                            profileImage:
+                              properties:
+                                altText:
+                                  type: string
+                                copyright:
+                                  x-observed: null in every capture
+                                description:
+                                  x-observed: null in every capture
+                                height:
+                                  type: integer
+                                url:
+                                  type: string
+                                width:
+                                  type: integer
+                              type: object
+                            profileLink:
+                              properties:
+                                href:
+                                  type: string
+                                pageTags:
+                                  items:
+                                    type: string
+                                  type: array
+                                target:
+                                  type: string
+                                text:
+                                  type: string
+                              type:
+                              - object
+                              - 'null'
+                            profileUrl:
+                              x-observed: null in every capture
+                            shortName:
+                              type: string
+                          type: object
+                        previousRank:
+                          type: integer
+                        previousRankFormat:
+                          type: string
+                        rankField:
+                          properties:
+                            currentRank:
+                              type: integer
+                            currentRankFormat:
+                              type: string
+                            fieldName:
+                              description: Key of the column in this table.
+                              type: string
+                            isCareer:
+                              type: boolean
+                            isNull:
+                              type: boolean
+                            isPlayer:
+                              type: boolean
+                            isPlayers:
+                              type: boolean
+                            isRankField:
+                              type: boolean
+                            isTournament:
+                              type: boolean
+                            name:
+                              type: string
+                            previousRank:
+                              type: integer
+                            previousRankFormat:
+                              type: string
+                            rankMovement:
+                              type: integer
+                            rankMovementSign:
+                              type: integer
+                            shortName:
+                              type: string
+                            shortValueFormat:
+                              x-observed: null in every capture
+                            sortValue:
+                              description: The value the site sorts by.
+                              type: integer
+                            value:
+                              type: integer
+                            valueFormat:
+                              description: The value as the site prints it.
+                              type: string
+                          type: object
+                        rankMovement:
+                          type: integer
+                        rankMovementSign:
+                          type: integer
+                        shortName:
+                          type: string
+                        shortValueFormat:
+                          x-observed: null in every capture
+                        sortValue:
+                          description: The value the site sorts by.
+                          type:
+                          - integer
+                          - number
+                          - string
+                        value:
+                          type: number
+                        valueFormat:
+                          description: The value as the site prints it.
+                          type: string
+                      type: object
+                    type: array
+                type: object
+              type: array
+            sponsorshipLogo:
+              x-observed: null in every capture
+            sponsorshipText:
+              type: string
+            title:
+              type: string
+          type: object
+      type: object
+    EpsonTournaments:
+      properties:
+        processingTime:
+          type: number
+        result:
+          properties:
+            months:
+              items:
+                properties:
+                  list:
+                    items:
+                      properties:
+                        broadcasts:
+                          x-observed: null in every capture
+                        buttonLink:
+                          properties:
+                            href:
+                              type: string
+                            pageTags:
+                              items:
+                                type: string
+                              type: array
+                            target:
+                              x-observed: null in every capture
+                            text:
+                              type: string
+                          type: object
+                        buttonLinkText:
+                          type: string
+                        course:
+                          type: string
+                        dateRange:
+                          type: string
+                        hasPoints:
+                          type: boolean
+                        hasPurse:
+                          type: boolean
+                        isComplete:
+                          type: boolean
+                        link:
+                          properties:
+                            href:
+                              type: string
+                            pageTags:
+                              items:
+                                type: string
+                              type: array
+                            target:
+                              type: string
+                            text:
+                              type: string
+                          type: object
+                        location:
+                          type: string
+                        logo:
+                          properties:
+                            altText:
+                              type: string
+                            copyright:
+                              x-observed: null in every capture
+                            description:
+                              x-observed: null in every capture
+                            height:
+                              type: integer
+                            url:
+                              type: string
+                            width:
+                              type: integer
+                          type: object
+                        month:
+                          type: string
+                        name:
+                          type: string
+                        points:
+                          type: string
+                        purse:
+                          type: string
+                        tournamentCode:
+                          description: Letter code of the tournament, stable across seasons (CMET).
+                          type: string
+                        winners:
+                          items:
+                            properties:
+                              flagImage:
+                                properties:
+                                  altText:
+                                    x-observed: null in every capture
+                                  copyright:
+                                    x-observed: null in every capture
+                                  description:
+                                    x-observed: null in every capture
+                                  height:
+                                    type: integer
+                                  url:
+                                    type: string
+                                  width:
+                                    type: integer
+                                type: object
+                              image:
+                                properties:
+                                  altText:
+                                    type: string
+                                  copyright:
+                                    x-observed: null in every capture
+                                  description:
+                                    x-observed: null in every capture
+                                  height:
+                                    type: integer
+                                  url:
+                                    type: string
+                                  width:
+                                    type: integer
+                                type: object
+                              name:
+                                type: string
+                              profileLink:
+                                properties:
+                                  href:
+                                    type: string
+                                  pageTags:
+                                    items:
+                                      type: string
+                                    type: array
+                                  target:
+                                    type: string
+                                  text:
+                                    type: string
+                                type: object
+                              year:
+                                type: integer
+                            type: object
+                          type: array
+                      type: object
+                    type: array
+                  month:
+                    type: string
+                type: object
+              type: array
+          type: object
+      type: object
+    PastWinners:
+      properties:
+        processingTime:
+          type: number
+        result:
+          items:
+            properties:
+              championLabel:
+                type: string
+              earnings:
+                type: string
+              earningsLabel:
+                type: string
+              player:
+                properties:
+                  age:
+                    type: integer
+                  country:
+                    type: string
+                  countryAbbr:
+                    type: string
+                  firstName:
+                    type: string
+                  flagImage:
+                    properties:
+                      altText:
+                        x-observed: null in every capture
+                      copyright:
+                        x-observed: null in every capture
+                      description:
+                        x-observed: null in every capture
+                      height:
+                        type: integer
+                      url:
+                        type: string
+                      width:
+                        type: integer
+                    type: object
+                  gladiatorImage:
+                    properties:
+                      altText:
+                        type: string
+                      copyright:
+                        x-observed: null in every capture
+                      description:
+                        x-observed: null in every capture
+                      height:
+                        type: integer
+                      url:
+                        type: string
+                      width:
+                        type: integer
+                    type: object
+                  hideProfile:
+                    type: boolean
+                  inactive:
+                    type: boolean
+                  isAmateur:
+                    type: boolean
+                  isRookie:
+                    type: boolean
+                  isSponsored:
+                    type: boolean
+                  lastName:
+                    type: string
+                  oneLiner:
+                    type: string
+                  overrideShortFirstName:
+                    type: string
+                  playerId:
+                    description: Player id, shared by the two tours' sites.
+                    type: integer
+                  profileImage:
+                    properties:
+                      altText:
+                        type: string
+                      copyright:
+                        x-observed: null in every capture
+                      description:
+                        x-observed: null in every capture
+                      height:
+                        type: integer
+                      url:
+                        type: string
+                      width:
+                        type: integer
+                    type: object
+                  profileLink:
+                    properties:
+                      href:
+                        type: string
+                      pageTags:
+                        items:
+                          type: string
+                        type: array
+                      target:
+                        type: string
+                      text:
+                        type: string
+                    type: object
+                  profileUrl:
+                    type: string
+                  pronunciation:
+                    type: string
+                  rookieYear:
+                    type: integer
+                  shortName:
+                    type: string
+                  social:
+                    x-observed: null in every capture
+                  tags:
+                    items:
+                      type: string
+                    type: array
+                  tourId:
+                    type: integer
+                  yearJoined:
+                    type: integer
+                type: object
+              teamImage:
+                x-observed: null in every capture
+              toPar:
+                description: Score against par.
+                type: string
+              totalStrokes:
+                type: string
+              year:
+                type: integer
+              yearLabel:
+                type: string
+            type: object
+          type: array
+      type: object
+    PlayerProfile:
+      properties:
+        contextItem:
+          properties:
+            age:
+              type: integer
+            country:
+              type: string
+            countryAbbr:
+              type: string
+            firstName:
+              type: string
+            flagImage:
+              properties:
+                altText:
+                  x-observed: null in every capture
+                copyright:
+                  x-observed: null in every capture
+                description:
+                  x-observed: null in every capture
+                height:
+                  type: integer
+                url:
+                  type: string
+                width:
+                  type: integer
+              type: object
+            gladiatorImage:
+              properties:
+                altText:
+                  type: string
+                copyright:
+                  x-observed: null in every capture
+                description:
+                  x-observed: null in every capture
+                height:
+                  type: integer
+                url:
+                  type: string
+                width:
+                  type: integer
+              type: object
+            hideProfile:
+              type: boolean
+            inactive:
+              type: boolean
+            isAmateur:
+              type: boolean
+            isRookie:
+              type: boolean
+            isSponsored:
+              type: boolean
+            lastName:
+              type: string
+            oneLiner:
+              type: string
+            overrideShortFirstName:
+              type: string
+            playerId:
+              description: Player id, shared by the two tours' sites.
+              type: integer
+            profileImage:
+              properties:
+                altText:
+                  type: string
+                copyright:
+                  x-observed: null in every capture
+                description:
+                  x-observed: null in every capture
+                height:
+                  type: integer
+                url:
+                  type: string
+                width:
+                  type: integer
+              type: object
+            profileLink:
+              properties:
+                href:
+                  type: string
+                pageTags:
+                  items:
+                    type: string
+                  type: array
+                target:
+                  type: string
+                text:
+                  type: string
+              type: object
+            profileUrl:
+              type: string
+            pronunciation:
+              type: string
+            rookieYear:
+              type: integer
+            shortName:
+              type: string
+            social:
+              x-observed: null in every capture
+            tags:
+              items:
+                type: string
+              type: array
+            tourId:
+              type: integer
+            yearJoined:
+              type: integer
+          type: object
+      type: object
+    PlayerResultYears:
+      properties:
+        processingTime:
+          type: number
+        result:
+          items:
+            type: integer
+          type: array
+      type: object
+    PlayerResults:
+      properties:
+        processingTime:
+          type: number
+        result:
+          properties:
+            columns:
+              items:
+                properties:
+                  fieldName:
+                    description: Key of the column in this table.
+                    x-observed: null in every capture
+                  hideMobile:
+                    type: boolean
+                  mobileWidth:
+                    x-observed: null in every capture
+                  tags:
+                    items:
+                      type: string
+                    type: array
+                  text:
+                    type: string
+                  tooltip:
+                    properties:
+                      body:
+                        type: string
+                      title:
+                        type: string
+                    type: object
+                  width:
+                    x-observed: null in every capture
+                type: object
+              type: array
+            description:
+              x-observed: null in every capture
+            rows:
+              items:
+                properties:
+                  fields:
+                    items:
+                      properties:
+                        currentRank:
+                          type: integer
+                        currentRankFormat:
+                          x-observed: null in every capture
+                        isCareer:
+                          type: boolean
+                        isNull:
+                          type: boolean
+                        isPlayer:
+                          type: boolean
+                        isPlayers:
+                          type: boolean
+                        isRankField:
+                          type: boolean
+                        isTournament:
+                          type: boolean
+                        previousRank:
+                          type: integer
+                        previousRankFormat:
+                          x-observed: null in every capture
+                        rankMovement:
+                          type: integer
+                        rankMovementSign:
+                          type: integer
+                        shortValueFormat:
+                          x-observed: null in every capture
+                        sortValue:
+                          description: The value the site sorts by.
+                          x-observed: null in every capture
+                        tournament:
+                          properties:
+                            name:
+                              type: string
+                            startDate:
+                              type: string
+                            startDateFormat:
+                              type: string
+                            tournamentId:
+                              description: Season and tournament number in one integer (2026077).
+                              type: integer
+                            tournamentLink:
+                              properties:
+                                href:
+                                  type: string
+                                pageTags:
+                                  items:
+                                    type: string
+                                  type: array
+                                target:
+                                  type: string
+                                text:
+                                  type: string
+                              type: object
+                            url:
+                              type: string
+                          type: object
+                        value:
+                          type:
+                          - integer
+                          - number
+                          - string
+                        valueFormat:
+                          description: The value as the site prints it.
+                          type: string
+                      type: object
+                    type: array
+                type: object
+              type: array
+            sponsorshipLogo:
+              x-observed: null in every capture
+            sponsorshipText:
+              x-observed: null in every capture
+            title:
+              x-observed: null in every capture
+          type: object
+      type: object
+    Results:
+      properties:
+        processingTime:
+          type: number
+        result:
+          properties:
+            altPlayerSponsorLogo:
+              properties:
+                altText:
+                  type: string
+                copyright:
+                  x-observed: null in every capture
+                description:
+                  x-observed: null in every capture
+                height:
+                  type: integer
+                url:
+                  type: string
+                width:
+                  type: integer
+              type: object
+            compact:
+              type: boolean
+            entries:
+              items:
+                properties:
+                  ad:
+                    properties:
+                      accountId:
+                        type: string
+                      adUnit:
+                        type: string
+                      sizes:
+                        items:
+                          items:
+                            type: integer
+                          type: array
+                        type: array
+                    type: object
+                  entryId:
+                    description: One player's (or team's) entry in one tournament; the key of a scorecard.
+                    type: integer
+                  noScorecards:
+                    type: boolean
+                  player:
+                    properties:
+                      countryAbbr:
+                        type: string
+                      firstName:
+                        type: string
+                      flagImage:
+                        properties:
+                          altText:
+                            type: string
+                          copyright:
+                            x-observed: null in every capture
+                          description:
+                            x-observed: null in every capture
+                          height:
+                            type: integer
+                          url:
+                            type: string
+                          width:
+                            type: integer
+                        type: object
+                      hasProfile:
+                        type: boolean
+                      isAmateur:
+                        type: boolean
+                      isClubPro:
+                        type: boolean
+                      isSponsored:
+                        type: boolean
+                      lastName:
+                        type: string
+                      playerId:
+                        description: Player id, shared by the two tours' sites.
+                        type: integer
+                      profileImage:
+                        properties:
+                          altText:
+                            type: string
+                          copyright:
+                            x-observed: null in every capture
+                          description:
+                            x-observed: null in every capture
+                          height:
+                            type: integer
+                          url:
+                            type: string
+                          width:
+                            type: integer
+                        type: object
+                      profileLink:
+                        properties:
+                          href:
+                            type: string
+                          pageTags:
+                            items:
+                              type: string
+                            type: array
+                          target:
+                            type: string
+                          text:
+                            type: string
+                        type: object
+                      shortName:
+                        type: string
+                      tags:
+                        items:
+                          type: string
+                        type: array
+                    type: object
+                  players:
+                    x-observed: null in every capture
+                  points:
+                    type: string
+                  position:
+                    type: string
+                  prizeMoney:
+                    description: Prize money as text with the currency sign.
+                    type: string
+                  scores:
+                    items:
+                      type: string
+                    type: array
+                  toPar:
+                    description: Score against par.
+                    type: string
+                  total:
+                    type: integer
+                type: object
+              type: array
+            headers:
+              items:
+                properties:
+                  hideMobile:
+                    type: boolean
+                  tags:
+                    items:
+                      type: string
+                    type:
+                    - array
+                    - 'null'
+                  text:
+                    type: string
+                  tooltip:
+                    properties:
+                      body:
+                        type: string
+                      title:
+                        type: string
+                    type:
+                    - object
+                    - 'null'
+                type: object
+              type: array
+            includePoints:
+              type: boolean
+            indicatesGolfBallUsageLogo:
+              properties:
+                altText:
+                  type: string
+                copyright:
+                  x-observed: null in every capture
+                description:
+                  x-observed: null in every capture
+                height:
+                  type: integer
+                url:
+                  type: string
+                width:
+                  type: integer
+              type: object
+            labels:
+              properties:
+                allPlayers:
+                  type: string
+                favorites:
+                  type: string
+                playoff:
+                  type: string
+                playoffCourseHole:
+                  type: string
+                playoffHole:
+                  type: string
+                playoffHolePar:
+                  type: string
+              type: object
+            leaderboardPresentedByText:
+              type: string
+            leaderboardSponsorLogo:
+              properties:
+                altText:
+                  type: string
+                copyright:
+                  x-observed: null in every capture
+                description:
+                  x-observed: null in every capture
+                height:
+                  type: integer
+                url:
+                  type: string
+                width:
+                  type: integer
+              type: object
+            noScorecards:
+              type: boolean
+            playerSponsorLogo:
+              properties:
+                altText:
+                  type: string
+                copyright:
+                  x-observed: null in every capture
+                description:
+                  x-observed: null in every capture
+                height:
+                  type: integer
+                url:
+                  type: string
+                width:
+                  type: integer
+              type: object
+            playoffs:
+              x-observed: null in every capture
+            pointsRaceLogo:
+              properties:
+                altText:
+                  type: string
+                copyright:
+                  x-observed: null in every capture
+                description:
+                  x-observed: null in every capture
+                height:
+                  type: integer
+                url:
+                  type: string
+                width:
+                  type: integer
+              type: object
+            showIndicatesGolfBallUsageLogo:
+              type: boolean
+            showLeaderboardSponsorLogo:
+              type: boolean
+            showPlayerSponsors:
+              type: boolean
+            showPointsRaceColumn:
+              type: boolean
+            showPointsRaceLogo:
+              type: boolean
+            tournament:
+              properties:
+                availableYears:
+                  items:
+                    type: integer
+                  type: array
+                endDate:
+                  type: string
+                rounds:
+                  items:
+                    properties:
+                      name:
+                        type: string
+                      roundFormat:
+                        type: string
+                      roundNum:
+                        type: integer
+                      selected:
+                        type: boolean
+                    type: object
+                  type: array
+                startDate:
+                  type: string
+                totalRounds:
+                  type: integer
+                tournamentId:
+                  description: Season and tournament number in one integer (2026077).
+                  type: integer
+                year:
+                  type: integer
+              type: object
+          type: object
+      type: object
+    Scorecard:
+      properties:
+        processingTime:
+          type: number
+        result:
+          properties:
+            hideStats:
+              type: boolean
+            labels:
+              properties:
+                drivingDistance:
+                  type: string
+                fairwaysHit:
+                  type: string
+                greensInRegulation:
+                  type: string
+                hole:
+                  type: string
+                in:
+                  type: string
+                out:
+                  type: string
+                par:
+                  type: string
+                putts:
+                  type: string
+                puttsPerRound:
+                  type: string
+                roundPrefix:
+                  type: string
+                roundStats:
+                  type: string
+                sandSaves:
+                  type: string
+                status:
+                  type: string
+                tot:
+                  type: string
+                totalStats:
+                  type: string
+              type: object
+            scorecards:
+              items:
+                properties:
+                  holes:
+                    items:
+                      properties:
+                        label:
+                          type: string
+                        par:
+                          type: integer
+                        yardage:
+                          type: integer
+                      type: object
+                    type: array
+                  player:
+                    properties:
+                      countryAbbr:
+                        type: string
+                      firstName:
+                        type: string
+                      flagImage:
+                        properties:
+                          altText:
+                            type: string
+                          copyright:
+                            x-observed: null in every capture
+                          description:
+                            x-observed: null in every capture
+                          height:
+                            type: integer
+                          url:
+                            type: string
+                          width:
+                            type: integer
+                        type: object
+                      hasProfile:
+                        type: boolean
+                      isAmateur:
+                        type: boolean
+                      isClubPro:
+                        type: boolean
+                      isSponsored:
+                        type: boolean
+                      lastName:
+                        type: string
+                      playerId:
+                        description: Player id, shared by the two tours' sites.
+                        type: integer
+                      profileImage:
+                        properties:
+                          altText:
+                            type: string
+                          copyright:
+                            x-observed: null in every capture
+                          description:
+                            x-observed: null in every capture
+                          height:
+                            type: integer
+                          url:
+                            type: string
+                          width:
+                            type: integer
+                        type: object
+                      profileLink:
+                        properties:
+                          href:
+                            type: string
+                          pageTags:
+                            items:
+                              type: string
+                            type: array
+                          target:
+                            type: string
+                          text:
+                            type: string
+                        type: object
+                      shortName:
+                        type: string
+                      tags:
+                        items:
+                          type: string
+                        type: array
+                    type: object
+                  roundName:
+                    type: string
+                  roundNum:
+                    type: integer
+                  roundStats:
+                    properties:
+                      driveDist:
+                        type: string
+                      fairways:
+                        type: string
+                      girs:
+                        description: Greens in regulation.
+                        type: string
+                      putts:
+                        type: string
+                      sandSaves:
+                        type: string
+                    type: object
+                  scores:
+                    items:
+                      properties:
+                        holeNum:
+                          type: integer
+                        score:
+                          type: string
+                        toPar:
+                          description: Score against par.
+                          type: string
+                        toParName:
+                          type: string
+                        toParText:
+                          type: string
+                      type: object
+                    type: array
+                  statuses:
+                    items:
+                      type: string
+                    type: array
+                  totals:
+                    properties:
+                      in:
+                        type: integer
+                      out:
+                        type: integer
+                      parIn:
+                        type: integer
+                      parOut:
+                        type: integer
+                      parTotal:
+                        type: integer
+                      toPar:
+                        description: Score against par.
+                        type: string
+                      total:
+                        type: integer
+                    type: object
+                type: object
+              type: array
+            totalStats:
+              properties:
+                driveDist:
+                  type: string
+                fairways:
+                  type: string
+                girs:
+                  description: Greens in regulation.
+                  type: string
+                putts:
+                  type: string
+                sandSaves:
+                  type: string
+              type: object
+          type: object
+      type: object
+    StatTables:
+      properties:
+        placeholders:
+          items:
+            properties:
+              renderings:
+                items:
+                  properties:
+                    data:
+                      properties:
+                        selector:
+                          properties:
+                            allowCareer:
+                              type: boolean
+                            careerLabel:
+                              type: string
+                            careerYear:
+                              type: integer
+                            list:
+                              items:
+                                properties:
+                                  allowCareer:
+                                    type: boolean
+                                  allowSort:
+                                    type: boolean
+                                  allowTournamentFilter:
+                                    type: boolean
+                                  description:
+                                    type: string
+                                  id:
+                                    type: string
+                                  longDescription:
+                                    type: string
+                                  name:
+                                    type: string
+                                  sponsorshipLogo:
+                                    x-observed: null in every capture
+                                  sponsorshipText:
+                                    type: string
+                                type: object
+                              type: array
+                            tournamentSelectLabel:
+                              type: string
+                            tournamentSelectText:
+                              type: string
+                            years:
+                              items:
+                                type: integer
+                              type: array
+                          type: object
+                      type: object
+                  type: object
+                type: array
+            type: object
+          type: array
+      type: object
+    StatTournaments:
+      properties:
+        processingTime:
+          type: number
+        result:
+          items:
+            properties:
+              selected:
+                type: boolean
+              text:
+                type: string
+              value:
+                type: string
+            type: object
+          type: array
+      type: object
+    StatsTable:
+      properties:
+        processingTime:
+          type: number
+        result:
+          properties:
+            allowCareer:
+              type: boolean
+            allowSort:
+              type: boolean
+            allowTournamentFilter:
+              type: boolean
+            columns:
+              items:
+                properties:
+                  fieldName:
+                    description: Key of the column in this table.
+                    type: string
+                  hideMobile:
+                    type: boolean
+                  mobileWidth:
+                    type: string
+                  text:
+                    type: string
+                  tooltip:
+                    properties:
+                      body:
+                        type: string
+                      title:
+                        type: string
+                    type: object
+                  width:
+                    type: string
+                type: object
+              type: array
+            description:
+              type: string
+            rows:
+              items:
+                properties:
+                  fields:
+                    items:
+                      properties:
+                        currentRank:
+                          type: integer
+                        currentRankFormat:
+                          type: string
+                        fieldName:
+                          description: Key of the column in this table.
+                          type: string
+                        isCareer:
+                          type: boolean
+                        isNull:
+                          type: boolean
+                        isPlayer:
+                          type: boolean
+                        isPlayers:
+                          type: boolean
+                        isRankField:
+                          type: boolean
+                        isTournament:
+                          type: boolean
+                        name:
+                          type: string
+                        player:
+                          properties:
+                            countryAbbr:
+                              type: string
+                            firstName:
+                              type: string
+                            flagImage:
+                              properties:
+                                altText:
+                                  x-observed: null in every capture
+                                copyright:
+                                  x-observed: null in every capture
+                                description:
+                                  x-observed: null in every capture
+                                height:
+                                  type: integer
+                                url:
+                                  type: string
+                                width:
+                                  type: integer
+                              type: object
+                            lastName:
+                              type: string
+                            playerId:
+                              description: Player id, shared by the two tours' sites.
+                              type: integer
+                            profileImage:
+                              properties:
+                                altText:
+                                  type: string
+                                copyright:
+                                  x-observed: null in every capture
+                                description:
+                                  x-observed: null in every capture
+                                height:
+                                  type: integer
+                                url:
+                                  type: string
+                                width:
+                                  type: integer
+                              type: object
+                            profileLink:
+                              properties:
+                                href:
+                                  type: string
+                                pageTags:
+                                  items:
+                                    type: string
+                                  type: array
+                                target:
+                                  type: string
+                                text:
+                                  type: string
+                              type: object
+                            profileUrl:
+                              x-observed: null in every capture
+                            shortName:
+                              type: string
+                          type: object
+                        previousRank:
+                          type: integer
+                        previousRankFormat:
+                          type: string
+                        rankField:
+                          properties:
+                            currentRank:
+                              type: integer
+                            currentRankFormat:
+                              type: string
+                            fieldName:
+                              description: Key of the column in this table.
+                              type: string
+                            isCareer:
+                              type: boolean
+                            isNull:
+                              type: boolean
+                            isPlayer:
+                              type: boolean
+                            isPlayers:
+                              type: boolean
+                            isRankField:
+                              type: boolean
+                            isTournament:
+                              type: boolean
+                            name:
+                              type: string
+                            previousRank:
+                              type: integer
+                            previousRankFormat:
+                              type: string
+                            rankMovement:
+                              type: integer
+                            rankMovementSign:
+                              type: integer
+                            shortName:
+                              type: string
+                            shortValueFormat:
+                              x-observed: null in every capture
+                            sortValue:
+                              description: The value the site sorts by.
+                              type: integer
+                            value:
+                              type: integer
+                            valueFormat:
+                              description: The value as the site prints it.
+                              type: string
+                          type: object
+                        rankMovement:
+                          type: integer
+                        rankMovementSign:
+                          type: integer
+                        shortName:
+                          type: string
+                        shortValueFormat:
+                          x-observed: null in every capture
+                        sortValue:
+                          description: The value the site sorts by.
+                          type:
+                          - integer
+                          - number
+                          - string
+                        tooltip:
+                          properties:
+                            body:
+                              type: string
+                            title:
+                              type: string
+                          type: object
+                        value:
+                          type: number
+                        valueFormat:
+                          description: The value as the site prints it.
+                          type: string
+                      type: object
+                    type: array
+                type: object
+              type: array
+            sponsorshipLogo:
+              x-observed: null in every capture
+            sponsorshipText:
+              type: string
+            title:
+              type: string
+          type: object
+      type: object
+    TournamentInfo:
+      properties:
+        processingTime:
+          type: number
+        result:
+          properties:
+            columns:
+              items:
+                properties:
+                  fieldName:
+                    description: Key of the column in this table.
+                    x-observed: null in every capture
+                  hideMobile:
+                    type: boolean
+                  mobileWidth:
+                    x-observed: null in every capture
+                  text:
+                    type: string
+                  width:
+                    x-observed: null in every capture
+                type: object
+              type: array
+            description:
+              x-observed: null in every capture
+            rows:
+              items:
+                properties:
+                  fields:
+                    items:
+                      properties:
+                        currentRank:
+                          type: integer
+                        currentRankFormat:
+                          x-observed: null in every capture
+                        isCareer:
+                          type: boolean
+                        isNull:
+                          type: boolean
+                        isPlayer:
+                          type: boolean
+                        isPlayers:
+                          type: boolean
+                        isRankField:
+                          type: boolean
+                        isTournament:
+                          type: boolean
+                        previousRank:
+                          type: integer
+                        previousRankFormat:
+                          x-observed: null in every capture
+                        rankMovement:
+                          type: integer
+                        rankMovementSign:
+                          type: integer
+                        shortValueFormat:
+                          type:
+                          - string
+                          - 'null'
+                        sortValue:
+                          description: The value the site sorts by.
+                          x-observed: null in every capture
+                        valueFormat:
+                          description: The value as the site prints it.
+                          type: string
+                      type: object
+                    type: array
+                type: object
+              type: array
+            sponsorshipLogo:
+              x-observed: null in every capture
+            sponsorshipText:
+              x-observed: null in every capture
+            title:
+              x-observed: null in every capture
+          type: object
+      type: object
+    Tournaments:
+      properties:
+        processingTime:
+          type: number
+        result:
+          properties:
+            months:
+              items:
+                properties:
+                  list:
+                    items:
+                      properties:
+                        broadcasts:
+                          x-observed: null in every capture
+                        buttonLink:
+                          properties:
+                            href:
+                              type: string
+                            pageTags:
+                              items:
+                                type: string
+                              type: array
+                            target:
+                              x-observed: null in every capture
+                            text:
+                              type: string
+                          type:
+                          - object
+                          - 'null'
+                        buttonLinkText:
+                          type: string
+                        course:
+                          type: string
+                        dateRange:
+                          type: string
+                        hasPoints:
+                          type: boolean
+                        hasPurse:
+                          type: boolean
+                        isComplete:
+                          type: boolean
+                        link:
+                          properties:
+                            href:
+                              type: string
+                            pageTags:
+                              items:
+                                type: string
+                              type: array
+                            target:
+                              type: string
+                            text:
+                              type: string
+                          type: object
+                        location:
+                          type: string
+                        logo:
+                          properties:
+                            altText:
+                              type: string
+                            copyright:
+                              x-observed: null in every capture
+                            description:
+                              x-observed: null in every capture
+                            height:
+                              type: integer
+                            url:
+                              type: string
+                            width:
+                              type: integer
+                          type: object
+                        month:
+                          type: string
+                        name:
+                          type: string
+                        points:
+                          type: string
+                        purse:
+                          type:
+                          - string
+                          - 'null'
+                        tournamentCode:
+                          description: Letter code of the tournament, stable across seasons (CMET).
+                          type: string
+                        winners:
+                          items:
+                            properties:
+                              flagImage:
+                                properties:
+                                  altText:
+                                    x-observed: null in every capture
+                                  copyright:
+                                    x-observed: null in every capture
+                                  description:
+                                    x-observed: null in every capture
+                                  height:
+                                    type: integer
+                                  url:
+                                    type: string
+                                  width:
+                                    type: integer
+                                type:
+                                - object
+                                - 'null'
+                              image:
+                                properties:
+                                  altText:
+                                    type: string
+                                  copyright:
+                                    x-observed: null in every capture
+                                  description:
+                                    x-observed: null in every capture
+                                  height:
+                                    type: integer
+                                  url:
+                                    type: string
+                                  width:
+                                    type: integer
+                                type: object
+                              name:
+                                type: string
+                              profileLink:
+                                properties:
+                                  href:
+                                    type: string
+                                  pageTags:
+                                    items:
+                                      type: string
+                                    type: array
+                                  target:
+                                    type: string
+                                  text:
+                                    type: string
+                                type:
+                                - object
+                                - 'null'
+                              year:
+                                type: integer
+                            type: object
+                          type: array
+                      type: object
+                    type: array
+                  month:
+                    type: string
+                type: object
+              type: array
+          type: object
+      type: object
+info:
+  description: 'LPGA Tour and Epson Tour data as the two tour sites read it: one JSON API under /-/ on
+    each host, with the same routes and shapes. Schedules, results, hole-by-hole scorecards with round
+    statistics, season and tournament statistic tables, player results by season and player profiles.
+    Plain GET, no key. Every operation is documented for the LPGA host; the Epson operations show the
+    same route on the Epson host. Shapes from the short excerpts in lpga/captures/. Not official or supported.'
+  title: LPGA Tour and Epson Tour site API (www.lpga.com, www.epsontour.com)
+  version: '2026-12-22'
+openapi: 3.1.0
+paths:
+  /page/json:
+    get:
+      description: 'The statistic tables of one section, with the table ids StatsTable takes. sdv-py:
+        `lpga_stat_tables`.'
+      operationId: StatTables
+      parameters:
+      - description: Section page; the bare page is strokes gained.
+        example: /stats-and-rankings
+        in: query
+        name: url
+        required: true
+        schema:
+          enum:
+          - /stats-and-rankings
+          - /stats-and-rankings/putting
+          - /stats-and-rankings/driving
+          - /stats-and-rankings/approach-the-green
+          - /stats-and-rankings/around-the-green
+          - /stats-and-rankings/scoring
+          - /stats-and-rankings/money-and-finishes
+          - /stats-and-rankings/points
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StatTables'
+          description: OK
+      summary: The statistic tables of one section, with the table ids StatsTable takes.
+      x-partial: placeholders.renderings.data.selector
+      x-rows: placeholders.renderings.data.selector.list
+  /page/json#EpsonStatTables:
+    get:
+      description: 'The Epson Tour''s statistic tables, with its own table ids. sdv-py: `lpga_stat_tables`.'
+      operationId: EpsonStatTables
+      parameters:
+      - description: Section page, as in StatTables.
+        example: /stats-and-rankings/money-and-finishes
+        in: query
+        name: url
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EpsonStatTables'
+          description: OK
+      summary: The Epson Tour's statistic tables, with its own table ids.
+      x-partial: placeholders.renderings.data.selector
+      x-rows: placeholders.renderings.data.selector.list
+    servers:
+    - url: https://www.epsontour.com/-
+  /page/json#PlayerProfile:
+    get:
+      description: 'A player''s profile; name, age, country, rookie season, year joined. sdv-py: `lpga_player`.'
+      operationId: PlayerProfile
+      parameters:
+      - description: The player's profileLink.href, which holds both the name and the id.
+        example: /athletes/jeeno-thitikul/99069/overview
+        in: query
+        name: url
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PlayerProfile'
+          description: OK
+      summary: A player's profile; name, age, country, rookie season, year joined.
+      x-partial: contextItem
+      x-rows: contextItem
+  /statistics/playertournamentresults:
+    get:
+      description: 'A player''s tournaments in one season; position, rounds, score to par, money and points.
+        sdv-py: `lpga_player_results`.'
+      operationId: PlayerResults
+      parameters:
+      - description: Player id.
+        example: 99069
+        in: query
+        name: playerId
+        required: true
+        schema:
+          type: integer
+      - description: Season (YYYY).
+        example: 2026
+        in: query
+        name: year
+        required: true
+        schema:
+          type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PlayerResults'
+          description: OK
+      summary: A player's tournaments in one season; position, rounds, score to par, money and points.
+      x-rows: result.rows
+  /statistics/playertournamentyears:
+    get:
+      description: 'The seasons a player has tournament results for. sdv-py: `lpga_player_seasons`.'
+      operationId: PlayerResultYears
+      parameters:
+      - description: Player id.
+        example: 99069
+        in: query
+        name: playerId
+        required: true
+        schema:
+          type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PlayerResultYears'
+          description: OK
+      summary: The seasons a player has tournament results for.
+      x-rows: result
+  /statistics/statstable:
+    get:
+      description: 'One statistic table for a season, or for one tournament of it. sdv-py: `lpga_stats`.'
+      operationId: StatsTable
+      parameters:
+      - description: Season (YYYY).
+        example: 2026
+        in: query
+        name: year
+        required: true
+        schema:
+          type: integer
+      - description: Table id from StatTables.
+        example: 299e3094-a7ec-40a9-8ace-7b2721af6e02
+        in: query
+        name: tableId
+        required: true
+        schema:
+          type: string
+      - description: Tournament id, for the tables whose allowTournamentFilter is true.
+        in: query
+        name: tournamentId
+        required: false
+        schema:
+          type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StatsTable'
+          description: OK
+      summary: One statistic table for a season, or for one tournament of it.
+      x-rows: result.rows
+  /statistics/statstable#EpsonStatsTable:
+    get:
+      description: 'One Epson Tour statistic table for a season. sdv-py: `lpga_stats`.'
+      operationId: EpsonStatsTable
+      parameters:
+      - description: Season (YYYY).
+        example: 2026
+        in: query
+        name: year
+        required: true
+        schema:
+          type: integer
+      - description: Table id from EpsonStatTables.
+        example: eb712df1-4fcc-405f-b91e-6168d267bed3
+        in: query
+        name: tableId
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EpsonStatsTable'
+          description: OK
+      summary: One Epson Tour statistic table for a season.
+      x-rows: result.rows
+    servers:
+    - url: https://www.epsontour.com/-
+  /statistics/tournamentSelect:
+    get:
+      description: 'The tournaments of a season that have their own statistic tables. sdv-py: `lpga_stat_tournaments`.'
+      operationId: StatTournaments
+      parameters:
+      - description: Season (YYYY).
+        example: 2026
+        in: query
+        name: year
+        required: true
+        schema:
+          type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StatTournaments'
+          description: OK
+      summary: The tournaments of a season that have their own statistic tables.
+      x-rows: result
+  /statistics/tournamentpastwinnerscarousel:
+    get:
+      description: 'A tournament''s past champions. sdv-py: `lpga_past_winners`.'
+      operationId: PastWinners
+      parameters:
+      - description: Tournament letter code, the tournamentCode of the schedule.
+        example: CMET
+        in: query
+        name: tournamentCode
+        required: true
+        schema:
+          type: string
+      - description: How many editions, latest first.
+        example: 5
+        in: query
+        name: count
+        required: false
+        schema:
+          type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PastWinners'
+          description: OK
+      summary: A tournament's past champions.
+      x-rows: result
+  /tournaments/infoline:
+    get:
+      description: 'A tournament''s par, yardage, points and purse. sdv-py: `lpga_tournament_info`.'
+      operationId: TournamentInfo
+      parameters:
+      - description: Tournament letter code, the tournamentCode of the schedule.
+        example: CMET
+        in: query
+        name: code
+        required: true
+        schema:
+          type: string
+      - description: Season (YYYY).
+        example: 2026
+        in: query
+        name: year
+        required: true
+        schema:
+          type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TournamentInfo'
+          description: OK
+      summary: A tournament's par, yardage, points and purse.
+      x-rows: result.rows
+  /tournaments/list:
+    get:
+      description: 'A season''s schedule by month; dates, course, purse, defending champion and winner.
+        sdv-py: `lpga_schedule`.'
+      operationId: Tournaments
+      parameters:
+      - description: Season (YYYY).
+        example: 2026
+        in: query
+        name: year
+        required: true
+        schema:
+          type: integer
+      - description: Which part of the season to list.
+        example: all
+        in: query
+        name: state
+        required: false
+        schema:
+          enum:
+          - all
+          - past
+          - upcoming
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Tournaments'
+          description: OK
+      summary: A season's schedule by month; dates, course, purse, defending champion and winner.
+      x-rows: result.months.list
+  /tournaments/list#EpsonTournaments:
+    get:
+      description: 'The Epson Tour''s schedule; the same route on the Epson host. sdv-py: `lpga_schedule`.'
+      operationId: EpsonTournaments
+      parameters:
+      - description: Season (YYYY).
+        example: 2026
+        in: query
+        name: year
+        required: true
+        schema:
+          type: integer
+      - description: Which part of the season to list.
+        example: all
+        in: query
+        name: state
+        required: false
+        schema:
+          enum:
+          - all
+          - past
+          - upcoming
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EpsonTournaments'
+          description: OK
+      summary: The Epson Tour's schedule; the same route on the Epson host.
+      x-rows: result.months.list
+    servers:
+    - url: https://www.epsontour.com/-
+  /tournaments/results:
+    get:
+      description: 'One tournament''s finishing order; position, rounds, total, score to par, prize money
+        and points. sdv-py: `lpga_results`.'
+      operationId: Results
+      parameters:
+      - description: Tournament letter code, the tournamentCode of the schedule.
+        example: CMET
+        in: query
+        name: code
+        required: true
+        schema:
+          type: string
+      - description: Season (YYYY); omitted, the latest edition.
+        example: 2026
+        in: query
+        name: year
+        required: false
+        schema:
+          type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Results'
+          description: OK
+      summary: One tournament's finishing order; position, rounds, total, score to par, prize money and
+        points.
+      x-rows: result.entries
+  /tournaments/results#EpsonResults:
+    get:
+      description: 'One Epson Tour tournament''s finishing order. sdv-py: `lpga_results`.'
+      operationId: EpsonResults
+      parameters:
+      - description: Tournament letter code, the tournamentCode of the schedule.
+        example: DAFL
+        in: query
+        name: code
+        required: true
+        schema:
+          type: string
+      - description: Season (YYYY).
+        example: 2026
+        in: query
+        name: year
+        required: true
+        schema:
+          type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EpsonResults'
+          description: OK
+      summary: One Epson Tour tournament's finishing order.
+      x-rows: result.entries
+    servers:
+    - url: https://www.epsontour.com/-
+  /tournaments/scorecard:
+    get:
+      description: 'One entry''s hole-by-hole scorecards, one per round, with fairways, driving distance,
+        putts and greens. sdv-py: `lpga_scorecard`.'
+      operationId: Scorecard
+      parameters:
+      - description: Tournament id, season and number in one integer.
+        example: 2026077
+        in: query
+        name: tournamentId
+        required: true
+        schema:
+          type: integer
+      - description: Entry id from the results.
+        example: 208960
+        in: query
+        name: entryId
+        required: true
+        schema:
+          type: integer
+      - description: Round the site opens on. The answer carries every round.
+        example: 1
+        in: query
+        name: roundNum
+        required: false
+        schema:
+          type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Scorecard'
+          description: OK
+      summary: One entry's hole-by-hole scorecards, one per round, with fairways, driving distance, putts
+        and greens.
+      x-rows: result.scorecards
+  /tournaments/scorecard#EpsonScorecard:
+    get:
+      description: 'One Epson Tour entry''s scorecards. sdv-py: `lpga_scorecard`.'
+      operationId: EpsonScorecard
+      parameters:
+      - description: Tournament id, season and number in one integer.
+        example: 2026069
+        in: query
+        name: tournamentId
+        required: true
+        schema:
+          type: integer
+      - description: Entry id from the results.
+        example: 228635
+        in: query
+        name: entryId
+        required: true
+        schema:
+          type: integer
+      - description: Round the site opens on.
+        example: 1
+        in: query
+        name: roundNum
+        required: false
+        schema:
+          type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EpsonScorecard'
+          description: OK
+      summary: One Epson Tour entry's scorecards.
+      x-rows: result.scorecards
+    servers:
+    - url: https://www.epsontour.com/-
+servers:
+- url: https://www.lpga.com/-
