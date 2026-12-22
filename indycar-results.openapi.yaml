@@ -1,0 +1,479 @@
+components:
+  schemas:
+    AllTimeWinnerSeriesByYear:
+      items:
+        properties:
+          Name:
+            type: string
+          SeriesID:
+            type: integer
+        type: object
+      type: array
+    AllTimeWinnersByYearSeries:
+      items:
+        properties:
+          CarInfo:
+            type: string
+          CarNumber:
+            type: string
+          DriverName:
+            type: string
+          DriversID:
+            type: integer
+          FirstName:
+            type: string
+          Gap:
+            x-observed: null in every capture
+          LastName:
+            type: string
+          PositionFinish:
+            type: integer
+          PositionStart:
+            type: integer
+          RaceDate:
+            type: string
+          RaceDateTime:
+            type: string
+          SpeedAvg:
+            type: string
+          TeamName:
+            type: string
+          TrackName:
+            type: string
+          TrackType:
+            type: string
+        type: object
+      type: array
+    DriversByYear:
+      items:
+        properties:
+          BestFinish:
+            type: integer
+          DriverOverrideID:
+            type: integer
+          FirstName:
+            type: string
+          LastName:
+            type: string
+          OverallPosition:
+            type: integer
+          TotalPoles:
+            type: integer
+          TotalTop5:
+            type: integer
+          TotalWins:
+            type: integer
+        type: object
+      type: array
+    EventsByYearSeries:
+      items:
+        properties:
+          EventID:
+            type: integer
+          EventName:
+            type: string
+          Sessions:
+            x-observed: null in every capture
+        type: object
+      type: array
+    EventsSessionDetails:
+      properties:
+        EventName:
+          type: string
+        SessionDate:
+          type: string
+        SessionDateFormatted:
+          type: string
+        SessionName:
+          type: string
+        SessionReports:
+          items:
+            properties:
+              DocumentID:
+                type: string
+              DocumentType:
+                type: string
+              FileType:
+                type: string
+              IsActive:
+                type: boolean
+              Name:
+                type: string
+              SortOrder:
+                type: integer
+              Url:
+                type: string
+              modified_date:
+                type: string
+            type: object
+          type: array
+        SessionType:
+          type: string
+        TrackType:
+          type: string
+        records:
+          items:
+            properties:
+              BestLapTime:
+                type: string
+              BestSpeed:
+                type:
+                - number
+                - 'null'
+              BestSpeedFormatted:
+                type:
+                - string
+                - 'null'
+              CarNumber:
+                type: string
+              Difference:
+                type: string
+              DriverName:
+                type: string
+              DriverOverrideID:
+                type: integer
+              DriverUrl:
+                type: string
+              DriversID:
+                type: integer
+              ElapsedTime:
+                type: string
+              EventsEntrylistID:
+                type: integer
+              EventsSessionsDetailsID:
+                type: integer
+              EventsSessionsID:
+                type: integer
+              FirstName:
+                type: string
+              Gap:
+                x-observed: null in every capture
+              InLap:
+                x-observed: null in every capture
+              IsDeleted:
+                type: boolean
+              LapsComplete:
+                type: integer
+              LapsDown:
+                type: integer
+              LapsLed:
+                type:
+                - integer
+                - 'null'
+              LastName:
+                type: string
+              PitStops:
+                type: integer
+              PointsEarned:
+                type: integer
+              PositionFinish:
+                type: integer
+              PositionStart:
+                type: integer
+              QualLap1:
+                x-observed: null in every capture
+              QualLap2:
+                x-observed: null in every capture
+              QualLap3:
+                x-observed: null in every capture
+              QualLap4:
+                x-observed: null in every capture
+              SpeedAvg:
+                type: number
+              SpeedAvgFormatted:
+                type: string
+              Status:
+                type: string
+              TeamName:
+                type: string
+              TimesLed:
+                type:
+                - integer
+                - 'null'
+            type: object
+          type: array
+      type: object
+    SeasonDropDown:
+      items:
+        properties:
+          Events:
+            items:
+              properties:
+                EventID:
+                  type: integer
+                EventName:
+                  type: string
+                Sessions:
+                  items:
+                    properties:
+                      EventsSessionID:
+                        type: string
+                      SessionName:
+                        type: string
+                    type: object
+                  type: array
+              type: object
+            type: array
+          Year:
+            type: string
+        type: object
+      type: array
+    YearPointSummary:
+      properties:
+        AltDriverList:
+          type: string
+        DriverList:
+          items:
+            properties:
+              BestFinish:
+                type: integer
+              DriverName:
+                type: string
+              OvalPoints:
+                type: integer
+              OverallPosition:
+                type: integer
+              Points:
+                items:
+                  properties:
+                    EventsSessionsID:
+                      type: integer
+                    Points:
+                      type: integer
+                    Track:
+                      type: string
+                    TrackType:
+                      type:
+                      - string
+                      - 'null'
+                  type: object
+                type: array
+              RoadPoints:
+                type: integer
+              Rookie:
+                x-observed: null in every capture
+              TotalPoints:
+                type: integer
+              TotalPoles:
+                type: integer
+              TotalTop5s:
+                type: integer
+              TotalWins:
+                type: integer
+            type: object
+          type: array
+        RaceAbbreviations:
+          items:
+            properties:
+              EventsSessionsID:
+                type: integer
+              Points:
+                type: integer
+              Track:
+                type: string
+              TrackType:
+                type:
+                - string
+                - 'null'
+            type: object
+          type: array
+        SeriesTitle:
+          type: string
+        SortTitle:
+          type: string
+        UpdatedDate:
+          type: string
+        Year:
+          type: integer
+      type: object
+info:
+  description: 'The JSON routes behind indycar.com''s Results and Standings pages: seasons, events and
+    sessions, session results (practice, qualifying, race), season points with every race''s score, and
+    race winners by year. No key. Shapes from the short excerpts in indycar/captures/. Not official or
+    supported.'
+  title: IndyCar results API (www.indycar.com/api/results)
+  version: '2026-12-22'
+openapi: 3.1.0
+paths:
+  /AllTimeWinnerSeriesByYear:
+    get:
+      description: The series (numeric SeriesID) that ran in a year, for AllTimeWinnersByYearSeries.
+      operationId: AllTimeWinnerSeriesByYear
+      parameters:
+      - description: Season (YYYY).
+        example: 2026
+        in: query
+        name: year
+        required: true
+        schema:
+          type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AllTimeWinnerSeriesByYear'
+          description: OK
+      summary: The series (numeric SeriesID) that ran in a year, for AllTimeWinnersByYearSeries.
+      x-rows: ''
+  /AllTimeWinnersByYearSeries:
+    get:
+      description: 'Every race winner of a year; date, track, driver, team, start position and average
+        speed. sdv-py: `indycar_race_winners`.'
+      operationId: AllTimeWinnersByYearSeries
+      parameters:
+      - description: Season (YYYY).
+        example: 2026
+        in: query
+        name: year
+        required: true
+        schema:
+          type: integer
+      - description: Numeric SeriesID from AllTimeWinnerSeriesByYear (the GUID returns an empty list).
+        example: 55
+        in: query
+        name: series
+        required: true
+        schema:
+          type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AllTimeWinnersByYearSeries'
+          description: OK
+      summary: Every race winner of a year; date, track, driver, team, start position and average speed.
+      x-rows: ''
+  /DriversByYear:
+    get:
+      description: 'A season''s drivers with wins, poles, top fives, best finish and points position.
+        sdv-py: `indycar_drivers`.'
+      operationId: DriversByYear
+      parameters:
+      - description: Season (YYYY).
+        example: 2026
+        in: query
+        name: year
+        required: true
+        schema:
+          type: integer
+      - description: Series GUID; the NTT IndyCar Series is b856a4f1-e85c-4fac-8c36-fd58d962227a.
+        example: b856a4f1-e85c-4fac-8c36-fd58d962227a
+        in: query
+        name: id
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DriversByYear'
+          description: OK
+      summary: A season's drivers with wins, poles, top fives, best finish and points position.
+      x-rows: ''
+  /EventsByYearSeries:
+    get:
+      description: A season's events (id and name only).
+      operationId: EventsByYearSeries
+      parameters:
+      - description: Season (YYYY).
+        example: 2026
+        in: query
+        name: year
+        required: true
+        schema:
+          type: integer
+      - description: Series GUID; the NTT IndyCar Series is b856a4f1-e85c-4fac-8c36-fd58d962227a.
+        example: b856a4f1-e85c-4fac-8c36-fd58d962227a
+        in: query
+        name: id
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EventsByYearSeries'
+          description: OK
+      summary: A season's events (id and name only).
+      x-rows: ''
+  /EventsSessionDetails:
+    get:
+      description: 'One session''s classification; one row per car with laps, speeds, laps led, stops,
+        status and points. sdv-py: `indycar_session_results`.'
+      operationId: EventsSessionDetails
+      parameters:
+      - description: Session id (EventsSessionID).
+        example: 6732
+        in: query
+        name: id
+        required: true
+        schema:
+          type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EventsSessionDetails'
+          description: OK
+      summary: One session's classification; one row per car with laps, speeds, laps led, stops, status
+        and points.
+      x-rows: records
+  /SeasonDropDown:
+    get:
+      description: 'Every season since 1996 with its events and their sessions, the source of the session
+        ids. sdv-py: `indycar_sessions`.'
+      operationId: SeasonDropDown
+      parameters:
+      - description: Series GUID; the NTT IndyCar Series is b856a4f1-e85c-4fac-8c36-fd58d962227a.
+        example: b856a4f1-e85c-4fac-8c36-fd58d962227a
+        in: query
+        name: id
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SeasonDropDown'
+          description: OK
+      summary: Every season since 1996 with its events and their sessions, the source of the session ids.
+      x-rows: Events
+  /YearPointSummary:
+    get:
+      description: 'Points standings with each driver''s points in every race. sdv-py: `indycar_standings`.'
+      operationId: YearPointSummary
+      parameters:
+      - description: Season (YYYY).
+        example: 2026
+        in: query
+        name: year
+        required: true
+        schema:
+          type: integer
+      - description: Series GUID; the NTT IndyCar Series is b856a4f1-e85c-4fac-8c36-fd58d962227a.
+        example: b856a4f1-e85c-4fac-8c36-fd58d962227a
+        in: query
+        name: id
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/YearPointSummary'
+          description: OK
+      summary: Points standings with each driver's points in every race.
+      x-rows: DriverList
+servers:
+- url: https://www.indycar.com/api/results

@@ -1,0 +1,2116 @@
+components:
+  schemas:
+    DriverPoints:
+      items:
+        properties:
+          bonus_points:
+            type: integer
+          car_no:
+            type: string
+          delta_chase:
+            type: integer
+          delta_leader:
+            type: integer
+          delta_leader_playoff:
+            type: integer
+          delta_next:
+            type: integer
+          delta_playoff:
+            type: integer
+          dnf:
+            type: integer
+          driver_first_name:
+            type: string
+          driver_id:
+            type: integer
+          driver_last_name:
+            type: string
+          driver_name:
+            type: string
+          driver_suffix:
+            type: string
+          is_clinch:
+            type: boolean
+          laps_led:
+            type: integer
+          manufacturer:
+            type: string
+          playoff_points:
+            type: integer
+          playoff_race_wins:
+            type: integer
+          playoff_rank:
+            type: integer
+          playoff_stage_wins:
+            type: integer
+          points:
+            type: integer
+          points_earned:
+            type: integer
+          poles:
+            type: integer
+          position:
+            type: integer
+          projected_playoff_points:
+            type: integer
+          stage_1_wins:
+            type: integer
+          stage_2_wins:
+            type: integer
+          stage_3_wins:
+            type: integer
+          stage_points:
+            type: integer
+          starts:
+            type: integer
+          top_10:
+            type: integer
+          top_5:
+            type: integer
+          winnings:
+            type: number
+          wins:
+            type: integer
+        type: object
+      type: array
+    Drivers:
+      properties:
+        message:
+          type: string
+        response:
+          items:
+            properties:
+              Age:
+                type: string
+              Badge:
+                type: string
+              Badge_Image:
+                type: string
+              Career_Stats:
+                type: string
+              Children:
+                type: string
+              Crew_Chief:
+                type: string
+              DOB:
+                type: string
+              DOD:
+                type: string
+              Description:
+                type: string
+              Driver_ID:
+                type: string
+              Driver_Page:
+                type: string
+              Driver_Part_Time:
+                type: string
+              Driver_Post_Status:
+                type: string
+              Driver_Series:
+                type: string
+              Firesuit_Image:
+                type: string
+              Firesuit_Image_Small:
+                type: string
+              First_Name:
+                type: string
+              Full_Name:
+                type: string
+              Hobbies:
+                type: string
+              Hometown_City:
+                type: string
+              Hometown_Country:
+                type: string
+              Hometown_State:
+                type: string
+              Image:
+                type: string
+              Image_Small:
+                type: string
+              Image_Transparent:
+                type: string
+              Integrated_Sponsor:
+                type: string
+              Integrated_Sponsor_Name:
+                type: string
+              Integrated_Sponsor_URL:
+                type: string
+              Laps_Led:
+                type: string
+              Last_Name:
+                type: string
+              Manufacturer:
+                type: string
+              Manufacturer_Small:
+                type: string
+              Nascar_Driver_ID:
+                type: integer
+              No_Wins:
+                type: string
+              Playoff_Points:
+                type: string
+              Playoff_Rank:
+                type: string
+              Points:
+                type: string
+              Points_Behind:
+                type: string
+              Poles:
+                type: string
+              Rank:
+                type: integer
+              Residing_City:
+                type: string
+              Residing_Country:
+                type: string
+              Residing_State:
+                type: string
+              Rookie_Year_Series_1:
+                type: string
+              Rookie_Year_Series_2:
+                type: string
+              Rookie_Year_Series_3:
+                type: string
+              SecondaryImage:
+                type: string
+              Series_Logo:
+                type: string
+              Short_Name:
+                type: string
+              Silly_Season_Change:
+                type: string
+              Silly_Season_Change_Description:
+                type: string
+              Stage_Wins:
+                type: string
+              Team:
+                type: string
+              Top10:
+                type: string
+              Top5:
+                type: string
+              Twitter_Handle:
+                type: string
+            type: object
+          type: array
+        status:
+          type: integer
+      type: object
+    LapAverages:
+      items:
+        properties:
+          Items:
+            items:
+              properties:
+                BestLapRank:
+                  type: integer
+                BestLapTime:
+                  type: number
+                Con10Lap:
+                  type: number
+                Con10LapRank:
+                  type:
+                  - integer
+                  - 'null'
+                Con15Lap:
+                  type: number
+                Con15LapRank:
+                  type:
+                  - integer
+                  - 'null'
+                Con20Lap:
+                  type: number
+                Con20LapRank:
+                  type:
+                  - integer
+                  - 'null'
+                Con25Lap:
+                  type: number
+                Con25LapRank:
+                  type:
+                  - integer
+                  - 'null'
+                Con30Lap:
+                  type: integer
+                Con30LapRank:
+                  x-observed: null in every capture
+                Con5Lap:
+                  type: number
+                Con5LapRank:
+                  type:
+                  - integer
+                  - 'null'
+                Driver:
+                  type: string
+                FullName:
+                  type: string
+                Manufacturer:
+                  type: string
+                NASCARDriverID:
+                  type: integer
+                Number:
+                  type: string
+                OverAllAvg:
+                  type: number
+                OverAllAvgRank:
+                  type: integer
+                Sponsor:
+                  type: string
+              type: object
+            type: array
+          Title:
+            type: string
+        type: object
+      type: array
+    LapNotes:
+      properties:
+        laps:
+          additionalProperties:
+            items:
+              properties:
+                DriverIDs:
+                  items:
+                    type: integer
+                  type: array
+                FlagState:
+                  type: integer
+                Note:
+                  type: string
+                NoteID:
+                  type: integer
+              type: object
+            type: array
+          type: object
+      type: object
+    LapTimes:
+      properties:
+        flags:
+          items:
+            properties:
+              FlagState:
+                type: integer
+              LapsCompleted:
+                type: integer
+            type: object
+          type: array
+        laps:
+          items:
+            properties:
+              FullName:
+                type: string
+              Laps:
+                items:
+                  properties:
+                    Lap:
+                      type: integer
+                    LapSpeed:
+                      type:
+                      - string
+                      - 'null'
+                    LapTime:
+                      type:
+                      - number
+                      - 'null'
+                    RunningPos:
+                      type: integer
+                  type: object
+                type: array
+              Manufacturer:
+                type: string
+              NASCARDriverID:
+                type: integer
+              Number:
+                type: string
+              RunningPos:
+                type: integer
+            type: object
+          type: array
+      type: object
+    LiveFeed:
+      properties:
+        avg_diff_1to3:
+          type: integer
+        elapsed_time:
+          type: integer
+        flag_state:
+          type: integer
+        lap_number:
+          type: integer
+        laps_in_race:
+          type: integer
+        laps_to_go:
+          type: integer
+        number_of_caution_laps:
+          type: integer
+        number_of_caution_segments:
+          type: integer
+        number_of_lead_changes:
+          type: integer
+        number_of_leaders:
+          type: integer
+        race_id:
+          type: integer
+        run_id:
+          type: integer
+        run_name:
+          type: string
+        run_type:
+          type: integer
+        series_id:
+          type: integer
+        stage:
+          properties:
+            finish_at_lap:
+              type: integer
+            laps_in_stage:
+              type: integer
+            stage_num:
+              type: integer
+          type: object
+        time_of_day:
+          type: integer
+        time_of_day_os:
+          type: string
+        track_id:
+          type: integer
+        track_length:
+          type: number
+        track_name:
+          type: string
+        vehicles:
+          items:
+            properties:
+              average_restart_speed:
+                type: number
+              average_running_position:
+                type: number
+              average_speed:
+                type: number
+              best_lap:
+                type: integer
+              best_lap_speed:
+                type: number
+              best_lap_time:
+                type: number
+              delta:
+                type: number
+              driver:
+                properties:
+                  driver_id:
+                    type: integer
+                  first_name:
+                    type: string
+                  full_name:
+                    type: string
+                  is_in_chase:
+                    type: boolean
+                  last_name:
+                    type: string
+                type: object
+              fastest_laps_run:
+                type: integer
+              is_on_dvp:
+                type: boolean
+              is_on_track:
+                type: boolean
+              laps_completed:
+                type: integer
+              laps_led:
+                items:
+                  properties:
+                    end_lap:
+                      type: integer
+                    start_lap:
+                      type: integer
+                  type: object
+                type: array
+              laps_position_improved:
+                type: integer
+              last_lap_speed:
+                type: number
+              last_lap_time:
+                type: number
+              passes_made:
+                type: integer
+              passing_differential:
+                type: integer
+              pit_stops:
+                items:
+                  properties:
+                    pit_in_elapsed_time:
+                      type: number
+                    pit_in_lap_count:
+                      type: integer
+                    pit_in_leader_lap:
+                      type: integer
+                    pit_out_elapsed_time:
+                      type: number
+                    pit_stop_duration:
+                      type: number
+                    pit_stop_type:
+                      type: string
+                    positions_gained_lossed:
+                      type: integer
+                  type: object
+                type: array
+              position_differential_last_10_percent:
+                type: integer
+              qualifying_status:
+                type: integer
+              quality_passes:
+                type: integer
+              running_position:
+                type: integer
+              sponsor_name:
+                type: string
+              starting_position:
+                type: integer
+              status:
+                type: integer
+              times_passed:
+                type: integer
+              vehicle_elapsed_time:
+                type: number
+              vehicle_manufacturer:
+                type: string
+              vehicle_number:
+                type: string
+            type: object
+          type: array
+      type: object
+    LoopStats:
+      items:
+        properties:
+          act_laps:
+            type: integer
+          drivers:
+            items:
+              properties:
+                avg_ps:
+                  type: number
+                best_ps:
+                  type: integer
+                closing_laps_diff:
+                  type: integer
+                closing_ps:
+                  type: integer
+                driver_id:
+                  type: integer
+                fast_laps:
+                  type: integer
+                laps:
+                  type: integer
+                lead_laps:
+                  type: integer
+                mid_ps:
+                  type: integer
+                passed_gf:
+                  type: integer
+                passes_gf:
+                  type: integer
+                passing_diff:
+                  type: integer
+                ps:
+                  type: integer
+                quality_passes:
+                  type: integer
+                rating:
+                  type: number
+                start_ps:
+                  type: integer
+                top15_laps:
+                  type: integer
+                worst_ps:
+                  type: integer
+              type: object
+            type: array
+          race_id:
+            type: integer
+          race_name:
+            type: string
+          sch_laps:
+            type: integer
+          series_id:
+            type: integer
+        type: object
+      type: array
+    ManufacturerPoints:
+      items:
+        properties:
+          delta_leader:
+            type:
+            - integer
+            - string
+          logo:
+            type: string
+          manufacturer:
+            type: string
+          points:
+            type: integer
+          position:
+            type: string
+          url:
+            type: string
+          wins:
+            type: integer
+        type: object
+      type: array
+    OwnerPoints:
+      items:
+        properties:
+          bonus_points:
+            type: integer
+          delta_chase:
+            type: integer
+          delta_leader:
+            type: integer
+          delta_next:
+            type: integer
+          dnf:
+            type: integer
+          owner_first_name:
+            type: string
+          owner_id:
+            type: integer
+          owner_last_name:
+            type: string
+          owner_name:
+            type: string
+          owner_suffix:
+            type: string
+          points:
+            type: integer
+          poles:
+            type: integer
+          position:
+            type: integer
+          starts:
+            type: integer
+          top_10:
+            type: integer
+          top_5:
+            type: integer
+          vehicle_number:
+            type: string
+          winnings:
+            type: number
+          wins:
+            type: integer
+        type: object
+      type: array
+    PitData:
+      items:
+        properties:
+          box_leave_race_time:
+            type: number
+          box_stop_race_time:
+            type: number
+          driver_name:
+            type: string
+          in_travel_duration:
+            type: number
+          lap_count:
+            type: integer
+          leader_lap:
+            type: integer
+          left_front_tire_changed:
+            type: boolean
+          left_rear_tire_changed:
+            type: boolean
+          next_lap_time:
+            type: integer
+          out_travel_duration:
+            type: number
+          pit_in_flag_status:
+            type: integer
+          pit_in_race_time:
+            type: number
+          pit_in_rank:
+            type: integer
+          pit_out_flag_status:
+            type: integer
+          pit_out_race_time:
+            type: number
+          pit_out_rank:
+            type: integer
+          pit_stop_duration:
+            type: number
+          pit_stop_type:
+            type: string
+          positions_gained_lost:
+            type: integer
+          previous_lap_time:
+            type: integer
+          right_front_tire_changed:
+            type: boolean
+          right_rear_tire_changed:
+            type: boolean
+          total_duration:
+            type: number
+          vehicle_manufacturer:
+            type: string
+          vehicle_number:
+            type: string
+        type: object
+      type: array
+    RaceList:
+      properties:
+        series_1:
+          items:
+            properties:
+              actual_distance:
+                type: number
+              actual_laps:
+                type: integer
+              attendance:
+                type: integer
+              average_speed:
+                type: number
+              date_scheduled:
+                type: string
+              has_qualifying:
+                type: boolean
+              infractions:
+                items: {}
+                type: array
+              inspection_complete:
+                type: boolean
+              is_qualifying_race:
+                type: boolean
+              margin_of_victory:
+                type: string
+              master_race_id:
+                type: integer
+              number_of_cars_in_field:
+                type: integer
+              number_of_caution_laps:
+                type: integer
+              number_of_cautions:
+                type: integer
+              number_of_lead_changes:
+                type: integer
+              number_of_leaders:
+                type: integer
+              playoff_round:
+                type: integer
+              pole_winner_driver_id:
+                type: integer
+              pole_winner_laptime:
+                x-observed: null in every capture
+              pole_winner_speed:
+                type: number
+              qualifying_date:
+                type: string
+              qualifying_race_id:
+                type: integer
+              qualifying_race_no:
+                type: integer
+              race_comments:
+                type: string
+              race_date:
+                type: string
+              race_id:
+                type: integer
+              race_name:
+                type: string
+              race_purse:
+                type: integer
+              race_season:
+                type: integer
+              race_type_id:
+                type: integer
+              radio_broadcaster:
+                type: string
+              restrictor_plate:
+                type: boolean
+              satellite_radio_broadcaster:
+                type: string
+              schedule:
+                items:
+                  properties:
+                    event_name:
+                      type: string
+                    notes:
+                      type: string
+                    run_type:
+                      type: integer
+                    start_time_utc:
+                      type: string
+                  type: object
+                type: array
+              scheduled_distance:
+                type: number
+              scheduled_laps:
+                type: integer
+              series_id:
+                type: integer
+              stage_1_laps:
+                type: integer
+              stage_2_laps:
+                type: integer
+              stage_3_laps:
+                type: integer
+              television_broadcaster:
+                type: string
+              total_race_time:
+                type: string
+              track_id:
+                type: integer
+              track_name:
+                type: string
+              tunein_date:
+                type: string
+              winner_driver_id:
+                type: integer
+            type: object
+          type: array
+        series_2:
+          items:
+            properties:
+              actual_distance:
+                type: number
+              actual_laps:
+                type: integer
+              attendance:
+                type: integer
+              average_speed:
+                type: number
+              date_scheduled:
+                type: string
+              has_qualifying:
+                type: boolean
+              infractions:
+                items: {}
+                type: array
+              inspection_complete:
+                type: boolean
+              is_qualifying_race:
+                type: boolean
+              margin_of_victory:
+                type: string
+              master_race_id:
+                type: integer
+              number_of_cars_in_field:
+                type: integer
+              number_of_caution_laps:
+                type: integer
+              number_of_cautions:
+                type: integer
+              number_of_lead_changes:
+                type: integer
+              number_of_leaders:
+                type: integer
+              playoff_round:
+                type: integer
+              pole_winner_driver_id:
+                type: integer
+              pole_winner_laptime:
+                x-observed: null in every capture
+              pole_winner_speed:
+                type: number
+              qualifying_date:
+                type: string
+              qualifying_race_id:
+                type: integer
+              qualifying_race_no:
+                type: integer
+              race_comments:
+                type: string
+              race_date:
+                type: string
+              race_id:
+                type: integer
+              race_name:
+                type: string
+              race_purse:
+                type: integer
+              race_season:
+                type: integer
+              race_type_id:
+                type: integer
+              radio_broadcaster:
+                type: string
+              restrictor_plate:
+                type: boolean
+              satellite_radio_broadcaster:
+                type: string
+              schedule:
+                items:
+                  properties:
+                    event_name:
+                      type: string
+                    notes:
+                      type: string
+                    run_type:
+                      type: integer
+                    start_time_utc:
+                      type: string
+                  type: object
+                type: array
+              scheduled_distance:
+                type: number
+              scheduled_laps:
+                type: integer
+              series_id:
+                type: integer
+              stage_1_laps:
+                type: integer
+              stage_2_laps:
+                type: integer
+              stage_3_laps:
+                type: integer
+              television_broadcaster:
+                type: string
+              total_race_time:
+                type: string
+              track_id:
+                type: integer
+              track_name:
+                type: string
+              tunein_date:
+                type: string
+              winner_driver_id:
+                type: integer
+            type: object
+          type: array
+        series_3:
+          items:
+            properties:
+              actual_distance:
+                type: number
+              actual_laps:
+                type: integer
+              attendance:
+                type: integer
+              average_speed:
+                type: number
+              date_scheduled:
+                type: string
+              has_qualifying:
+                type: boolean
+              infractions:
+                items: {}
+                type: array
+              inspection_complete:
+                type: boolean
+              is_qualifying_race:
+                type: boolean
+              margin_of_victory:
+                type: string
+              master_race_id:
+                type: integer
+              number_of_cars_in_field:
+                type: integer
+              number_of_caution_laps:
+                type: integer
+              number_of_cautions:
+                type: integer
+              number_of_lead_changes:
+                type: integer
+              number_of_leaders:
+                type: integer
+              playoff_round:
+                type: integer
+              pole_winner_driver_id:
+                type: integer
+              pole_winner_laptime:
+                x-observed: null in every capture
+              pole_winner_speed:
+                type: number
+              qualifying_date:
+                type: string
+              qualifying_race_id:
+                type: integer
+              qualifying_race_no:
+                type: integer
+              race_comments:
+                type: string
+              race_date:
+                type: string
+              race_id:
+                type: integer
+              race_name:
+                type: string
+              race_purse:
+                type: integer
+              race_season:
+                type: integer
+              race_type_id:
+                type: integer
+              radio_broadcaster:
+                type: string
+              restrictor_plate:
+                type: boolean
+              satellite_radio_broadcaster:
+                type: string
+              schedule:
+                items:
+                  properties:
+                    event_name:
+                      type: string
+                    notes:
+                      type: string
+                    run_type:
+                      type: integer
+                    start_time_utc:
+                      type: string
+                  type: object
+                type: array
+              scheduled_distance:
+                type: number
+              scheduled_laps:
+                type: integer
+              series_id:
+                type: integer
+              stage_1_laps:
+                type: integer
+              stage_2_laps:
+                type: integer
+              stage_3_laps:
+                type: integer
+              television_broadcaster:
+                type: string
+              total_race_time:
+                type: string
+              track_id:
+                type: integer
+              track_name:
+                type: string
+              tunein_date:
+                type: string
+              winner_driver_id:
+                type: integer
+            type: object
+          type: array
+      type: object
+    Schedule:
+      properties:
+        message:
+          type: string
+        response:
+          items:
+            properties:
+              Actual_Laps:
+                type: integer
+              Alt_Track_Name:
+                type: string
+              Average_Speed:
+                type: number
+              Button_1_Event_Rel:
+                type: string
+              Button_1_Event_Target:
+                type: string
+              Button_1_Event_Text:
+                type: string
+              Button_1_Event_URL:
+                type: string
+              Button_2_Event_Rel:
+                type: string
+              Button_2_Event_Target:
+                type: string
+              Button_2_Event_Text:
+                type: string
+              Button_2_Event_URL:
+                type: string
+              Button_3_Event_Rel:
+                type: string
+              Button_3_Event_Target:
+                type: string
+              Button_3_Event_Text:
+                type: string
+              Button_3_Event_URL:
+                type: string
+              Current_Winner_Badge:
+                type: string
+              Current_Winner_Car_Number:
+                type: string
+              Current_Winner_DriverID:
+                type: string
+              Current_Winner_Firesuit:
+                type: string
+              Current_Winner_Headshot:
+                type: string
+              Current_Winner_Name:
+                type: string
+              Current_Winner_Page:
+                type: string
+              Driver_Pos1_DriverFiresuit:
+                type: string
+              Driver_Pos1_DriverFirstName:
+                type: string
+              Driver_Pos1_DriverID:
+                type: string
+              Driver_Pos1_DriverLastName:
+                type: string
+              Driver_Pos1_DriverPageURL:
+                type: string
+              Driver_Pos2_DriverFiresuit:
+                type: string
+              Driver_Pos2_DriverFirstName:
+                type: string
+              Driver_Pos2_DriverID:
+                type: string
+              Driver_Pos2_DriverLastName:
+                type: string
+              Driver_Pos2_DriverPageURL:
+                type: string
+              Driver_Pos3_DriverFiresuit:
+                type: string
+              Driver_Pos3_DriverFirstName:
+                type: string
+              Driver_Pos3_DriverID:
+                type: string
+              Driver_Pos3_DriverLastName:
+                type: string
+              Driver_Pos3_DriverPageURL:
+                type: string
+              Event_Time_Est:
+                type: string
+              Event_Time_Unix:
+                type: string
+              Lowest_Price:
+                type: string
+              News_Hub:
+                type: string
+              Playoff_Round:
+                type: string
+              Post_Status:
+                type: string
+              Practice:
+                items: {}
+                type: array
+              Practice_1_Date:
+                type: string
+              Practice_1_Radio:
+                type: string
+              Practice_1_TV:
+                type: string
+              Practice_1_URL:
+                type: string
+              Practice_2_Date:
+                type: string
+              Practice_2_Radio:
+                type: string
+              Practice_2_TV:
+                type: string
+              Practice_2_URL:
+                type: string
+              Practice_3_Date:
+                type: string
+              Practice_3_Radio:
+                type: string
+              Practice_3_TV:
+                type: string
+              Practice_3_URL:
+                type: string
+              Previous_Winner:
+                type: string
+              Previous_Winner_Badge:
+                type: string
+              Previous_Winner_Badge_Number:
+                type: string
+              Previous_Winner_Firesuit:
+                type: string
+              Previous_Winner_Headshot:
+                type: string
+              Previous_Winner_Name:
+                type: string
+              Previous_Winner_Page:
+                type: string
+              Previous_Winner_Result_URL:
+                type: string
+              Qualifying:
+                items: {}
+                type: array
+              Qualifying_Date:
+                type: string
+              Qualifying_Radio:
+                type: string
+              Qualifying_TV:
+                type: string
+              Qualifying_URL:
+                type: string
+              Race_Additional:
+                type: string
+              Race_Additional_Logo:
+                type: string
+              Race_Additional_Logo2:
+                type: string
+              Race_Additional_Logo_Dark:
+                type: string
+              Race_Date:
+                type: string
+              Race_Date_Plain:
+                type: string
+              Race_End:
+                type: string
+              Race_Entry_List:
+                type: string
+              Race_Id:
+                type: integer
+              Race_In_Car:
+                type: string
+              Race_In_Car_Logo:
+                type: string
+              Race_In_Car_Logo2:
+                type: string
+              Race_In_Car_Logo_Dark:
+                type: string
+              Race_Live_Stream:
+                type: string
+              Race_Live_Stream_Logo:
+                type: string
+              Race_Live_Stream_Logo2:
+                type: string
+              Race_Live_Stream_Logo_Dark:
+                type: string
+              Race_Logo:
+                type: string
+              Race_Logo_Medium:
+                type: string
+              Race_Name:
+                type: string
+              Race_Practice:
+                type: string
+              Race_Practice_Logo:
+                type: string
+              Race_Practice_Logo2:
+                type: string
+              Race_Practice_Logo_Dark:
+                type: string
+              Race_Qualifying:
+                type: string
+              Race_Qualifying_Logo:
+                type: string
+              Race_Qualifying_Logo2:
+                type: string
+              Race_Qualifying_Logo_Dark:
+                type: string
+              Race_Radio:
+                type: string
+              Race_Radio_Logo:
+                type: string
+              Race_Radio_Logo2:
+                type: string
+              Race_Radio_Logo_Dark:
+                type: string
+              Race_Recap:
+                type: string
+              Race_Result:
+                type: string
+              Race_Season:
+                type: integer
+              Race_Start:
+                type: string
+              Race_Starting_Lineup:
+                type: string
+              Race_State:
+                type: string
+              Race_TBD:
+                type: string
+              Race_TV:
+                type: string
+              Race_TV_Display:
+                type: string
+              Race_TV_Logo:
+                type: string
+              Race_TV_Logo_Dark:
+                type: string
+              Race_TV_Logo_Small:
+                type: string
+              Race_TV_Logo_Small2:
+                type: string
+              Race_TV_Redirect:
+                type: string
+              Race_Tickets:
+                type: string
+              Race_Tickets_App:
+                type: string
+              Race_Tickets_VA:
+                type: string
+              Race_URL:
+                type: string
+              Scheduled_Laps:
+                type: integer
+              Series_Id:
+                type: string
+              Series_Logo:
+                type: string
+              Show_Ticketmaster_Logo:
+                type: string
+              Track_Background_Image_URL:
+                type: string
+              Track_Id:
+                type: integer
+              Track_Image_URL:
+                type: string
+              Track_Mobile_Image_URL:
+                type: string
+              Track_Name:
+                type: string
+              Track_Page_URL:
+                type: string
+              VIP_Tickets_URL:
+                type: string
+              in_season_challenge:
+                type: boolean
+              in_season_challenge_round:
+                type: string
+            type: object
+          type: array
+        status:
+          type: integer
+      type: object
+    Tracks:
+      properties:
+        items:
+          items:
+            properties:
+              address:
+                type: string
+              backstretch_length:
+                type: integer
+              capacity:
+                type: string
+              caution_car_speed:
+                type: integer
+              city:
+                type: string
+              frontstretch_length:
+                type: integer
+              hide_track_from_site:
+                type: boolean
+              length:
+                type: number
+              races:
+                x-observed: null in every capture
+              seating_capacity:
+                type: integer
+              state:
+                type: string
+              tickets_url:
+                type: string
+              tickets_url_new_window:
+                type: boolean
+              track_banking:
+                type: string
+              track_description:
+                type: string
+              track_id:
+                type: integer
+              track_image:
+                type: string
+              track_image_thumbnail:
+                type: string
+              track_logo:
+                type: string
+              track_major_events:
+                type: string
+              track_name:
+                type: string
+              track_num_turns:
+                type: string
+              track_owner:
+                type:
+                - string
+                - 'null'
+              track_short_name:
+                type: string
+              track_surface:
+                type: string
+              track_type:
+                type: string
+              track_url:
+                type: string
+              track_url_new_window:
+                type: boolean
+              year_built:
+                type: integer
+              zip:
+                type: string
+            type: object
+          type: array
+      type: object
+    WeekendFeed:
+      properties:
+        weekend_race:
+          items:
+            properties:
+              actual_distance:
+                type: integer
+              actual_laps:
+                type: integer
+              attendance:
+                type: integer
+              average_speed:
+                type: number
+              caution_segments:
+                items:
+                  properties:
+                    beneficiary_car_number:
+                      type:
+                      - string
+                      - 'null'
+                    comment:
+                      type: string
+                    end_lap:
+                      type: integer
+                    flag_state:
+                      type: integer
+                    race_id:
+                      type: integer
+                    reason:
+                      type: string
+                    start_lap:
+                      type: integer
+                  type: object
+                type: array
+              date_scheduled:
+                type: string
+              infractions:
+                items: {}
+                type: array
+              inspection_complete:
+                type: boolean
+              margin_of_victory:
+                type: string
+              master_race_id:
+                type: integer
+              number_of_cars_in_field:
+                type: integer
+              number_of_caution_laps:
+                type: integer
+              number_of_cautions:
+                type: integer
+              number_of_lead_changes:
+                type: integer
+              number_of_leaders:
+                type: integer
+              pit_reports:
+                items: {}
+                type: array
+              playoff_round:
+                type: integer
+              pole_winner_driver_id:
+                type: integer
+              pole_winner_speed:
+                type: integer
+              qualifying_date:
+                type: string
+              race_comments:
+                type: string
+              race_date:
+                type: string
+              race_id:
+                type: integer
+              race_leaders:
+                items:
+                  properties:
+                    car_number:
+                      type: string
+                    end_lap:
+                      type: integer
+                    race_id:
+                      type: integer
+                    start_lap:
+                      type: integer
+                  type: object
+                type: array
+              race_name:
+                type: string
+              race_purse:
+                type: integer
+              race_season:
+                type: integer
+              race_type_id:
+                type: integer
+              radio_broadcaster:
+                type: string
+              restrictor_plate:
+                type: boolean
+              results:
+                items:
+                  properties:
+                    car_make:
+                      type: string
+                    car_model:
+                      type: string
+                    car_number:
+                      type: string
+                    crew_chief_fullname:
+                      type: string
+                    crew_chief_id:
+                      type: integer
+                    diff_laps:
+                      type: integer
+                    diff_time:
+                      type: integer
+                    disqualified:
+                      type: boolean
+                    driver_fullname:
+                      type: string
+                    driver_hometown:
+                      type: string
+                    driver_id:
+                      type: integer
+                    finishing_position:
+                      type: integer
+                    finishing_status:
+                      type: string
+                    hometown_city:
+                      type: string
+                    hometown_country:
+                      type: string
+                    hometown_state:
+                      type: string
+                    laps_completed:
+                      type: integer
+                    laps_led:
+                      type: integer
+                    official_car_number:
+                      type: string
+                    owner_fullname:
+                      type: string
+                    owner_id:
+                      type: integer
+                    pit_box:
+                      type: integer
+                    playoff_points_earned:
+                      type: integer
+                    points_delta:
+                      type: integer
+                    points_earned:
+                      type: integer
+                    points_position:
+                      type: integer
+                    qualifying_order:
+                      type: integer
+                    qualifying_position:
+                      type: integer
+                    qualifying_speed:
+                      type: integer
+                    race_id:
+                      type: integer
+                    race_season:
+                      type: integer
+                    result_id:
+                      type: integer
+                    series_id:
+                      type: integer
+                    sponsor:
+                      type: string
+                    starting_position:
+                      type: integer
+                    team_id:
+                      type: integer
+                    team_name:
+                      type: string
+                    times_led:
+                      type: integer
+                    winnings:
+                      type: integer
+                  type: object
+                type: array
+              satellite_radio_broadcaster:
+                type: string
+              schedule:
+                items:
+                  properties:
+                    event_name:
+                      type: string
+                    notes:
+                      type: string
+                    run_type:
+                      type: integer
+                    start_time_utc:
+                      type: string
+                  type: object
+                type: array
+              scheduled_distance:
+                type: integer
+              scheduled_laps:
+                type: integer
+              series_id:
+                type: integer
+              stage_1_laps:
+                type: integer
+              stage_2_laps:
+                type: integer
+              stage_3_laps:
+                type: integer
+              stage_4_laps:
+                type: integer
+              stage_results:
+                items:
+                  properties:
+                    results:
+                      items:
+                        properties:
+                          car_number:
+                            type: string
+                          driver_fullname:
+                            type: string
+                          driver_id:
+                            type: integer
+                          finishing_position:
+                            type: integer
+                          stage_points:
+                            type: integer
+                        type: object
+                      type: array
+                    stage_number:
+                      type: integer
+                  type: object
+                type: array
+              television_broadcaster:
+                type: string
+              timing_run_id:
+                type: integer
+              total_race_time:
+                type: string
+              track_id:
+                type: integer
+              track_name:
+                type: string
+              tunein_date:
+                type: string
+            type: object
+          type: array
+        weekend_runs:
+          items:
+            properties:
+              race_id:
+                type: integer
+              results:
+                items:
+                  properties:
+                    best_lap_number:
+                      type: integer
+                    best_lap_speed:
+                      type: number
+                    best_lap_time:
+                      type: number
+                    car_number:
+                      type: string
+                    comment:
+                      type: string
+                    delta_leader:
+                      type: number
+                    disqualified:
+                      type: boolean
+                    driver_id:
+                      type: integer
+                    driver_name:
+                      type: string
+                    finishing_position:
+                      type: integer
+                    laps_completed:
+                      type: integer
+                    manufacturer:
+                      type: string
+                    run_id:
+                      type: integer
+                    vehicle_number:
+                      type: string
+                  type: object
+                type: array
+              run_date:
+                type: string
+              run_date_utc:
+                type: string
+              run_name:
+                type: string
+              run_type:
+                type: integer
+              timing_run_id:
+                type: integer
+              weekend_run_id:
+                type: integer
+            type: object
+          type: array
+      type: object
+info:
+  description: 'The JSON files nascar.com and its live leaderboard read: season race lists and schedules,
+    race weekends (entries, results, stages, practice and qualifying), lap times, lap notes, pit stops,
+    loop data, season points, drivers and tracks for the Cup Series (1), the second-tier series (2) and
+    the Truck Series (3). No key. Shapes from the short excerpts in nascar/captures/. Not official or
+    supported.'
+  title: NASCAR data feeds (cf.nascar.com)
+  version: '2026-12-22'
+openapi: 3.1.0
+paths:
+  /cacher/drivers.json:
+    get:
+      description: 'Driver directory; ids, names, hometown, birth date, team, crew chief, images. sdv-py:
+        `nascar_drivers`.'
+      operationId: Drivers
+      parameters: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Drivers'
+          description: OK
+      summary: Driver directory; ids, names, hometown, birth date, team, crew chief, images.
+      x-rows: response
+  /cacher/live/series_{series}/{race_id}/lap-averages.json:
+    get:
+      description: 'Best consecutive-lap averages by practice session. sdv-py: `nascar_lap_averages`.'
+      operationId: LapAverages
+      parameters:
+      - description: 'Series: 1 Cup, 2 second tier (Xfinity, O''Reilly Auto Parts from 2026), 3 Truck.'
+        example: 1
+        in: path
+        name: series
+        required: true
+        schema:
+          enum:
+          - 1
+          - 2
+          - 3
+          type: integer
+      - description: NASCAR race id, from RaceList.
+        example: 5596
+        in: path
+        name: race_id
+        required: true
+        schema:
+          type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LapAverages'
+          description: OK
+      summary: Best consecutive-lap averages by practice session.
+      x-rows: Items
+  /cacher/live/series_{series}/{race_id}/live-feed.json:
+    get:
+      description: 'The leaderboard feed at its last update; one entry per car with running position,
+        speeds, laps led, passes and pit stops. sdv-py: `nascar_live_feed`.'
+      operationId: LiveFeed
+      parameters:
+      - description: 'Series: 1 Cup, 2 second tier (Xfinity, O''Reilly Auto Parts from 2026), 3 Truck.'
+        example: 1
+        in: path
+        name: series
+        required: true
+        schema:
+          enum:
+          - 1
+          - 2
+          - 3
+          type: integer
+      - description: NASCAR race id, from RaceList.
+        example: 5596
+        in: path
+        name: race_id
+        required: true
+        schema:
+          type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LiveFeed'
+          description: OK
+      summary: The leaderboard feed at its last update; one entry per car with running position, speeds,
+        laps led, passes and pit stops.
+      x-rows: vehicles
+  /cacher/live/series_{series}/{race_id}/live-pit-data.json:
+    get:
+      description: 'One row per pit stop; durations, tires changed, positions gained or lost. sdv-py:
+        `nascar_pit_stops`.'
+      operationId: PitData
+      parameters:
+      - description: 'Series: 1 Cup, 2 second tier (Xfinity, O''Reilly Auto Parts from 2026), 3 Truck.'
+        example: 1
+        in: path
+        name: series
+        required: true
+        schema:
+          enum:
+          - 1
+          - 2
+          - 3
+          type: integer
+      - description: NASCAR race id, from RaceList.
+        example: 5596
+        in: path
+        name: race_id
+        required: true
+        schema:
+          type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PitData'
+          description: OK
+      summary: One row per pit stop; durations, tires changed, positions gained or lost.
+      x-rows: ''
+  /cacher/tracks.json:
+    get:
+      description: 'Track directory; length, banking, surface, city, opening year. sdv-py: `nascar_tracks`.'
+      operationId: Tracks
+      parameters: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Tracks'
+          description: OK
+      summary: Track directory; length, banking, surface, city, opening year.
+      x-rows: items
+  /cacher/{season}/race_list_basic.json:
+    get:
+      description: 'Every race of a season in the three series, with distance, stages, pole, winner and
+        margin. sdv-py: `nascar_race_list`.'
+      operationId: RaceList
+      parameters:
+      - description: Season (YYYY).
+        example: 2026
+        in: path
+        name: season
+        required: true
+        schema:
+          type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RaceList'
+          description: OK
+      summary: Every race of a season in the three series, with distance, stages, pole, winner and margin.
+      x-rows: '*'
+  /cacher/{season}/{series}/final/{series_id}-drivers-points.json:
+    get:
+      description: 'Driver points standings. sdv-py: `nascar_driver_points`.'
+      operationId: DriverPoints
+      parameters:
+      - description: Season (YYYY).
+        example: 2026
+        in: path
+        name: season
+        required: true
+        schema:
+          type: integer
+      - description: 'Series: 1 Cup, 2 second tier (Xfinity, O''Reilly Auto Parts from 2026), 3 Truck.'
+        example: 1
+        in: path
+        name: series
+        required: true
+        schema:
+          enum:
+          - 1
+          - 2
+          - 3
+          type: integer
+      - description: 'Series: 1 Cup, 2 second tier (Xfinity, O''Reilly Auto Parts from 2026), 3 Truck.'
+        example: 1
+        in: path
+        name: series_id
+        required: true
+        schema:
+          enum:
+          - 1
+          - 2
+          - 3
+          type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DriverPoints'
+          description: OK
+      summary: Driver points standings.
+      x-rows: ''
+  /cacher/{season}/{series}/final/{series_id}-manufacturer-points.json:
+    get:
+      description: 'Manufacturer points standings. sdv-py: `nascar_manufacturer_points`.'
+      operationId: ManufacturerPoints
+      parameters:
+      - description: Season (YYYY).
+        example: 2026
+        in: path
+        name: season
+        required: true
+        schema:
+          type: integer
+      - description: 'Series: 1 Cup, 2 second tier (Xfinity, O''Reilly Auto Parts from 2026), 3 Truck.'
+        example: 1
+        in: path
+        name: series
+        required: true
+        schema:
+          enum:
+          - 1
+          - 2
+          - 3
+          type: integer
+      - description: 'Series: 1 Cup, 2 second tier (Xfinity, O''Reilly Auto Parts from 2026), 3 Truck.'
+        example: 1
+        in: path
+        name: series_id
+        required: true
+        schema:
+          enum:
+          - 1
+          - 2
+          - 3
+          type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManufacturerPoints'
+          description: OK
+      summary: Manufacturer points standings.
+      x-rows: ''
+  /cacher/{season}/{series}/final/{series_id}-owners-points.json:
+    get:
+      description: 'Owner points standings. sdv-py: `nascar_owner_points`.'
+      operationId: OwnerPoints
+      parameters:
+      - description: Season (YYYY).
+        example: 2026
+        in: path
+        name: season
+        required: true
+        schema:
+          type: integer
+      - description: 'Series: 1 Cup, 2 second tier (Xfinity, O''Reilly Auto Parts from 2026), 3 Truck.'
+        example: 1
+        in: path
+        name: series
+        required: true
+        schema:
+          enum:
+          - 1
+          - 2
+          - 3
+          type: integer
+      - description: 'Series: 1 Cup, 2 second tier (Xfinity, O''Reilly Auto Parts from 2026), 3 Truck.'
+        example: 1
+        in: path
+        name: series_id
+        required: true
+        schema:
+          enum:
+          - 1
+          - 2
+          - 3
+          type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OwnerPoints'
+          description: OK
+      summary: Owner points standings.
+      x-rows: ''
+  /cacher/{season}/{series}/schedule-combined-feed.json:
+    get:
+      description: 'A series'' season schedule with track, broadcast and result fields. sdv-py: `nascar_schedule`.'
+      operationId: Schedule
+      parameters:
+      - description: Season (YYYY).
+        example: 2026
+        in: path
+        name: season
+        required: true
+        schema:
+          type: integer
+      - description: 'Series: 1 Cup, 2 second tier (Xfinity, O''Reilly Auto Parts from 2026), 3 Truck.'
+        example: 1
+        in: path
+        name: series
+        required: true
+        schema:
+          enum:
+          - 1
+          - 2
+          - 3
+          type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Schedule'
+          description: OK
+      summary: A series' season schedule with track, broadcast and result fields.
+      x-rows: response
+  /cacher/{season}/{series}/{race_id}/lap-notes.json:
+    get:
+      description: 'The race''s written notes, keyed by lap. sdv-py: `nascar_lap_notes`.'
+      operationId: LapNotes
+      parameters:
+      - description: Season (YYYY).
+        example: 2026
+        in: path
+        name: season
+        required: true
+        schema:
+          type: integer
+      - description: 'Series: 1 Cup, 2 second tier (Xfinity, O''Reilly Auto Parts from 2026), 3 Truck.'
+        example: 1
+        in: path
+        name: series
+        required: true
+        schema:
+          enum:
+          - 1
+          - 2
+          - 3
+          type: integer
+      - description: NASCAR race id, from RaceList.
+        example: 5596
+        in: path
+        name: race_id
+        required: true
+        schema:
+          type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LapNotes'
+          description: OK
+      summary: The race's written notes, keyed by lap.
+      x-rows: laps.*
+  /cacher/{season}/{series}/{race_id}/lap-times.json:
+    get:
+      description: 'Every car''s lap number, time, speed and running position, plus the flag state by
+        lap. sdv-py: `nascar_lap_times`.'
+      operationId: LapTimes
+      parameters:
+      - description: Season (YYYY).
+        example: 2026
+        in: path
+        name: season
+        required: true
+        schema:
+          type: integer
+      - description: 'Series: 1 Cup, 2 second tier (Xfinity, O''Reilly Auto Parts from 2026), 3 Truck.'
+        example: 1
+        in: path
+        name: series
+        required: true
+        schema:
+          enum:
+          - 1
+          - 2
+          - 3
+          type: integer
+      - description: NASCAR race id, from RaceList.
+        example: 5596
+        in: path
+        name: race_id
+        required: true
+        schema:
+          type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LapTimes'
+          description: OK
+      summary: Every car's lap number, time, speed and running position, plus the flag state by lap.
+      x-rows: laps
+  /cacher/{season}/{series}/{race_id}/weekend-feed.json:
+    get:
+      description: 'A race weekend; the race record with results, cautions, leaders, stage results and
+        pit reports, plus practice and qualifying runs. sdv-py: `nascar_race_results`.'
+      operationId: WeekendFeed
+      parameters:
+      - description: Season (YYYY).
+        example: 2026
+        in: path
+        name: season
+        required: true
+        schema:
+          type: integer
+      - description: 'Series: 1 Cup, 2 second tier (Xfinity, O''Reilly Auto Parts from 2026), 3 Truck.'
+        example: 1
+        in: path
+        name: series
+        required: true
+        schema:
+          enum:
+          - 1
+          - 2
+          - 3
+          type: integer
+      - description: NASCAR race id, from RaceList.
+        example: 5596
+        in: path
+        name: race_id
+        required: true
+        schema:
+          type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WeekendFeed'
+          description: OK
+      summary: A race weekend; the race record with results, cautions, leaders, stage results and pit
+        reports, plus practice and qualifying runs.
+      x-rows: weekend_race.results
+  /loopstats/prod/{season}/{series}/{race_id}.json:
+    get:
+      description: 'Loop data for a race; average running position, passes, quality passes, laps in the
+        top 15, driver rating inputs. sdv-py: `nascar_loop_stats`.'
+      operationId: LoopStats
+      parameters:
+      - description: Season (YYYY).
+        example: 2026
+        in: path
+        name: season
+        required: true
+        schema:
+          type: integer
+      - description: 'Series: 1 Cup, 2 second tier (Xfinity, O''Reilly Auto Parts from 2026), 3 Truck.'
+        example: 1
+        in: path
+        name: series
+        required: true
+        schema:
+          enum:
+          - 1
+          - 2
+          - 3
+          type: integer
+      - description: NASCAR race id, from RaceList.
+        example: 5596
+        in: path
+        name: race_id
+        required: true
+        schema:
+          type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LoopStats'
+          description: OK
+      summary: Loop data for a race; average running position, passes, quality passes, laps in the top
+        15, driver rating inputs.
+      x-rows: drivers
+servers:
+- url: https://cf.nascar.com

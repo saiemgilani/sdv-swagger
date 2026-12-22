@@ -1,0 +1,1423 @@
+components:
+  schemas:
+    Competitions:
+      properties:
+        competitionDetails:
+          properties:
+            competition:
+              items:
+                properties:
+                  extraTimePeriodLength:
+                    type: integer
+                  id:
+                    type: integer
+                  name:
+                    type: string
+                  regulationPeriodLength:
+                    type: integer
+                  regulationPeriods:
+                    type: integer
+                  rounds:
+                    type: integer
+                  season:
+                    type: integer
+                type: object
+              type: array
+          type: object
+      type: object
+    Fixture:
+      properties:
+        fixture:
+          properties:
+            jobId:
+              type: integer
+            match:
+              items:
+                properties:
+                  awaySquadCode:
+                    type: string
+                  awaySquadId:
+                    type: integer
+                  awaySquadName:
+                    type: string
+                  awaySquadNickname:
+                    type: string
+                  awaySquadScore:
+                    type: integer
+                  awaySquadShortCode:
+                    type: string
+                  finalCode:
+                    type: string
+                  finalShortCode:
+                    type: string
+                  homeSquadCode:
+                    type: string
+                  homeSquadId:
+                    type: integer
+                  homeSquadName:
+                    type: string
+                  homeSquadNickname:
+                    type: string
+                  homeSquadScore:
+                    type: integer
+                  homeSquadShortCode:
+                    type: string
+                  isNetball2pt:
+                    type: boolean
+                  localStartTime:
+                    type: string
+                  matchId:
+                    type: integer
+                  matchNumber:
+                    type: integer
+                  matchStatus:
+                    type: string
+                  matchType:
+                    type: string
+                  period:
+                    type: integer
+                  periodCompleted:
+                    type: integer
+                  periodSecs:
+                    type: integer
+                  roundNumber:
+                    type: integer
+                  utcStartTime:
+                    type: string
+                  venueCode:
+                    type: string
+                  venueId:
+                    type: integer
+                  venueName:
+                    type: string
+                type: object
+              type: array
+            totalMatches:
+              type: integer
+          type: object
+      type: object
+    NetballMatch:
+      properties:
+        matchStats:
+          properties:
+            created:
+              type: string
+            jobId:
+              type: integer
+            matchInfo:
+              properties:
+                awaySquadId:
+                  type: integer
+                finalCode:
+                  type: string
+                finalShortCode:
+                  type: string
+                homeSquadId:
+                  type: integer
+                isNetball2pt:
+                  type: boolean
+                localStartTime:
+                  type: string
+                matchId:
+                  type: integer
+                matchNumber:
+                  type: integer
+                matchStatus:
+                  type: string
+                matchType:
+                  type: string
+                period:
+                  type: integer
+                periodCompleted:
+                  type: integer
+                periodSeconds:
+                  type: integer
+                roundNumber:
+                  type: integer
+                utcStartTime:
+                  type: string
+                venueCode:
+                  type: string
+                venueId:
+                  type: integer
+                venueName:
+                  type: string
+              type: object
+            periodInfo:
+              properties:
+                qtr:
+                  items:
+                    properties:
+                      period:
+                        type: integer
+                      periodSeconds:
+                        type: integer
+                    type: object
+                  type: array
+              type: object
+            playerInfo:
+              properties:
+                player:
+                  items:
+                    properties:
+                      displayName:
+                        type: string
+                      firstname:
+                        type: string
+                      playerId:
+                        type: integer
+                      shortDisplayName:
+                        type: string
+                      surname:
+                        type: string
+                    type: object
+                  type: array
+              type: object
+            playerPeriodStats:
+              properties:
+                player:
+                  items:
+                    properties:
+                      attempt_from_zone1:
+                        type: integer
+                      attempt_from_zone2:
+                        type: integer
+                      attempts1:
+                        type: integer
+                      attempts2:
+                        type: integer
+                      badHands:
+                        type: integer
+                      badPasses:
+                        type: integer
+                      blocked:
+                        type: integer
+                      blocks:
+                        type: integer
+                      breaks:
+                        type: integer
+                      centrePassReceives:
+                        type: integer
+                      centrePassToGoalPerc:
+                        type: integer
+                      contactPenalties:
+                        type: integer
+                      currentPositionCode:
+                        type: string
+                      deflectionWithGain:
+                        type: integer
+                      deflectionWithNoGain:
+                        type: integer
+                      deflections:
+                        type: integer
+                      feedWithAttempt:
+                        type: integer
+                      feeds:
+                        type: integer
+                      gain:
+                        type: integer
+                      gainToGoalPerc:
+                        type: integer
+                      generalPlayTurnovers:
+                        type: integer
+                      goal1:
+                        type: integer
+                      goal2:
+                        type: integer
+                      goalAssists:
+                        type: integer
+                      goalAttempts:
+                        type: integer
+                      goalMisses:
+                        type: integer
+                      goal_from_zone1:
+                        type: integer
+                      goal_from_zone2:
+                        type: integer
+                      goals:
+                        type: integer
+                      interceptPassThrown:
+                        type: integer
+                      intercepts:
+                        type: integer
+                      jumperNumber:
+                        type: integer
+                      minutesPlayed:
+                        type: integer
+                      missedGoalTurnover:
+                        type: integer
+                      netPoints:
+                        type: number
+                      obstructionPenalties:
+                        type: integer
+                      offsides:
+                        type: integer
+                      penalties:
+                        type: integer
+                      period:
+                        type: integer
+                      pickups:
+                        type: integer
+                      playerId:
+                        type: integer
+                      points:
+                        type: integer
+                      possessionChanges:
+                        type: integer
+                      quartersPlayed:
+                        type: integer
+                      rebounds:
+                        type: integer
+                      secondPhaseReceive:
+                        type: integer
+                      squadId:
+                        type: integer
+                      startingPositionCode:
+                        type: string
+                      tossUpWin:
+                        type: integer
+                      turnoverHeld:
+                        type: integer
+                      unforcedTurnovers:
+                        type: integer
+                    type: object
+                  type: array
+              type: object
+            playerStats:
+              properties:
+                player:
+                  items:
+                    properties:
+                      attempt1:
+                        type: integer
+                      attempt2:
+                        type: integer
+                      attempt_from_zone1:
+                        type: integer
+                      attempt_from_zone2:
+                        type: integer
+                      badHands:
+                        type: integer
+                      badPasses:
+                        type: integer
+                      blocked:
+                        type: integer
+                      blocks:
+                        type: integer
+                      breaks:
+                        type: integer
+                      centrePassReceives:
+                        type: integer
+                      centrePassToGoalPerc:
+                        type: integer
+                      contactPenalties:
+                        type: integer
+                      currentPositionCode:
+                        type: string
+                      deflectionPossessionGain:
+                        type: integer
+                      deflectionWithGain:
+                        type: integer
+                      deflectionWithNoGain:
+                        type: integer
+                      deflections:
+                        type: integer
+                      feedWithAttempt:
+                        type: integer
+                      feeds:
+                        type: integer
+                      gain:
+                        type: integer
+                      gainToGoalPerc:
+                        type: integer
+                      generalPlayTurnovers:
+                        type: integer
+                      goal1:
+                        type: integer
+                      goal2:
+                        type: integer
+                      goalAssists:
+                        type: integer
+                      goalAttempts:
+                        type: integer
+                      goalMisses:
+                        type: integer
+                      goal_from_zone1:
+                        type: integer
+                      goal_from_zone2:
+                        type: integer
+                      goals:
+                        type: integer
+                      interceptPassThrown:
+                        type: integer
+                      intercepts:
+                        type: integer
+                      jumperNumber:
+                        type: integer
+                      minutesPlayed:
+                        type: integer
+                      missedGoalTurnover:
+                        type: integer
+                      netPoints:
+                        type: number
+                      obstructionPenalties:
+                        type: integer
+                      offsides:
+                        type: integer
+                      penalties:
+                        type: integer
+                      pickups:
+                        type: integer
+                      playerId:
+                        type: integer
+                      points:
+                        type: integer
+                      possessionChanges:
+                        type: integer
+                      quartersPlayed:
+                        type: integer
+                      rebounds:
+                        type: integer
+                      secondPhaseReceive:
+                        type: integer
+                      squadId:
+                        type: integer
+                      startingPositionCode:
+                        type: string
+                      tossUpWin:
+                        type: integer
+                      turnoverHeld:
+                        type: integer
+                      unforcedTurnovers:
+                        type: integer
+                    type: object
+                  type: array
+              type: object
+            playerSubs:
+              properties:
+                player:
+                  items:
+                    properties:
+                      fromPos:
+                        type: string
+                      period:
+                        type: integer
+                      periodSeconds:
+                        type: integer
+                      playerId:
+                        type: integer
+                      squadId:
+                        type: integer
+                      toPos:
+                        type: string
+                    type: object
+                  type: array
+              type: object
+            scoreFlow:
+              properties:
+                score:
+                  items:
+                    properties:
+                      distanceCode:
+                        type: integer
+                      period:
+                        type: integer
+                      periodSeconds:
+                        type: integer
+                      playerId:
+                        type: integer
+                      positionCode:
+                        type: integer
+                      scoreName:
+                        type: string
+                      scorepoints:
+                        type: integer
+                      squadId:
+                        type: integer
+                    type: object
+                  type: array
+              type: object
+            teamInfo:
+              properties:
+                team:
+                  items:
+                    properties:
+                      squadCode:
+                        type: string
+                      squadId:
+                        type: integer
+                      squadName:
+                        type: string
+                      squadNickname:
+                        type: string
+                    type: object
+                  type: array
+              type: object
+            teamPeriodStats:
+              properties:
+                team:
+                  items:
+                    properties:
+                      attempt_from_zone1:
+                        type: integer
+                      attempt_from_zone2:
+                        type: integer
+                      attempts1:
+                        type: integer
+                      attempts2:
+                        type: integer
+                      badHands:
+                        type: integer
+                      badPasses:
+                        type: integer
+                      blocked:
+                        type: integer
+                      blocks:
+                        type: integer
+                      breaks:
+                        type: integer
+                      centrePassReceives:
+                        type: integer
+                      centrePassToGoalPerc:
+                        type: integer
+                      contactPenalties:
+                        type: integer
+                      deflectionPossessionGain:
+                        type: integer
+                      deflectionWithGain:
+                        type: integer
+                      deflectionWithNoGain:
+                        type: integer
+                      deflections:
+                        type: integer
+                      feedWithAttempt:
+                        type: integer
+                      feeds:
+                        type: integer
+                      gain:
+                        type: integer
+                      gainToGoalPerc:
+                        type: integer
+                      generalPlayTurnovers:
+                        type: integer
+                      goalAssists:
+                        type: integer
+                      goalAttempts:
+                        type: integer
+                      goalMisses:
+                        type: integer
+                      goal_from_zone1:
+                        type: integer
+                      goal_from_zone2:
+                        type: integer
+                      goals:
+                        type: integer
+                      goals1:
+                        type: integer
+                      goals2:
+                        type: integer
+                      goalsFromCentrePass:
+                        type: integer
+                      goalsFromGain:
+                        type: integer
+                      goalsFromTurnovers:
+                        type: integer
+                      interceptPassThrown:
+                        type: integer
+                      intercepts:
+                        type: integer
+                      missedGoalTurnover:
+                        type: integer
+                      missedShotConversion:
+                        type: integer
+                      netPoints:
+                        type: number
+                      obstructionPenalties:
+                        type: integer
+                      offsides:
+                        type: integer
+                      penalties:
+                        type: integer
+                      period:
+                        type: integer
+                      pickups:
+                        type: integer
+                      points:
+                        type: integer
+                      possessionChanges:
+                        type: integer
+                      rebounds:
+                        type: integer
+                      secondPhaseReceive:
+                        type: integer
+                      squadId:
+                        type: integer
+                      timeInPossession:
+                        type: integer
+                      tossUpWin:
+                        type: integer
+                      turnoverHeld:
+                        type: integer
+                      turnoverToGoalPerc:
+                        type: integer
+                      unforcedTurnovers:
+                        type: integer
+                    type: object
+                  type: array
+              type: object
+            teamStats:
+              properties:
+                team:
+                  items:
+                    properties:
+                      attempt1:
+                        type: integer
+                      attempt2:
+                        type: integer
+                      attempt_from_zone1:
+                        type: integer
+                      attempt_from_zone2:
+                        type: integer
+                      badHands:
+                        type: integer
+                      badPasses:
+                        type: integer
+                      blocked:
+                        type: integer
+                      blocks:
+                        type: integer
+                      breaks:
+                        type: integer
+                      centrePassReceives:
+                        type: integer
+                      centrePassToGoalPerc:
+                        type: integer
+                      contactPenalties:
+                        type: integer
+                      deflectionPossessionGain:
+                        type: integer
+                      deflectionWithGain:
+                        type: integer
+                      deflectionWithNoGain:
+                        type: integer
+                      deflections:
+                        type: integer
+                      feedWithAttempt:
+                        type: integer
+                      feeds:
+                        type: integer
+                      gain:
+                        type: integer
+                      gainToGoalPerc:
+                        type: integer
+                      generalPlayTurnovers:
+                        type: integer
+                      goal1:
+                        type: integer
+                      goal2:
+                        type: integer
+                      goalAssists:
+                        type: integer
+                      goalAttempts:
+                        type: integer
+                      goalMisses:
+                        type: integer
+                      goal_from_zone1:
+                        type: integer
+                      goal_from_zone2:
+                        type: integer
+                      goals:
+                        type: integer
+                      goalsFromCentrePass:
+                        type: integer
+                      goalsFromGain:
+                        type: integer
+                      goalsFromTurnovers:
+                        type: integer
+                      interceptPassThrown:
+                        type: integer
+                      intercepts:
+                        type: integer
+                      lastCentrePass:
+                        type: string
+                      missedGoalTurnover:
+                        type: integer
+                      missedShotConversion:
+                        type: integer
+                      netPoints:
+                        type: number
+                      obstructionPenalties:
+                        type: integer
+                      offsides:
+                        type: integer
+                      penalties:
+                        type: integer
+                      pickups:
+                        type: integer
+                      points:
+                        type: integer
+                      possessionChanges:
+                        type: integer
+                      rebounds:
+                        type: integer
+                      secondPhaseReceive:
+                        type: integer
+                      squadId:
+                        type: integer
+                      timeInPossession:
+                        type: integer
+                      timeToScore:
+                        type: integer
+                      timeout:
+                        type: integer
+                      tossUpWin:
+                        type: integer
+                      turnoverHeld:
+                        type: integer
+                      turnoverToGoalPerc:
+                        type: integer
+                      unforcedTurnovers:
+                        type: integer
+                    type: object
+                  type: array
+              type: object
+          type: object
+      type: object
+    RugbyLeagueMatch:
+      properties:
+        matchStats:
+          properties:
+            created:
+              type: string
+            jobId:
+              type: integer
+            matchInfo:
+              properties:
+                awaySquadId:
+                  type: integer
+                finalCode:
+                  type: string
+                finalShortCode:
+                  type: string
+                homeSquadId:
+                  type: integer
+                localStartTime:
+                  type: string
+                matchId:
+                  type: integer
+                matchNumber:
+                  type: integer
+                matchStatus:
+                  type: string
+                matchType:
+                  type: string
+                period:
+                  type: integer
+                periodCompleted:
+                  type: integer
+                periodSeconds:
+                  type: integer
+                roundNumber:
+                  type: integer
+                utcStartTime:
+                  type: string
+                venueCode:
+                  type: string
+                venueId:
+                  type: integer
+                venueName:
+                  type: string
+              type: object
+            periodInfo:
+              properties:
+                qtr:
+                  items:
+                    properties:
+                      period:
+                        type: integer
+                      periodSeconds:
+                        type: integer
+                    type: object
+                  type: array
+              type: object
+            playerInfo:
+              properties:
+                player:
+                  items:
+                    properties:
+                      displayName:
+                        type: string
+                      firstname:
+                        type: string
+                      playerId:
+                        type: integer
+                      shortDisplayName:
+                        type: string
+                      surname:
+                        type: string
+                    type: object
+                  type: array
+              type: object
+            playerPeriodStats:
+              properties:
+                player:
+                  items:
+                    properties:
+                      bombKicksCaught:
+                        type: integer
+                      conversionAttempts:
+                        type: integer
+                      conversions:
+                        type: integer
+                      conversionsUnsuccessful:
+                        type: integer
+                      errors:
+                        type: integer
+                      fieldGoalAttempts:
+                        type: integer
+                      fieldGoals:
+                        type: integer
+                      fortyTwenty:
+                        type: integer
+                      goalLineDropouts:
+                        type: integer
+                      handlingErrors:
+                        type: integer
+                      incompleteSets:
+                        type: integer
+                      ineffectiveTackles:
+                        type: integer
+                      jumperNumber:
+                        type: integer
+                      kickMetres:
+                        type: integer
+                      kicksCaught:
+                        type: integer
+                      kicksGeneralPlay:
+                        type: integer
+                      lineBreakAssists:
+                        type: integer
+                      lineBreaks:
+                        type: integer
+                      metresGained:
+                        type: integer
+                      missedTackles:
+                        type: integer
+                      offloads:
+                        type: integer
+                      onReports:
+                        type: integer
+                      passes:
+                        type: integer
+                      penaltiesConceded:
+                        type: integer
+                      penaltyGoalAttempts:
+                        type: integer
+                      penaltyGoals:
+                        type: integer
+                      period:
+                        type: integer
+                      playerId:
+                        type: integer
+                      position:
+                        type: string
+                      possessions:
+                        type: integer
+                      postContactMetres:
+                        type: integer
+                      runMetres:
+                        type: integer
+                      runs:
+                        type: integer
+                      runsDummyHalf:
+                        type: integer
+                      runsDummyHalfMetres:
+                        type: integer
+                      runsHitup:
+                        type: integer
+                      runsHitupMetres:
+                        type: integer
+                      runsKickReturn:
+                        type: integer
+                      runsKickReturnMetres:
+                        type: integer
+                      runsNormal:
+                        type: integer
+                      runsNormalMetres:
+                        type: integer
+                      score:
+                        type: integer
+                      scrumWins:
+                        type: integer
+                      sentOffs:
+                        type: integer
+                      sinBins:
+                        type: integer
+                      squadId:
+                        type: integer
+                      tackleBreaks:
+                        type: integer
+                      tackleds:
+                        type: integer
+                      tackles:
+                        type: integer
+                      tacklesIneffective:
+                        type: integer
+                      tacklesMissed:
+                        type: integer
+                      tries:
+                        type: integer
+                      tryAssists:
+                        type: integer
+                      trySaves:
+                        type: integer
+                    type: object
+                  type: array
+              type: object
+            playerStats:
+              properties:
+                player:
+                  items:
+                    properties:
+                      bombKicksCaught:
+                        type: integer
+                      conversionAttempts:
+                        type: integer
+                      conversions:
+                        type: integer
+                      conversionsUnsuccessful:
+                        type: integer
+                      errors:
+                        type: integer
+                      fieldGoalAttempts:
+                        type: integer
+                      fieldGoals:
+                        type: integer
+                      fieldGoalsUnsuccessful:
+                        type: integer
+                      fortyTwenty:
+                        type: integer
+                      goalLineDropouts:
+                        type: integer
+                      handlingErrors:
+                        type: integer
+                      jumperNumber:
+                        type: integer
+                      kickMetres:
+                        type: integer
+                      kicksCaught:
+                        type: integer
+                      kicksGeneralPlay:
+                        type: integer
+                      lineBreakAssists:
+                        type: integer
+                      lineBreaks:
+                        type: integer
+                      metresGained:
+                        type: integer
+                      missedTackles:
+                        type: integer
+                      offloads:
+                        type: integer
+                      onReports:
+                        type: integer
+                      passes:
+                        type: integer
+                      penaltiesConceded:
+                        type: integer
+                      penaltyGoalAttempts:
+                        type: integer
+                      penaltyGoals:
+                        type: integer
+                      penaltyGoalsUnsuccessful:
+                        type: integer
+                      playerId:
+                        type: integer
+                      points:
+                        type: integer
+                      position:
+                        type: string
+                      possessions:
+                        type: integer
+                      postContactMetres:
+                        type: integer
+                      runMetres:
+                        type: integer
+                      runs:
+                        type: integer
+                      runsDummyHalf:
+                        type: integer
+                      runsDummyHalfMetres:
+                        type: integer
+                      runsHitup:
+                        type: integer
+                      runsHitupMetres:
+                        type: integer
+                      runsKickReturn:
+                        type: integer
+                      runsKickReturnMetres:
+                        type: integer
+                      runsNormal:
+                        type: integer
+                      runsNormalMetres:
+                        type: integer
+                      sentOffs:
+                        type: integer
+                      sinBins:
+                        type: integer
+                      squadId:
+                        type: integer
+                      tackleBreaks:
+                        type: integer
+                      tackleds:
+                        type: integer
+                      tackles:
+                        type: integer
+                      tacklesIneffective:
+                        type: integer
+                      tries:
+                        type: integer
+                      tryAssists:
+                        type: integer
+                      tryDebits:
+                        type: integer
+                      trySaves:
+                        type: integer
+                    type: object
+                  type: array
+              type: object
+            playerSubs:
+              properties: {}
+              type: object
+            reports:
+              properties:
+                onReport:
+                  items:
+                    properties:
+                      period:
+                        type: integer
+                      periodSeconds:
+                        type: integer
+                      playerId:
+                        type: integer
+                      squadId:
+                        type: integer
+                    type: object
+                  type: array
+              type: object
+            scoreFlow:
+              properties:
+                score:
+                  items:
+                    properties:
+                      period:
+                        type: integer
+                      periodSeconds:
+                        type: integer
+                      playerId:
+                        type: integer
+                      scoreName:
+                        type: string
+                      scorepoints:
+                        type: integer
+                      squadId:
+                        type: integer
+                    type: object
+                  type: array
+              type: object
+            sinBins:
+              properties:
+                binned:
+                  items:
+                    properties:
+                      period:
+                        type: integer
+                      periodSeconds:
+                        type: integer
+                      playerId:
+                        type: integer
+                      squadId:
+                        type: integer
+                    type: object
+                  type: array
+              type: object
+            teamInfo:
+              properties:
+                team:
+                  items:
+                    properties:
+                      squadCode:
+                        type: string
+                      squadId:
+                        type: integer
+                      squadName:
+                        type: string
+                      squadNickname:
+                        type: string
+                    type: object
+                  type: array
+              type: object
+            teamPeriodStats:
+              properties:
+                team:
+                  items:
+                    properties:
+                      bombKicksCaught:
+                        type: integer
+                      completeSets:
+                        type: integer
+                      completionRatePercentage:
+                        type: integer
+                      conversionAttempts:
+                        type: integer
+                      conversions:
+                        type: integer
+                      conversionsUnsuccessful:
+                        type: integer
+                      errors:
+                        type: integer
+                      fieldGoalAttempts:
+                        type: integer
+                      fieldGoals:
+                        type: integer
+                      fortyTwenty:
+                        type: integer
+                      goalLineDropouts:
+                        type: integer
+                      handlingErrors:
+                        type: integer
+                      incompleteSets:
+                        type: integer
+                      ineffectiveTackles:
+                        type: integer
+                      kickMetres:
+                        type: integer
+                      kicksCaught:
+                        type: integer
+                      kicksGeneralPlay:
+                        type: integer
+                      lineBreakAssists:
+                        type: integer
+                      lineBreaks:
+                        type: integer
+                      metresGained:
+                        type: integer
+                      missedTackles:
+                        type: integer
+                      offloads:
+                        type: integer
+                      onReports:
+                        type: integer
+                      passes:
+                        type: integer
+                      penaltiesConceded:
+                        type: integer
+                      penaltyGoalAttempts:
+                        type: integer
+                      penaltyGoals:
+                        type: integer
+                      period:
+                        type: integer
+                      possessionPercentage:
+                        type: integer
+                      possessions:
+                        type: integer
+                      postContactMetres:
+                        type: integer
+                      runMetres:
+                        type: integer
+                      runs:
+                        type: integer
+                      runsDummyHalf:
+                        type: integer
+                      runsDummyHalfMetres:
+                        type: integer
+                      runsHitup:
+                        type: integer
+                      runsHitupMetres:
+                        type: integer
+                      runsKickReturn:
+                        type: integer
+                      runsKickReturnMetres:
+                        type: integer
+                      runsNormal:
+                        type: integer
+                      runsNormalMetres:
+                        type: integer
+                      score:
+                        type: integer
+                      scrumWins:
+                        type: integer
+                      sentOffs:
+                        type: integer
+                      setRestarts:
+                        type: integer
+                      setRestarts10m:
+                        type: integer
+                      setRestartsRuck:
+                        type: integer
+                      sinBins:
+                        type: integer
+                      squadId:
+                        type: integer
+                      tackleBreaks:
+                        type: integer
+                      tackleds:
+                        type: integer
+                      tackles:
+                        type: integer
+                      tacklesIneffective:
+                        type: integer
+                      tacklesMissed:
+                        type: integer
+                      timeInOpp20:
+                        type: integer
+                      timeInOppHalf:
+                        type: integer
+                      timeInOwn20:
+                        type: integer
+                      timeInOwnHalf:
+                        type: integer
+                      tries:
+                        type: integer
+                      tryAssists:
+                        type: integer
+                      trySaves:
+                        type: integer
+                    type: object
+                  type: array
+              type: object
+            teamStats:
+              properties:
+                team:
+                  items:
+                    properties:
+                      bombKicksCaught:
+                        type: integer
+                      completeSets:
+                        type: integer
+                      completionRatePercentage:
+                        type: integer
+                      conversionAttempts:
+                        type: integer
+                      conversions:
+                        type: integer
+                      conversionsUnsuccessful:
+                        type: integer
+                      errors:
+                        type: integer
+                      fieldGoalAttempts:
+                        type: integer
+                      fieldGoals:
+                        type: integer
+                      fortyTwenty:
+                        type: integer
+                      goalLineDropouts:
+                        type: integer
+                      handlingErrors:
+                        type: integer
+                      incompleteSets:
+                        type: integer
+                      ineffectiveTackles:
+                        type: integer
+                      kickMetres:
+                        type: integer
+                      kicksCaught:
+                        type: integer
+                      kicksGeneralPlay:
+                        type: integer
+                      lineBreakAssists:
+                        type: integer
+                      lineBreaks:
+                        type: integer
+                      metresGained:
+                        type: integer
+                      missedTackles:
+                        type: integer
+                      offloads:
+                        type: integer
+                      onReports:
+                        type: integer
+                      passes:
+                        type: integer
+                      penaltiesConceded:
+                        type: integer
+                      penaltyGoalAttempts:
+                        type: integer
+                      penaltyGoals:
+                        type: integer
+                      possessionPercentage:
+                        type: integer
+                      possessions:
+                        type: integer
+                      postContactMetres:
+                        type: integer
+                      runMetres:
+                        type: integer
+                      runs:
+                        type: integer
+                      runsDummyHalf:
+                        type: integer
+                      runsDummyHalfMetres:
+                        type: integer
+                      runsHitup:
+                        type: integer
+                      runsHitupMetres:
+                        type: integer
+                      runsKickReturn:
+                        type: integer
+                      runsKickReturnMetres:
+                        type: integer
+                      runsNormal:
+                        type: integer
+                      runsNormalMetres:
+                        type: integer
+                      score:
+                        type: integer
+                      scrumWins:
+                        type: integer
+                      sentOffs:
+                        type: integer
+                      setRestarts:
+                        type: integer
+                      setRestarts10m:
+                        type: integer
+                      setRestartsRuck:
+                        type: integer
+                      sinBins:
+                        type: integer
+                      squadId:
+                        type: integer
+                      tackleBreaks:
+                        type: integer
+                      tackleds:
+                        type: integer
+                      tackles:
+                        type: integer
+                      tacklesIneffective:
+                        type: integer
+                      tacklesMissed:
+                        type: integer
+                      timeInOpp20:
+                        type: integer
+                      timeInOppHalf:
+                        type: integer
+                      timeInOwn20:
+                        type: integer
+                      timeInOwnHalf:
+                        type: integer
+                      tries:
+                        type: integer
+                      tryAssists:
+                        type: integer
+                      trySaves:
+                        type: integer
+                    type: object
+                  type: array
+              type: object
+          type: object
+      type: object
+info:
+  description: 'The JSON files behind Champion Data''s embedded match centres: competitions, fixtures
+    and full match statistics (player, team, by period, score flow, substitutions) for Super Netball and
+    international netball, the NRL and the NRLW. No key. Shapes from the short excerpts in champion-data/captures/.
+    Not official or supported.'
+  title: Champion Data match centre (mc.championdata.com)
+  version: '2026-12-22'
+openapi: 3.1.0
+paths:
+  /competitions.json:
+    get:
+      description: 'Every competition with its id, sport and season. sdv-py: `champion_data_competitions`.'
+      operationId: Competitions
+      parameters: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Competitions'
+          description: OK
+      summary: Every competition with its id, sport and season.
+      x-rows: competitionDetails.competition
+  /{competition_id}/fixture.json:
+    get:
+      description: 'A competition''s matches with scores, venue and status. sdv-py: `champion_data_fixture`.'
+      operationId: Fixture
+      parameters:
+      - description: Competition id, from Competitions.
+        example: 12949
+        in: path
+        name: competition_id
+        required: true
+        schema:
+          type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Fixture'
+          description: OK
+      summary: A competition's matches with scores, venue and status.
+      x-rows: fixture.match
+  /{competition_id}/{match_id}.json#NetballMatch:
+    get:
+      description: 'A netball match; player and team statistics (game and by quarter), score flow, substitutions.
+        sdv-py: `champion_data_player_stats`.'
+      operationId: NetballMatch
+      parameters:
+      - description: Competition id.
+        example: 12949
+        in: path
+        name: competition_id
+        required: true
+        schema:
+          type: integer
+      - description: Match id, from Fixture.
+        example: 129490101
+        in: path
+        name: match_id
+        required: true
+        schema:
+          type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NetballMatch'
+          description: OK
+      summary: A netball match; player and team statistics (game and by quarter), score flow, substitutions.
+      x-rows: matchStats.playerStats.player
+  /{competition_id}/{match_id}.json#RugbyLeagueMatch:
+    get:
+      description: 'An NRL match; the same body with rugby league statistics, reports and sin bins. sdv-py:
+        `champion_data_player_stats`.'
+      operationId: RugbyLeagueMatch
+      parameters:
+      - description: Competition id.
+        example: 12999
+        in: path
+        name: competition_id
+        required: true
+        schema:
+          type: integer
+      - description: Match id, from Fixture.
+        example: 129990101
+        in: path
+        name: match_id
+        required: true
+        schema:
+          type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RugbyLeagueMatch'
+          description: OK
+      summary: An NRL match; the same body with rugby league statistics, reports and sin bins.
+      x-rows: matchStats.playerStats.player
+servers:
+- url: https://mc.championdata.com/data

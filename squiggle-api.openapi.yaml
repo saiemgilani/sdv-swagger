@@ -1,0 +1,434 @@
+components:
+  schemas:
+    Games:
+      properties:
+        games:
+          items:
+            properties:
+              abehinds:
+                type: integer
+              agoals:
+                type: integer
+              ascore:
+                type: integer
+              ateam:
+                type: string
+              ateamid:
+                type: integer
+              complete:
+                type: integer
+              date:
+                type: string
+              hbehinds:
+                type: integer
+              hgoals:
+                type: integer
+              hscore:
+                type: integer
+              hteam:
+                type: string
+              hteamid:
+                type: integer
+              id:
+                type: integer
+              is_final:
+                type: integer
+              is_grand_final:
+                type: integer
+              localtime:
+                type: string
+              round:
+                type: integer
+              roundname:
+                type: string
+              timestr:
+                type: string
+              tz:
+                type: string
+              unixtime:
+                type: integer
+              updated:
+                type: string
+              venue:
+                type: string
+              winner:
+                type: string
+              winnerteamid:
+                type: integer
+              year:
+                type: integer
+            type: object
+          type: array
+      type: object
+    Ladder:
+      properties:
+        ladder:
+          items:
+            properties:
+              dummy:
+                type: integer
+              mean_rank:
+                type: string
+              percentage:
+                type:
+                - string
+                - 'null'
+              rank:
+                type: integer
+              round:
+                type: integer
+              source:
+                type: string
+              sourceid:
+                type: integer
+              swarms:
+                items:
+                  type: string
+                type: array
+              team:
+                type: string
+              teamid:
+                type: integer
+              updated:
+                type: string
+              wins:
+                type: string
+              year:
+                type: integer
+            type: object
+          type: array
+      type: object
+    Power:
+      properties:
+        power:
+          items:
+            properties:
+              dummy:
+                type: integer
+              power:
+                type: string
+              rank:
+                type: integer
+              round:
+                type: integer
+              source:
+                type: string
+              sourceid:
+                type: integer
+              team:
+                type: string
+              teamid:
+                type: integer
+              updated:
+                type: string
+              year:
+                type: integer
+            type: object
+          type: array
+      type: object
+    Sources:
+      properties:
+        sources:
+          items:
+            properties:
+              icon:
+                type: string
+              id:
+                type: integer
+              name:
+                type: string
+              url:
+                type: string
+            type: object
+          type: array
+      type: object
+    Standings:
+      properties:
+        standings:
+          items:
+            properties:
+              against:
+                type: integer
+              behinds_against:
+                type: integer
+              behinds_for:
+                type: integer
+              draws:
+                type: integer
+              for:
+                type: integer
+              goals_against:
+                type: integer
+              goals_for:
+                type: integer
+              id:
+                type: integer
+              losses:
+                type: integer
+              name:
+                type: string
+              percentage:
+                type: number
+              played:
+                type: integer
+              pts:
+                type: integer
+              rank:
+                type: integer
+              wins:
+                type: integer
+            type: object
+          type: array
+      type: object
+    Teams:
+      properties:
+        teams:
+          items:
+            properties:
+              abbrev:
+                type: string
+              debut:
+                type: integer
+              id:
+                type: integer
+              logo:
+                type: string
+              name:
+                type: string
+              retirement:
+                type: integer
+            type: object
+          type: array
+      type: object
+    Tips:
+      properties:
+        tips:
+          items:
+            properties:
+              ateam:
+                type: string
+              ateamid:
+                type: integer
+              bits:
+                type: string
+              confidence:
+                type: string
+              correct:
+                type: integer
+              date:
+                type: string
+              err:
+                type: string
+              gameid:
+                type: integer
+              hconfidence:
+                type: string
+              hmargin:
+                type: string
+              hteam:
+                type: string
+              hteamid:
+                type: integer
+              margin:
+                type: string
+              round:
+                type: integer
+              source:
+                type: string
+              sourceid:
+                type: integer
+              tip:
+                type: string
+              tipteamid:
+                type: integer
+              updated:
+                type: string
+              venue:
+                type: string
+              year:
+                type: integer
+            type: object
+          type: array
+      type: object
+info:
+  description: 'Squiggle''s documented public API for Australian football: games and scores, the ladder,
+    and the tips, projected ladders and power rankings of the public prediction models. One route; `q`
+    names the query and further conditions follow it, separated by semicolons. No key. It asks bots for
+    a User-Agent that says who is calling. Shapes from the short excerpts in squiggle/captures/. Not official
+    or supported.'
+  title: Squiggle API (api.squiggle.com.au)
+  version: '2026-12-22'
+openapi: 3.1.0
+paths:
+  /?q=games;year={year};round={round}:
+    get:
+      description: 'Games; teams, goals, behinds, score, venue, start time, percent complete, winner.
+        sdv-py: `squiggle_games`.'
+      operationId: Games
+      parameters:
+      - description: Season (YYYY).
+        example: 2026
+        in: path
+        name: year
+        required: true
+        schema:
+          type: integer
+      - description: Round number.
+        example: 1
+        in: path
+        name: round
+        required: true
+        schema:
+          type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Games'
+          description: OK
+      summary: Games; teams, goals, behinds, score, venue, start time, percent complete, winner.
+      x-rows: games
+  /?q=ladder;year={year};round={round}:
+    get:
+      description: 'The models'' projected final ladders. sdv-py: `squiggle_projected_ladder`.'
+      operationId: Ladder
+      parameters:
+      - description: Season (YYYY).
+        example: 2026
+        in: path
+        name: year
+        required: true
+        schema:
+          type: integer
+      - description: Round number.
+        example: 1
+        in: path
+        name: round
+        required: true
+        schema:
+          type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Ladder'
+          description: OK
+      summary: The models' projected final ladders.
+      x-rows: ladder
+  /?q=power;year={year};round={round}:
+    get:
+      description: 'The models'' power rankings. sdv-py: `squiggle_power_rankings`.'
+      operationId: Power
+      parameters:
+      - description: Season (YYYY).
+        example: 2026
+        in: path
+        name: year
+        required: true
+        schema:
+          type: integer
+      - description: Round number.
+        example: 1
+        in: path
+        name: round
+        required: true
+        schema:
+          type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Power'
+          description: OK
+      summary: The models' power rankings.
+      x-rows: power
+  /?q=sources:
+    get:
+      description: 'The prediction models. sdv-py: `squiggle_sources`.'
+      operationId: Sources
+      parameters: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Sources'
+          description: OK
+      summary: The prediction models.
+      x-rows: sources
+  /?q=standings;year={year};round={round}:
+    get:
+      description: 'The actual ladder after a round. sdv-py: `squiggle_standings`.'
+      operationId: Standings
+      parameters:
+      - description: Season (YYYY).
+        example: 2026
+        in: path
+        name: year
+        required: true
+        schema:
+          type: integer
+      - description: Round number.
+        example: 1
+        in: path
+        name: round
+        required: true
+        schema:
+          type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Standings'
+          description: OK
+      summary: The actual ladder after a round.
+      x-rows: standings
+  /?q=teams:
+    get:
+      description: 'Teams with name, abbreviation, logo and debut year. sdv-py: `squiggle_teams`.'
+      operationId: Teams
+      parameters: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Teams'
+          description: OK
+      summary: Teams with name, abbreviation, logo and debut year.
+      x-rows: teams
+  /?q=tips;year={year};round={round}:
+    get:
+      description: 'Every model''s tip for each game; predicted winner, margin, confidence, error and
+        bits. sdv-py: `squiggle_tips`.'
+      operationId: Tips
+      parameters:
+      - description: Season (YYYY).
+        example: 2026
+        in: path
+        name: year
+        required: true
+        schema:
+          type: integer
+      - description: Round number.
+        example: 1
+        in: path
+        name: round
+        required: true
+        schema:
+          type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Tips'
+          description: OK
+      summary: Every model's tip for each game; predicted winner, margin, confidence, error and bits.
+      x-rows: tips
+servers:
+- url: https://api.squiggle.com.au

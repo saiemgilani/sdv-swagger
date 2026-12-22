@@ -1,0 +1,1128 @@
+components:
+  schemas:
+    CompSeasons:
+      properties:
+        compSeasons:
+          items:
+            properties:
+              currentRoundNumber:
+                type: integer
+              id:
+                type: integer
+              name:
+                type: string
+              providerId:
+                type: string
+              shortName:
+                type: string
+            type: object
+          type: array
+        meta:
+          properties:
+            code:
+              type: integer
+            pagination:
+              properties:
+                numEntries:
+                  type: integer
+                numPages:
+                  type: integer
+                page:
+                  type: integer
+                pageSize:
+                  type: integer
+              type: object
+          type: object
+      type: object
+    Competitions:
+      properties:
+        competitions:
+          items:
+            properties:
+              code:
+                type: string
+              id:
+                type: integer
+              name:
+                type: string
+              providerId:
+                type: string
+            type: object
+          type: array
+        meta:
+          properties:
+            code:
+              type: integer
+            pagination:
+              properties:
+                numEntries:
+                  type: integer
+                numPages:
+                  type: integer
+                page:
+                  type: integer
+                pageSize:
+                  type: integer
+              type: object
+          type: object
+      type: object
+    Ladder:
+      properties:
+        compSeason:
+          properties:
+            currentRoundNumber:
+              type: integer
+            id:
+              type: integer
+            name:
+              type: string
+            providerId:
+              type: string
+            shortName:
+              type: string
+          type: object
+        ladders:
+          items:
+            properties:
+              conference:
+                type: string
+              entries:
+                items:
+                  properties:
+                    avgLossMargin:
+                      type: number
+                    avgWinMargin:
+                      type: number
+                    byeUpNext:
+                      type: boolean
+                    dayRecord:
+                      properties:
+                        draws:
+                          type: integer
+                        losses:
+                          type: integer
+                        played:
+                          type: integer
+                        wins:
+                          type: integer
+                      type: object
+                    form:
+                      type: string
+                    homeRecord:
+                      properties:
+                        draws:
+                          type: integer
+                        losses:
+                          type: integer
+                        played:
+                          type: integer
+                        wins:
+                          type: integer
+                      type: object
+                    interstateRecord:
+                      properties:
+                        draws:
+                          type: integer
+                        losses:
+                          type: integer
+                        played:
+                          type: integer
+                        wins:
+                          type: integer
+                      type: object
+                    lastFiveGamesRecord:
+                      properties:
+                        draws:
+                          type: integer
+                        losses:
+                          type: integer
+                        played:
+                          type: integer
+                        wins:
+                          type: integer
+                      type: object
+                    lastOpponent:
+                      properties:
+                        abbreviation:
+                          type: string
+                        club:
+                          properties:
+                            abbreviation:
+                              type: string
+                            id:
+                              type: integer
+                            name:
+                              type: string
+                            nickname:
+                              type: string
+                            providerId:
+                              type: string
+                          type: object
+                        id:
+                          type: integer
+                        name:
+                          type: string
+                        nickname:
+                          type: string
+                        providerId:
+                          type: string
+                        teamType:
+                          type: string
+                      type: object
+                    localRecord:
+                      properties:
+                        draws:
+                          type: integer
+                        losses:
+                          type: integer
+                        played:
+                          type: integer
+                        wins:
+                          type: integer
+                      type: object
+                    maxScore:
+                      type: integer
+                    minScore:
+                      type: integer
+                    nextOpponent:
+                      properties:
+                        abbreviation:
+                          type: string
+                        club:
+                          properties:
+                            abbreviation:
+                              type: string
+                            id:
+                              type: integer
+                            name:
+                              type: string
+                            nickname:
+                              type: string
+                            providerId:
+                              type: string
+                          type: object
+                        id:
+                          type: integer
+                        name:
+                          type: string
+                        nickname:
+                          type: string
+                        providerId:
+                          type: string
+                        teamType:
+                          type: string
+                      type: object
+                    nightRecord:
+                      properties:
+                        draws:
+                          type: integer
+                        losses:
+                          type: integer
+                        played:
+                          type: integer
+                        wins:
+                          type: integer
+                      type: object
+                    played:
+                      type: integer
+                    playedThisRound:
+                      type: boolean
+                    playersUsed:
+                      type: integer
+                    pointsAgainst:
+                      type: integer
+                    pointsFor:
+                      type: integer
+                    position:
+                      type: integer
+                    positionChange:
+                      type: string
+                    quartersWon:
+                      properties:
+                        total:
+                          type: integer
+                        winQ1:
+                          type: integer
+                        winQ2:
+                          type: integer
+                        winQ3:
+                          type: integer
+                        winQ4:
+                          type: integer
+                      type: object
+                    team:
+                      properties:
+                        abbreviation:
+                          type: string
+                        club:
+                          properties:
+                            abbreviation:
+                              type: string
+                            id:
+                              type: integer
+                            name:
+                              type: string
+                            nickname:
+                              type: string
+                            providerId:
+                              type: string
+                          type: object
+                        id:
+                          type: integer
+                        name:
+                          type: string
+                        nickname:
+                          type: string
+                        providerId:
+                          type: string
+                        teamType:
+                          type: string
+                      type: object
+                    thisRoundLastSeason:
+                      properties:
+                        aggregatePoints:
+                          type: integer
+                        ladderPosition:
+                          type: integer
+                        orderedBy:
+                          type: string
+                        percentage:
+                          type: number
+                        winLossRecord:
+                          properties:
+                            draws:
+                              type: integer
+                            losses:
+                              type: integer
+                            played:
+                              type: integer
+                            wins:
+                              type: integer
+                          type: object
+                        winRatio:
+                          type: number
+                      type: object
+                    thisSeasonRecord:
+                      properties:
+                        aggregatePoints:
+                          type: integer
+                        ladderPosition:
+                          type: integer
+                        orderedBy:
+                          type: string
+                        percentage:
+                          type: number
+                        winLossRecord:
+                          properties:
+                            draws:
+                              type: integer
+                            losses:
+                              type: integer
+                            played:
+                              type: integer
+                            wins:
+                              type: integer
+                          type: object
+                        winRatio:
+                          type: number
+                      type: object
+                  type: object
+                type: array
+              finalsCutOff:
+                type: integer
+              topFinalsCutOff:
+                type: integer
+            type: object
+          type: array
+        lastUpdated:
+          type: string
+        meta:
+          properties:
+            code:
+              type: integer
+          type: object
+        round:
+          properties:
+            abbreviation:
+              type: string
+            byes:
+              items: {}
+              type: array
+            id:
+              type: integer
+            name:
+              type: string
+            providerId:
+              type: string
+            roundNumber:
+              type: integer
+            utcEndTime:
+              type: string
+            utcStartTime:
+              type: string
+          type: object
+      type: object
+    Matches:
+      properties:
+        matches:
+          items:
+            properties:
+              away:
+                properties:
+                  score:
+                    properties:
+                      behinds:
+                        type: integer
+                      goals:
+                        type: integer
+                      superGoals:
+                        type: integer
+                      totalScore:
+                        type: integer
+                    type: object
+                  team:
+                    properties:
+                      abbreviation:
+                        type: string
+                      club:
+                        properties:
+                          abbreviation:
+                            type: string
+                          id:
+                            type: integer
+                          name:
+                            type: string
+                          nickname:
+                            type: string
+                          providerId:
+                            type: string
+                        type: object
+                      id:
+                        type: integer
+                      name:
+                        type: string
+                      nickname:
+                        type: string
+                      providerId:
+                        type: string
+                      teamType:
+                        type: string
+                    type: object
+                type: object
+              compSeason:
+                properties:
+                  currentRoundNumber:
+                    type: integer
+                  id:
+                    type: integer
+                  name:
+                    type: string
+                  providerId:
+                    type: string
+                  shortName:
+                    type: string
+                type: object
+              home:
+                properties:
+                  score:
+                    properties:
+                      behinds:
+                        type: integer
+                      goals:
+                        type: integer
+                      superGoals:
+                        type: integer
+                      totalScore:
+                        type: integer
+                    type: object
+                  team:
+                    properties:
+                      abbreviation:
+                        type: string
+                      club:
+                        properties:
+                          abbreviation:
+                            type: string
+                          id:
+                            type: integer
+                          name:
+                            type: string
+                          nickname:
+                            type: string
+                          providerId:
+                            type: string
+                        type: object
+                      id:
+                        type: integer
+                      name:
+                        type: string
+                      nickname:
+                        type: string
+                      providerId:
+                        type: string
+                      teamType:
+                        type: string
+                    type: object
+                type: object
+              id:
+                type: integer
+              metadata:
+                properties:
+                  ticket_link:
+                    type: string
+                type: object
+              providerId:
+                type: string
+              round:
+                properties:
+                  abbreviation:
+                    type: string
+                  byes:
+                    items: {}
+                    type: array
+                  id:
+                    type: integer
+                  name:
+                    type: string
+                  providerId:
+                    type: string
+                  roundNumber:
+                    type: integer
+                type: object
+              status:
+                type: string
+              utcStartTime:
+                type: string
+              venue:
+                properties:
+                  abbreviation:
+                    type: string
+                  id:
+                    type: integer
+                  landOwner:
+                    type: string
+                  location:
+                    type: string
+                  name:
+                    type: string
+                  providerId:
+                    type: string
+                  state:
+                    type: string
+                  timezone:
+                    type: string
+                type: object
+            type: object
+          type: array
+        meta:
+          properties:
+            code:
+              type: integer
+            pagination:
+              properties:
+                numEntries:
+                  type: integer
+                numPages:
+                  type: integer
+                page:
+                  type: integer
+                pageSize:
+                  type: integer
+              type: object
+          type: object
+      type: object
+    Players:
+      properties:
+        meta:
+          properties:
+            code:
+              type: integer
+            pagination:
+              properties:
+                numEntries:
+                  type: integer
+                numPages:
+                  type: integer
+                page:
+                  type: integer
+                pageSize:
+                  type: integer
+              type: object
+          type: object
+        players:
+          items:
+            properties:
+              dateOfBirth:
+                type: string
+              debutYear:
+                type: string
+              draftPosition:
+                type: string
+              draftType:
+                type: string
+              draftYear:
+                type: string
+              firstName:
+                type: string
+              heightInCm:
+                type: integer
+              id:
+                type: integer
+              metadata:
+                properties: {}
+                type: object
+              providerId:
+                type: string
+              recruitedFrom:
+                type: string
+              surname:
+                type: string
+              weightInKg:
+                type: integer
+            type: object
+          type: array
+      type: object
+    Rounds:
+      properties:
+        meta:
+          properties:
+            code:
+              type: integer
+            pagination:
+              properties:
+                numEntries:
+                  type: integer
+                numPages:
+                  type: integer
+                page:
+                  type: integer
+                pageSize:
+                  type: integer
+              type: object
+          type: object
+        rounds:
+          items:
+            properties:
+              abbreviation:
+                type: string
+              byes:
+                items:
+                  properties:
+                    abbreviation:
+                      type: string
+                    club:
+                      properties:
+                        abbreviation:
+                          type: string
+                        id:
+                          type: integer
+                        name:
+                          type: string
+                        nickname:
+                          type: string
+                        providerId:
+                          type: string
+                      type: object
+                    id:
+                      type: integer
+                    name:
+                      type: string
+                    nickname:
+                      type: string
+                    providerId:
+                      type: string
+                    teamType:
+                      type: string
+                  type: object
+                type: array
+              id:
+                type: integer
+              name:
+                type: string
+              providerId:
+                type: string
+              roundNumber:
+                type: integer
+              utcEndTime:
+                type: string
+              utcStartTime:
+                type: string
+            type: object
+          type: array
+      type: object
+    Squad:
+      properties:
+        meta:
+          properties:
+            code:
+              type: integer
+          type: object
+        squad:
+          properties:
+            compSeason:
+              properties:
+                currentRoundNumber:
+                  type: integer
+                id:
+                  type: integer
+                name:
+                  type: string
+                providerId:
+                  type: string
+                shortName:
+                  type: string
+              type: object
+            players:
+              items:
+                properties:
+                  jumperNumber:
+                    type: integer
+                  player:
+                    properties:
+                      dateOfBirth:
+                        type: string
+                      debutYear:
+                        type: string
+                      draftPosition:
+                        type: string
+                      draftType:
+                        type: string
+                      draftYear:
+                        type: string
+                      firstName:
+                        type: string
+                      heightInCm:
+                        type: integer
+                      id:
+                        type: integer
+                      metadata:
+                        properties: {}
+                        type: object
+                      providerId:
+                        type: string
+                      recruitedFrom:
+                        type: string
+                      surname:
+                        type: string
+                      weightInKg:
+                        type: integer
+                    type: object
+                  position:
+                    type: string
+                type: object
+              type: array
+            team:
+              properties:
+                abbreviation:
+                  type: string
+                club:
+                  properties:
+                    abbreviation:
+                      type: string
+                    id:
+                      type: integer
+                    name:
+                      type: string
+                    nickname:
+                      type: string
+                    providerId:
+                      type: string
+                  type: object
+                id:
+                  type: integer
+                metadata:
+                  properties:
+                    captainIds:
+                      type: string
+                    clubSiteUrl:
+                      type: string
+                    homeVenue:
+                      type: string
+                    social_facebookUrl:
+                      type: string
+                    social_instagramUrl:
+                      type: string
+                    social_twitterUrl:
+                      type: string
+                    social_youtubeUrl:
+                      type: string
+                  type: object
+                name:
+                  type: string
+                nickname:
+                  type: string
+                providerId:
+                  type: string
+                teamType:
+                  type: string
+              type: object
+          type: object
+      type: object
+    Teams:
+      properties:
+        compSeason:
+          properties:
+            currentRoundNumber:
+              type: integer
+            id:
+              type: integer
+            name:
+              type: string
+            providerId:
+              type: string
+            shortName:
+              type: string
+          type: object
+        meta:
+          properties:
+            code:
+              type: integer
+          type: object
+        teams:
+          items:
+            properties:
+              abbreviation:
+                type: string
+              club:
+                properties:
+                  abbreviation:
+                    type: string
+                  id:
+                    type: integer
+                  name:
+                    type: string
+                  nickname:
+                    type: string
+                  providerId:
+                    type: string
+                type: object
+              id:
+                type: integer
+              metadata:
+                properties:
+                  captainIds:
+                    type: string
+                  clubSiteUrl:
+                    type: string
+                  homeVenue:
+                    type: string
+                  social_facebookUrl:
+                    type: string
+                  social_instagramUrl:
+                    type: string
+                  social_snapchatUrl:
+                    type: string
+                  social_tiktokUrl:
+                    type: string
+                  social_twitterUrl:
+                    type: string
+                  social_youtubeUrl:
+                    type: string
+                type: object
+              name:
+                type: string
+              nickname:
+                type: string
+              providerId:
+                type: string
+              teamType:
+                type: string
+            type: object
+          type: array
+      type: object
+    Venues:
+      properties:
+        meta:
+          properties:
+            code:
+              type: integer
+            pagination:
+              properties:
+                numEntries:
+                  type: integer
+                numPages:
+                  type: integer
+                page:
+                  type: integer
+                pageSize:
+                  type: integer
+              type: object
+          type: object
+        venues:
+          items:
+            properties:
+              abbreviation:
+                type: string
+              id:
+                type: integer
+              landOwner:
+                type: string
+              location:
+                type: string
+              name:
+                type: string
+              providerId:
+                type: string
+              state:
+                type: string
+              timezone:
+                type: string
+            type: object
+          type: array
+      type: object
+info:
+  description: 'The API behind afl.com.au: competitions (AFL, AFLW and state leagues), seasons, rounds,
+    fixtures and results, ladders, teams, squads, players and venues. No key. Shapes from the short excerpts
+    in afl/captures/. Not official or supported.'
+  title: AFL API (aflapi.afl.com.au)
+  version: '2026-12-22'
+openapi: 3.1.0
+paths:
+  /competitions:
+    get:
+      description: 'Every competition with its id and code. sdv-py: `afl_competitions`.'
+      operationId: Competitions
+      parameters:
+      - description: Rows a page.
+        example: 50
+        in: query
+        name: pageSize
+        required: false
+        schema:
+          type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Competitions'
+          description: OK
+      summary: Every competition with its id and code.
+      x-rows: competitions
+  /competitions/{competition_id}/compseasons:
+    get:
+      description: 'A competition''s seasons, the source of the season id every other route takes. sdv-py:
+        `afl_seasons`.'
+      operationId: CompSeasons
+      parameters:
+      - description: Competition id; 1 AFL, 3 AFLW.
+        example: 1
+        in: path
+        name: competition_id
+        required: true
+        schema:
+          type: integer
+      - description: Rows a page.
+        example: 50
+        in: query
+        name: pageSize
+        required: false
+        schema:
+          type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CompSeasons'
+          description: OK
+      summary: A competition's seasons, the source of the season id every other route takes.
+      x-rows: compSeasons
+  /compseasons/{comp_season_id}/ladders:
+    get:
+      description: 'The ladder; season, home, away and last-ten records, percentage, form. sdv-py: `afl_ladder`.'
+      operationId: Ladder
+      parameters:
+      - description: Season id, from CompSeasons (85 is the 2026 AFL Premiership).
+        example: 85
+        in: path
+        name: comp_season_id
+        required: true
+        schema:
+          type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Ladder'
+          description: OK
+      summary: The ladder; season, home, away and last-ten records, percentage, form.
+      x-rows: ladders.entries
+  /compseasons/{comp_season_id}/rounds:
+    get:
+      description: 'A season''s rounds with dates and byes. sdv-py: `afl_rounds`.'
+      operationId: Rounds
+      parameters:
+      - description: Season id, from CompSeasons (85 is the 2026 AFL Premiership).
+        example: 85
+        in: path
+        name: comp_season_id
+        required: true
+        schema:
+          type: integer
+      - description: Rows a page.
+        example: 50
+        in: query
+        name: pageSize
+        required: false
+        schema:
+          type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Rounds'
+          description: OK
+      summary: A season's rounds with dates and byes.
+      x-rows: rounds
+  /matches:
+    get:
+      description: 'Fixtures and results; teams, goals, behinds and score, venue, start time, status.
+        sdv-py: `afl_matches`.'
+      operationId: Matches
+      parameters:
+      - description: Competition id.
+        example: 1
+        in: query
+        name: competitionId
+        required: false
+        schema:
+          type: integer
+      - description: Season id.
+        example: 85
+        in: query
+        name: compSeasonId
+        required: false
+        schema:
+          type: integer
+      - description: Round number; omit for the season.
+        example: 1
+        in: query
+        name: roundNumber
+        required: false
+        schema:
+          type: integer
+      - description: Rows a page.
+        example: 300
+        in: query
+        name: pageSize
+        required: false
+        schema:
+          type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Matches'
+          description: OK
+      summary: Fixtures and results; teams, goals, behinds and score, venue, start time, status.
+      x-rows: matches
+  /players:
+    get:
+      description: Player records, one page at a time (17,681 on the capture date).
+      operationId: Players
+      parameters:
+      - description: Rows a page.
+        example: 20
+        in: query
+        name: pageSize
+        required: false
+        schema:
+          type: integer
+      - description: Page number, from 0.
+        example: 0
+        in: query
+        name: page
+        required: false
+        schema:
+          type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Players'
+          description: OK
+      summary: Player records, one page at a time (17,681 on the capture date).
+      x-rows: players
+  /squads:
+    get:
+      description: 'One team''s list; jumper number, position and the player record. sdv-py: `afl_squad`.'
+      operationId: Squad
+      parameters:
+      - description: Team id.
+        in: query
+        name: teamId
+        required: true
+        schema:
+          type: integer
+      - description: Season id.
+        example: 85
+        in: query
+        name: compSeasonId
+        required: true
+        schema:
+          type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Squad'
+          description: OK
+      summary: One team's list; jumper number, position and the player record.
+      x-rows: squad.players
+  /teams:
+    get:
+      description: 'A season''s teams with club, nickname and home ground. sdv-py: `afl_teams`.'
+      operationId: Teams
+      parameters:
+      - description: Season id.
+        example: 85
+        in: query
+        name: compSeasonId
+        required: false
+        schema:
+          type: integer
+      - description: Rows a page.
+        example: 50
+        in: query
+        name: pageSize
+        required: false
+        schema:
+          type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Teams'
+          description: OK
+      summary: A season's teams with club, nickname and home ground.
+      x-rows: teams
+  /venues:
+    get:
+      description: 'Grounds with city, state and time zone. sdv-py: `afl_venues`.'
+      operationId: Venues
+      parameters:
+      - description: Rows a page, at most 100.
+        example: 100
+        in: query
+        name: pageSize
+        required: false
+        schema:
+          type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Venues'
+          description: OK
+      summary: Grounds with city, state and time zone.
+      x-rows: venues
+servers:
+- url: https://aflapi.afl.com.au/afl/v2

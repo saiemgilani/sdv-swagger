@@ -13,15 +13,15 @@ from documented representative responses. The `{sport}`/`{league}` slug set now 
 the expanded league catalog wrapped in sportsdataverse-py v0.0.59, including soccer
 (100+ leagues), cricket, and the NCAA/UFL/XFL/CFL families; the per-league slug list
 lives in `sdv-internal-refs/espn/catalogs/`. Lacrosse (`pll`, NCAA men's / women's), golf
-(`pga`, `lpga`, `liv`, `eur`, `champions-tour`) and tennis (`atp`, `wta`) carry a whole-surface probe there: every endpoint
-x league marked working or dead (`espn_lacrosse_returns.md`, `espn_golf_returns.md`,
-`espn_tennis_returns.md`).
+(`pga`, `lpga`, `liv`, `eur`, `champions-tour`), tennis (`atp`, `wta`), racing, MMA, rugby, rugby
+league, college volleyball, water polo, field hockey and Australian football carry a whole-surface probe
+there: every endpoint x league marked working or dead (`espn_<sport>_returns.md`).
 
 | Spec | API host | Source |
 |---|---|---|
-| `espn-core-v2.openapi.yaml` | `sports.core.api.espn.com` — reference data: seasons, events, competitions, athletes, teams, odds, statistics, draft | sdv-internal-refs `espn/` — captured bodies (basketball; sport-agnostic shapes; five paths — league season pointer, league team, competition competitors / leaders, competitor status — from the 2026-11-25 lacrosse + golf surface captures; three tennis paths — an event's competitions, an athlete's event log, a player's season ranks — from the 2026-12-22 `atp` / `wta` surface captures) |
+| `espn-core-v2.openapi.yaml` | `sports.core.api.espn.com` — reference data: seasons, events, competitions, athletes, teams, odds, statistics, draft | sdv-internal-refs `espn/` — captured bodies (basketball; sport-agnostic shapes; five paths — league season pointer, league team, competition competitors / leaders, competitor status — from the 2026-11-25 lacrosse + golf surface captures; three tennis paths — an event's competitions, an athlete's event log, a player's season ranks — from the 2026-12-22 `atp` / `wta` surface captures; circuits, manufacturers, season-type standings, session statistics, athlete records, rankings by id and the sport-level athlete routes from the 2026-12-22 `f1` / `ufc` captures) |
 | `espn-site-v2.openapi.yaml` | `site.api.espn.com` — scoreboard, summary, teams, rosters, standings, groups, rankings, injuries, transactions, news, league statistics; golf and tennis `tourschedule` (`season=` picks the season whose events are filled) and the golf `leaderboard` (`/apis/site/v2/sports/golf/leaderboard?league=`) | sdv-internal-refs `espn/` — documented (statistics / tourschedule / leaderboard from 2026-11-25 lacrosse + golf captures; tennis rankings / tourschedule from 2026-12-22 captures) |
-| `espn-web-v3.openapi.yaml` | `site.web.api.espn.com` — athlete overview/stats/gamelog/splits, statistics-by-athlete, search | sdv-internal-refs `espn/` — documented |
+| `espn-web-v3.openapi.yaml` | `site.web.api.espn.com` — athlete profile (with an MMA fighter's fight history)/overview/stats/gamelog/splits, statistics-by-athlete, search | sdv-internal-refs `espn/` — documented; the profile from a 2026-12-22 `ufc` capture |
 | `espn-cdn.openapi.yaml` | `cdn.espn.com` — rich per-game packages (require `?xhr=1`; league-abbreviation slug) | sdv-internal-refs `espn/` — documented |
 | `espn-now.openapi.yaml` | `now.core.api.espn.com` — cross-league news feed | sdv-internal-refs `espn/` — documented |
 
@@ -155,6 +155,54 @@ ESPN's golf surface (`pga`, `lpga`, `liv`, `eur`, `champions-tour`, `ntw`, `tgl`
 | `pll-stats.openapi.yaml` | **Premier Lacrosse League** stats API (`stats.premierlacrosseleague.com/api`), the REST proxy behind the league's stats site, plus four `premierlacrosseleague.com/api/league` read routes (per-path `servers`) -- 25 GET operations: schedules (2019-2026), game header, play-by-play with win probability, player and team box scores and insights (2021+), standings, team and player season and advanced stats, season and career leaders, rosters, player bios; Global Lacrosse Games and the WLL schedule. **No token**: the 21 stats-host routes need the stats site's own `Referer` (a required header parameter; 403 `Origin not allowed` without it); the four main-site routes take that site's `Referer` as an optional header. Every captured field carries a description; a field null in every capture stays untyped (`x-observed`) unless its type is known from another route or its meaning. NOT official; wrap-only | sdv-internal-refs `pll/` (catalog + captures 2026-11-25) |
 
 ESPN's lacrosse surface (`pll`, `mens-college-lacrosse`, `womens-college-lacrosse`, `nll`) is in the ESPN specs above; it shares no game id with this API.
+
+## Motorsport
+
+| Spec | API | Source |
+|---|---|---|
+| `nascar-feeds.openapi.yaml` | **NASCAR** (`cf.nascar.com`). The JSON files behind nascar.com and its live leaderboard, for the Cup Series (1), the second series (2) and the Trucks (3): race lists, race weekends (entries, results, stages, practice, qualifying), lap times, lap notes, pit stops, loop data, season points, drivers, tracks. 14 operations, no key. Terms bar automated collection: live calls only, no bulk pulls, no published files. NOT official | sdv-internal-refs `nascar/` (captures 2026-12-22) |
+| `indycar-results.openapi.yaml` | **IndyCar** (`www.indycar.com/api/results`). The routes behind indycar.com's Results and Standings pages: seasons, events and sessions, session results, season points with every race's score, winners by year. 7 operations, no key; the series is a GUID. Terms bar automated collection: live calls only, no bulk pulls, no published files. NOT official | sdv-internal-refs `indycar/` (captures 2026-12-22) |
+| `motogp-api.openapi.yaml` | **MotoGP** (`api.motogp.pulselive.com`). The API behind motogp.com's results pages: seasons since 1949, events, categories, sessions, classifications, grids, world standings, riders, live timing snapshot. 9 operations, no key; ids are UUIDs. Terms allow personal use only: live calls only, no bulk pulls, no published files. NOT official | sdv-internal-refs `motogp/` (captures 2026-12-22) |
+
+ESPN's racing surface (`f1`, `irl`, `nascar-premier`, `nascar-secondary`, `nascar-truck`) is in the ESPN specs above.
+
+## Combat sports
+
+| Spec | API | Source |
+|---|---|---|
+| `ufc-live-stats.openapi.yaml` | **UFC** (`d29dxerjsp82wz.cloudfront.net/api/v3 (ufc.com)`). The two files ufc.com's event pages poll: the fight card, and one fight with strikes by round and target, takedowns, control time, judges' scores and knockdowns. 2 operations, no key; no route lists events. Terms bar automated collection: live calls only, no bulk pulls, no published files. NOT official | sdv-internal-refs `ufc/` (captures 2026-12-22) |
+| `boxerbook-api.openapi.yaml` | **Boxerbook** (`boxerbook.com/v1`). Boxerbook's documented boxing API: schedule, results, boxer search, division rankings. 5 keyless operations (60 requests a minute, 50 a day per address); boxer, bout and event routes need a free key and are only named. Needs a visible credit line; live calls only. | sdv-internal-refs `boxerbook/` (captures 2026-12-22) |
+| `open-boxing.openapi.yaml` | **Open Boxing** (`openboxing.org/api`). Documented JSON files of every world title bout, scheduled title bouts, reigns and champions since the 1880s, by weight class and sanctioning body. 7 operations, no key. MIT licensed. | sdv-internal-refs `open-boxing/` (captures 2026-12-22) |
+
+ESPN's MMA surface (`ufc`, `pfl` and 46 more promotions) is in the ESPN specs above; ESPN has no boxing API.
+
+## Rugby
+
+| Spec | API | Source |
+|---|---|---|
+| `world-rugby-api.openapi.yaml` | **World Rugby** (`api.wr-rims-prod.pulselive.com/rugby/v3`). The API behind world.rugby: men's and women's rankings, internationals since 1871, match summary, timeline and statistics, tournaments with schedules, tables and squads, teams, players. 13 operations, no key. Terms bar automated collection: live calls only, no bulk pulls, no published files. NOT official | sdv-internal-refs `world-rugby/` (captures 2026-12-22) |
+| `nrl-site.openapi.yaml` | **NRL** (`www.nrl.com (<page>/data)`). Every nrl.com page answers its model as JSON at `<page>/data`: draw, ladder, match centre (team lists, timeline, statistics), season leaders, players, for the NRL, NRLW, State of Origin and state competitions. 5 operations, no key. Terms allow personal, non-commercial use: live calls only, no bulk pulls, no published files. NOT official | sdv-internal-refs `nrl/` (captures 2026-12-22) |
+| `champion-data-mc.openapi.yaml` | **Champion Data** (`mc.championdata.com/data`). The files behind Champion Data's embedded match centres: competitions, fixtures and full match statistics (player, team, by period, score flow, substitutions) for Super Netball and international netball, the NRL and NRLW. 4 operations, no key. No terms found for the files: live calls only. NOT official | sdv-internal-refs `champion-data/` (captures 2026-12-22) |
+
+ESPN's rugby union (25 numeric league ids) and rugby league (`3`) surfaces are in the ESPN specs above.
+
+## Australian football
+
+| Spec | API | Source |
+|---|---|---|
+| `afl-api.openapi.yaml` | **AFL** (`aflapi.afl.com.au/afl/v2`). The API behind afl.com.au: competitions (AFL, AFLW, state leagues), seasons, rounds, matches, ladders, teams, squads, players, venues. 9 operations, no key. Terms (Telstra's) bar reproducing or publishing content: live calls only, no bulk pulls, no published files. NOT official | sdv-internal-refs `afl/` (captures 2026-12-22) |
+| `squiggle-api.openapi.yaml` | **Squiggle** (`api.squiggle.com.au`). Squiggle's documented AFL API: games and scores, ladder, and the public models' tips, projected ladders and power rankings. 7 operations over one route, no key. Open; asks bots for a User-Agent that says who is calling. | sdv-internal-refs `squiggle/` (captures 2026-12-22) |
+
+ESPN's `afl` surface is in the ESPN specs above.
+
+## Volleyball and NCAA championship sports
+
+| Spec | API | Source |
+|---|---|---|
+| `fivb-vis.openapi.yaml` | **FIVB** (`www.fivb.org/vis2009`). The federation's documented Volleyball Information System: volleyball and beach volleyball tournaments and matches with set scores. 4 operations over one POST route (XML request, JSON answer), no key for public data. Documented for public use; live calls only. | sdv-internal-refs `fivb/` (captures 2026-12-22) |
+| `ncaa-gql.openapi.yaml` | **NCAA.com GraphQL** (`sdataprod.ncaa.com`). The GraphQL gateway behind ncaa.com's scoreboards and game pages, for every championship sport and division: schedule dates, scoreboards, games, box scores, team statistics, play-by-play, scoring summaries, brackets. 9 persisted queries (GET with a hash), no key. Not stats.ncaa.org. Terms bar automated collection: live calls only, no bulk pulls, no published files. NOT official | sdv-internal-refs `ncaa-gql/` (captures 2026-12-22) |
+
+ESPN's college volleyball, water polo and field hockey surfaces are in the ESPN specs above.
 
 ## Cross-sport / odds
 
