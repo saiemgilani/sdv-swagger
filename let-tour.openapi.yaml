@@ -1456,8 +1456,8 @@ paths:
       x-rows: players.players_entry
   /{season}/tmticx#Schedule:
     get:
-      description: 'A season''s tournaments; dates, course, par and length by hole, purse, field size
-        and winner. sdv-py: `let_schedule`.'
+      description: 'A season''s tournaments; dates, course, purse, field size and winner. Par and length
+        by hole are comma texts, courses_par and courses_length_yards. sdv-py: `let_schedule`.'
       operationId: Schedule
       parameters:
       - description: Season (YYYY). The list goes back to 1979.
@@ -1474,7 +1474,8 @@ paths:
               schema:
                 $ref: '#/components/schemas/Schedule'
           description: OK
-      summary: A season's tournaments; dates, course, par and length by hole, purse, field size and winner.
+      summary: A season's tournaments; dates, course, purse, field size and winner. Par and length by
+        hole are comma texts, courses_par and courses_length_yards.
       x-partial: tournaments.tournaments_entry
       x-partial-rows: tournaments.tournaments_entry
       x-rows: tournaments.tournaments_entry
@@ -1847,7 +1848,8 @@ paths:
       x-rows: course_par
   /{season}/{season}-{event}-tmticx.json:
     get:
-      description: 'A tournament''s prize fund and what each finishing place earns. sdv-py: `let_prize_money`.'
+      description: 'A tournament''s prize fund and what each finishing place earns, in euros whatever
+        currency the purse names. sdv-py: `let_prize_money`.'
       operationId: PrizeMoney
       parameters:
       - description: Season (YYYY). The list goes back to 1979.
@@ -1871,7 +1873,8 @@ paths:
               schema:
                 $ref: '#/components/schemas/PrizeMoney'
           description: OK
-      summary: A tournament's prize fund and what each finishing place earns.
+      summary: A tournament's prize fund and what each finishing place earns, in euros whatever currency
+        the purse names.
       x-partial: prize_funds.fund
       x-rows: prize_funds.fund
 servers:
