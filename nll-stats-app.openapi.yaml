@@ -1,0 +1,1696 @@
+components:
+  schemas:
+    Match:
+      properties:
+        box_score:
+          properties:
+            away:
+              properties:
+                ot1:
+                  type: string
+                ot2:
+                  type: string
+                q1:
+                  type: integer
+                q2:
+                  type: integer
+                q3:
+                  type: integer
+                q4:
+                  type: integer
+                team_cell_data:
+                  type: string
+                total:
+                  type: integer
+              type: object
+            home:
+              properties:
+                ot1:
+                  type: string
+                ot2:
+                  type: string
+                q1:
+                  type: integer
+                q2:
+                  type: integer
+                q3:
+                  type: integer
+                q4:
+                  type: integer
+                team_cell_data:
+                  type: string
+                total:
+                  type: integer
+              type: object
+          type: object
+        details:
+          properties:
+            attendance:
+              type: integer
+            away:
+              properties:
+                code:
+                  type: string
+                displayName:
+                  type: string
+                id:
+                  type: integer
+                name:
+                  type: string
+                nickname:
+                  type: string
+                score:
+                  properties:
+                    goals:
+                      type: integer
+                    result:
+                      type: string
+                    score:
+                      type: integer
+                  type: object
+              type: object
+            code:
+              type: string
+            competitionId:
+              type: integer
+            competitionName:
+              type: string
+            date:
+              properties:
+                startDate:
+                  type: string
+                startTime:
+                  type: string
+                utcMatchStart:
+                  type: string
+              type: object
+            home:
+              properties:
+                code:
+                  type: string
+                displayName:
+                  type: string
+                id:
+                  type: integer
+                name:
+                  type: string
+                nickname:
+                  type: string
+                score:
+                  properties:
+                    goals:
+                      type: integer
+                    result:
+                      type: string
+                    score:
+                      type: integer
+                  type: object
+              type: object
+            id:
+              type: integer
+            lastModified:
+              properties:
+                statisticUpdate:
+                  type: string
+              type: object
+            name:
+              type: string
+            periods:
+              items:
+                properties:
+                  period:
+                    type: integer
+                  periodSecs:
+                    type: integer
+                  utcPeriodEnd:
+                    type: string
+                  utcPeriodStart:
+                    type: string
+                type: object
+              type: array
+            phaseId:
+              type: integer
+            phaseName:
+              type: string
+            phaseWeekNumber:
+              type: integer
+            result:
+              type: string
+            resultCode:
+              type: string
+            seasonId:
+              type: integer
+            status:
+              properties:
+                code:
+                  type: string
+                id:
+                  type: integer
+                name:
+                  type: string
+                period:
+                  type: integer
+                periodDisplay:
+                  type: string
+                periodSecs:
+                  type: integer
+                periodTime:
+                  type: string
+                remainingDisplay:
+                  type: string
+                remainingSecs:
+                  type: integer
+                remainingTime:
+                  type: string
+                typeId:
+                  type: integer
+                typeName:
+                  type: string
+              type: object
+            time:
+              properties:
+                duration:
+                  type: string
+                elapsed:
+                  type: string
+                elapsedSecs:
+                  type: integer
+                periodSecs:
+                  type: integer
+                utcMatchEndActual:
+                  type: string
+                utcMatchStartActual:
+                  type: string
+              type: object
+            type:
+              properties:
+                code:
+                  type: string
+                id:
+                  type: integer
+                name:
+                  type: string
+              type: object
+            venue:
+              properties:
+                code:
+                  type: string
+                id:
+                  type: integer
+                name:
+                  type: string
+                timeZone:
+                  type: string
+              type: object
+            weekNumber:
+              type: integer
+            winningSquadId:
+              type: integer
+          type: object
+        goals:
+          additionalProperties:
+            items:
+              properties:
+                assists:
+                  items:
+                    properties:
+                      displayName:
+                        type: string
+                      firstname:
+                        type: string
+                      fullname:
+                        type: string
+                      id:
+                        type: integer
+                      surname:
+                        type: string
+                    type: object
+                  type: array
+                current_score:
+                  properties:
+                    away:
+                      type: integer
+                    home:
+                      type: integer
+                  type: object
+                player:
+                  properties:
+                    displayName:
+                      type: string
+                    firstname:
+                      type: string
+                    fullname:
+                      type: string
+                    id:
+                      type: integer
+                    surname:
+                      type: string
+                  type: object
+                power_play_goal:
+                  type: boolean
+                remaining_time:
+                  type: string
+                team_id:
+                  type: integer
+                team_name:
+                  type: string
+              type: object
+            type: array
+          type: object
+        penalties:
+          additionalProperties:
+            items:
+              properties:
+                displayValue:
+                  type: string
+                penaltyName:
+                  type: string
+                player:
+                  properties:
+                    displayName:
+                      type: string
+                    firstname:
+                      type: string
+                    fullname:
+                      type: string
+                    id:
+                      type: integer
+                    surname:
+                      type: string
+                  type: object
+                remainingTime:
+                  type: string
+                squad:
+                  properties:
+                    code:
+                      type: string
+                    displayName:
+                      type: string
+                    id:
+                      type: integer
+                    name:
+                      type: string
+                    nickname:
+                      type: string
+                  type: object
+              type: object
+            type: array
+          type: object
+        players:
+          additionalProperties:
+            properties:
+              dateOfBirth:
+                type: string
+              displayName:
+                type: string
+              firstname:
+                type: string
+              fullname:
+                type: string
+              height:
+                type: string
+              heightValue:
+                type: integer
+              jerseyNumber:
+                type: integer
+              matchAge:
+                type: number
+              personId:
+                type: integer
+              positions:
+                properties:
+                  season:
+                    properties:
+                      code:
+                        type: string
+                      id:
+                        type: integer
+                      name:
+                        type: string
+                    type: object
+                  selected:
+                    properties:
+                      code:
+                        type: string
+                      id:
+                        type: integer
+                      name:
+                        type: string
+                    type: object
+                type: object
+              surname:
+                type: string
+              team_id:
+                type: integer
+              weight:
+                type: integer
+            type: object
+          type: object
+        stats_players:
+          properties:
+            leaders:
+              properties:
+                away:
+                  properties:
+                    ASSIST_GOAL:
+                      properties:
+                        code:
+                          type: string
+                        id:
+                          type: integer
+                        name:
+                          type: string
+                        namePlural:
+                          type: string
+                        personId:
+                          type: integer
+                        value:
+                          type: integer
+                        valueDisplay:
+                          type: string
+                      type: object
+                    BLOCKED_SHOT:
+                      properties:
+                        code:
+                          type: string
+                        id:
+                          type: integer
+                        name:
+                          type: string
+                        namePlural:
+                          type: string
+                        personId:
+                          type: integer
+                        value:
+                          type: integer
+                        valueDisplay:
+                          type: string
+                      type: object
+                    GOAL:
+                      properties:
+                        code:
+                          type: string
+                        id:
+                          type: integer
+                        name:
+                          type: string
+                        namePlural:
+                          type: string
+                        personId:
+                          type: integer
+                        value:
+                          type: integer
+                        valueDisplay:
+                          type: string
+                      type: object
+                    GOALKEEPER_LOSS:
+                      properties:
+                        code:
+                          type: string
+                        id:
+                          type: integer
+                        name:
+                          type: string
+                        namePlural:
+                          type: string
+                        personId:
+                          type: integer
+                        value:
+                          type: integer
+                        valueDisplay:
+                          type: string
+                      type: object
+                    GOALKEEPER_WIN:
+                      x-observed: null in every capture
+                    GOAL_ALLOWED:
+                      properties:
+                        code:
+                          type: string
+                        id:
+                          type: integer
+                        name:
+                          type: string
+                        namePlural:
+                          type: string
+                        personId:
+                          type: integer
+                        value:
+                          type: integer
+                        valueDisplay:
+                          type: string
+                      type: object
+                    LOOSE_BALL:
+                      properties:
+                        code:
+                          type: string
+                        id:
+                          type: integer
+                        name:
+                          type: string
+                        namePlural:
+                          type: string
+                        personId:
+                          type: integer
+                        value:
+                          type: integer
+                        valueDisplay:
+                          type: string
+                      type: object
+                    PENALTY_MINUTES:
+                      properties:
+                        code:
+                          type: string
+                        id:
+                          type: integer
+                        name:
+                          type: string
+                        namePlural:
+                          type: string
+                        personId:
+                          type: integer
+                        value:
+                          type: integer
+                        valueDisplay:
+                          type: string
+                      type: object
+                    POINTS:
+                      properties:
+                        code:
+                          type: string
+                        id:
+                          type: integer
+                        name:
+                          type: string
+                        namePlural:
+                          type: string
+                        personId:
+                          type: integer
+                        value:
+                          type: integer
+                        valueDisplay:
+                          type: string
+                      type: object
+                    SAVE:
+                      properties:
+                        code:
+                          type: string
+                        id:
+                          type: integer
+                        name:
+                          type: string
+                        namePlural:
+                          type: string
+                        personId:
+                          type: integer
+                        value:
+                          type: integer
+                        valueDisplay:
+                          type: string
+                      type: object
+                    SHOT_ON_GOAL:
+                      properties:
+                        code:
+                          type: string
+                        id:
+                          type: integer
+                        name:
+                          type: string
+                        namePlural:
+                          type: string
+                        personId:
+                          type: integer
+                        value:
+                          type: integer
+                        valueDisplay:
+                          type: string
+                      type: object
+                    TIME_ON_FIELD_GK:
+                      properties:
+                        code:
+                          type: string
+                        id:
+                          type: integer
+                        name:
+                          type: string
+                        namePlural:
+                          type: string
+                        personId:
+                          type: integer
+                        value:
+                          type: string
+                        valueDisplay:
+                          type: string
+                      type: object
+                    TURNOVER:
+                      properties:
+                        code:
+                          type: string
+                        id:
+                          type: integer
+                        name:
+                          type: string
+                        namePlural:
+                          type: string
+                        personId:
+                          type: integer
+                        value:
+                          type: integer
+                        valueDisplay:
+                          type: string
+                      type: object
+                    TURNOVER_CAUSED:
+                      properties:
+                        code:
+                          type: string
+                        id:
+                          type: integer
+                        name:
+                          type: string
+                        namePlural:
+                          type: string
+                        personId:
+                          type: integer
+                        value:
+                          type: integer
+                        valueDisplay:
+                          type: string
+                      type: object
+                  type: object
+                home:
+                  properties:
+                    ASSIST_GOAL:
+                      properties:
+                        code:
+                          type: string
+                        id:
+                          type: integer
+                        name:
+                          type: string
+                        namePlural:
+                          type: string
+                        personId:
+                          type: integer
+                        value:
+                          type: integer
+                        valueDisplay:
+                          type: string
+                      type: object
+                    BLOCKED_SHOT:
+                      properties:
+                        code:
+                          type: string
+                        id:
+                          type: integer
+                        name:
+                          type: string
+                        namePlural:
+                          type: string
+                        personId:
+                          type: integer
+                        value:
+                          type: integer
+                        valueDisplay:
+                          type: string
+                      type: object
+                    GOAL:
+                      properties:
+                        code:
+                          type: string
+                        id:
+                          type: integer
+                        name:
+                          type: string
+                        namePlural:
+                          type: string
+                        personId:
+                          type: integer
+                        value:
+                          type: integer
+                        valueDisplay:
+                          type: string
+                      type: object
+                    GOALKEEPER_LOSS:
+                      x-observed: null in every capture
+                    GOALKEEPER_WIN:
+                      properties:
+                        code:
+                          type: string
+                        id:
+                          type: integer
+                        name:
+                          type: string
+                        namePlural:
+                          type: string
+                        personId:
+                          type: integer
+                        value:
+                          type: integer
+                        valueDisplay:
+                          type: string
+                      type: object
+                    GOAL_ALLOWED:
+                      properties:
+                        code:
+                          type: string
+                        id:
+                          type: integer
+                        name:
+                          type: string
+                        namePlural:
+                          type: string
+                        personId:
+                          type: integer
+                        value:
+                          type: integer
+                        valueDisplay:
+                          type: string
+                      type: object
+                    LOOSE_BALL:
+                      properties:
+                        code:
+                          type: string
+                        id:
+                          type: integer
+                        name:
+                          type: string
+                        namePlural:
+                          type: string
+                        personId:
+                          type: integer
+                        value:
+                          type: integer
+                        valueDisplay:
+                          type: string
+                      type: object
+                    PENALTY_MINUTES:
+                      properties:
+                        code:
+                          type: string
+                        id:
+                          type: integer
+                        name:
+                          type: string
+                        namePlural:
+                          type: string
+                        personId:
+                          type: integer
+                        value:
+                          type: integer
+                        valueDisplay:
+                          type: string
+                      type: object
+                    POINTS:
+                      properties:
+                        code:
+                          type: string
+                        id:
+                          type: integer
+                        name:
+                          type: string
+                        namePlural:
+                          type: string
+                        personId:
+                          type: integer
+                        value:
+                          type: integer
+                        valueDisplay:
+                          type: string
+                      type: object
+                    SAVE:
+                      properties:
+                        code:
+                          type: string
+                        id:
+                          type: integer
+                        name:
+                          type: string
+                        namePlural:
+                          type: string
+                        personId:
+                          type: integer
+                        value:
+                          type: integer
+                        valueDisplay:
+                          type: string
+                      type: object
+                    SHOT_ON_GOAL:
+                      properties:
+                        code:
+                          type: string
+                        id:
+                          type: integer
+                        name:
+                          type: string
+                        namePlural:
+                          type: string
+                        personId:
+                          type: integer
+                        value:
+                          type: integer
+                        valueDisplay:
+                          type: string
+                      type: object
+                    TIME_ON_FIELD_GK:
+                      properties:
+                        code:
+                          type: string
+                        id:
+                          type: integer
+                        name:
+                          type: string
+                        namePlural:
+                          type: string
+                        personId:
+                          type: integer
+                        value:
+                          type: string
+                        valueDisplay:
+                          type: string
+                      type: object
+                    TURNOVER:
+                      properties:
+                        code:
+                          type: string
+                        id:
+                          type: integer
+                        name:
+                          type: string
+                        namePlural:
+                          type: string
+                        personId:
+                          type: integer
+                        value:
+                          type: integer
+                        valueDisplay:
+                          type: string
+                      type: object
+                    TURNOVER_CAUSED:
+                      properties:
+                        code:
+                          type: string
+                        id:
+                          type: integer
+                        name:
+                          type: string
+                        namePlural:
+                          type: string
+                        personId:
+                          type: integer
+                        value:
+                          type: integer
+                        valueDisplay:
+                          type: string
+                      type: object
+                  type: object
+              type: object
+            player_stats:
+              additionalProperties:
+                properties:
+                  ASSIST_GOAL:
+                    properties:
+                      code:
+                        type: string
+                      id:
+                        type: integer
+                      name:
+                        type: string
+                      namePlural:
+                        type: string
+                      value:
+                        type: integer
+                      valueDisplay:
+                        type: string
+                    type:
+                    - object
+                    - 'null'
+                  BLOCKED_SHOT:
+                    properties:
+                      code:
+                        type: string
+                      id:
+                        type: integer
+                      name:
+                        type: string
+                      namePlural:
+                        type: string
+                      value:
+                        type: integer
+                      valueDisplay:
+                        type: string
+                    type:
+                    - object
+                    - 'null'
+                  GOAL:
+                    properties:
+                      code:
+                        type: string
+                      id:
+                        type: integer
+                      name:
+                        type: string
+                      namePlural:
+                        type: string
+                      value:
+                        type: integer
+                      valueDisplay:
+                        type: string
+                    type:
+                    - object
+                    - 'null'
+                  GOALKEEPER_LOSS:
+                    properties:
+                      code:
+                        type: string
+                      id:
+                        type: integer
+                      name:
+                        type: string
+                      namePlural:
+                        type: string
+                      value:
+                        type: integer
+                      valueDisplay:
+                        type: string
+                    type:
+                    - object
+                    - 'null'
+                  GOALKEEPER_WIN:
+                    properties:
+                      code:
+                        type: string
+                      id:
+                        type: integer
+                      name:
+                        type: string
+                      namePlural:
+                        type: string
+                      value:
+                        type: integer
+                      valueDisplay:
+                        type: string
+                    type:
+                    - object
+                    - 'null'
+                  GOAL_ALLOWED:
+                    properties:
+                      code:
+                        type: string
+                      id:
+                        type: integer
+                      name:
+                        type: string
+                      namePlural:
+                        type: string
+                      value:
+                        type: integer
+                      valueDisplay:
+                        type: string
+                    type:
+                    - object
+                    - 'null'
+                  LOOSE_BALL:
+                    properties:
+                      code:
+                        type: string
+                      id:
+                        type: integer
+                      name:
+                        type: string
+                      namePlural:
+                        type: string
+                      value:
+                        type: integer
+                      valueDisplay:
+                        type: string
+                    type:
+                    - object
+                    - 'null'
+                  PENALTY_MINUTES:
+                    properties:
+                      code:
+                        type: string
+                      id:
+                        type: integer
+                      name:
+                        type: string
+                      namePlural:
+                        type: string
+                      value:
+                        type: integer
+                      valueDisplay:
+                        type: string
+                    type:
+                    - object
+                    - 'null'
+                  POINTS:
+                    properties:
+                      code:
+                        type: string
+                      id:
+                        type: integer
+                      name:
+                        type: string
+                      namePlural:
+                        type: string
+                      value:
+                        type: integer
+                      valueDisplay:
+                        type: string
+                    type:
+                    - object
+                    - 'null'
+                  SAVE:
+                    properties:
+                      code:
+                        type: string
+                      id:
+                        type: integer
+                      name:
+                        type: string
+                      namePlural:
+                        type: string
+                      value:
+                        type: integer
+                      valueDisplay:
+                        type: string
+                    type:
+                    - object
+                    - 'null'
+                  SHOT_ON_GOAL:
+                    properties:
+                      code:
+                        type: string
+                      id:
+                        type: integer
+                      name:
+                        type: string
+                      namePlural:
+                        type: string
+                      value:
+                        type: integer
+                      valueDisplay:
+                        type: string
+                    type:
+                    - object
+                    - 'null'
+                  TIME_ON_FIELD_GK:
+                    properties:
+                      code:
+                        type: string
+                      id:
+                        type: integer
+                      name:
+                        type: string
+                      namePlural:
+                        type: string
+                      value:
+                        type: string
+                      valueDisplay:
+                        type: string
+                    type:
+                    - object
+                    - 'null'
+                  TURNOVER:
+                    properties:
+                      code:
+                        type: string
+                      id:
+                        type: integer
+                      name:
+                        type: string
+                      namePlural:
+                        type: string
+                      value:
+                        type: integer
+                      valueDisplay:
+                        type: string
+                    type:
+                    - object
+                    - 'null'
+                  TURNOVER_CAUSED:
+                    properties:
+                      code:
+                        type: string
+                      id:
+                        type: integer
+                      name:
+                        type: string
+                      namePlural:
+                        type: string
+                      value:
+                        type: integer
+                      valueDisplay:
+                        type: string
+                    type:
+                    - object
+                    - 'null'
+                type: object
+              type: object
+          type: object
+        stats_squad:
+          properties:
+            away:
+              properties:
+                FACEOFF:
+                  type: integer
+                FACEOFF_WIN:
+                  type: integer
+                GOAL_POWER_PLAY:
+                  type: integer
+                PENALTY_MINUTES:
+                  type: integer
+                POWER_PLAY:
+                  type: integer
+                SHOT_ON_GOAL:
+                  type: integer
+                team_cell_data:
+                  type: string
+              type: object
+            home:
+              properties:
+                FACEOFF:
+                  type: integer
+                FACEOFF_WIN:
+                  type: integer
+                GOAL_POWER_PLAY:
+                  type: integer
+                PENALTY_MINUTES:
+                  type: integer
+                POWER_PLAY:
+                  type: integer
+                SHOT_ON_GOAL:
+                  type: integer
+                team_cell_data:
+                  type: string
+              type: object
+          type: object
+      type: object
+    Players:
+      properties:
+        map:
+          additionalProperties:
+            properties:
+              ageSeason:
+                type: number
+              ageToday:
+                type: number
+              ageYear:
+                type: integer
+              awards_achievements:
+                type: string
+              background_image:
+                type: boolean
+              bio:
+                type: string
+              champion_data_id:
+                type: string
+              cta:
+                type: string
+              dateOfBirth:
+                type: string
+              displayName:
+                type: string
+              firstname:
+                type: string
+              fullname:
+                type: string
+              headshot:
+                properties:
+                  ID:
+                    type: integer
+                  alt:
+                    type: string
+                  author:
+                    type: string
+                  caption:
+                    type: string
+                  date:
+                    type: string
+                  description:
+                    type: string
+                  filename:
+                    type: string
+                  filesize:
+                    type: integer
+                  height:
+                    type: integer
+                  icon:
+                    type: string
+                  id:
+                    type: integer
+                  link:
+                    type: string
+                  menu_order:
+                    type: integer
+                  mime_type:
+                    type: string
+                  modified:
+                    type: string
+                  name:
+                    type: string
+                  sizes:
+                    properties:
+                      large:
+                        type: string
+                      large-height:
+                        type: integer
+                      large-width:
+                        type: integer
+                      medium:
+                        type: string
+                      medium-height:
+                        type: integer
+                      medium-width:
+                        type: integer
+                      medium_large:
+                        type: string
+                      medium_large-height:
+                        type: integer
+                      medium_large-width:
+                        type: integer
+                      player_headshot:
+                        type: string
+                      player_headshot-height:
+                        type: integer
+                      player_headshot-width:
+                        type: integer
+                      player_headshot_small:
+                        type: string
+                      player_headshot_small-height:
+                        type: integer
+                      player_headshot_small-width:
+                        type: integer
+                      thumbnail:
+                        type: string
+                      thumbnail-height:
+                        type: integer
+                      thumbnail-width:
+                        type: integer
+                    type: object
+                  status:
+                    type: string
+                  subtype:
+                    type: string
+                  title:
+                    type: string
+                  type:
+                    type: string
+                  uploaded_to:
+                    type: integer
+                  url:
+                    type: string
+                  width:
+                    type: integer
+                type: object
+              height:
+                type: string
+              heightValue:
+                type: integer
+              hometown:
+                type: string
+              instagram_url:
+                type: string
+              isCurrent:
+                type: boolean
+              jerseyNumber:
+                type: string
+              matches:
+                properties:
+                  season:
+                    type: integer
+                type: object
+              personId:
+                type: integer
+              player_image_html:
+                type: string
+              position:
+                type: string
+              role:
+                type: string
+              rookieVeteran:
+                type: string
+              shoots:
+                type: string
+              surname:
+                type: string
+              team_code:
+                type: string
+              team_html:
+                type: string
+              team_id:
+                type: integer
+              team_name:
+                type: string
+              twitter_url:
+                type: string
+              weight:
+                type: integer
+              youtube_url:
+                type: string
+            type: object
+          type: object
+      type: object
+    Schedule:
+      items:
+        properties:
+          code:
+            type: string
+          id:
+            type: integer
+          matches:
+            items:
+              properties:
+                date:
+                  properties:
+                    startDate:
+                      type: string
+                    startTime:
+                      type: string
+                    utcMatchStart:
+                      type: string
+                  type: object
+                id:
+                  type: integer
+                squads:
+                  properties:
+                    away:
+                      properties:
+                        code:
+                          type: string
+                        displayName:
+                          type: string
+                        id:
+                          type: integer
+                        name:
+                          type: string
+                        nickname:
+                          type: string
+                        score:
+                          properties:
+                            goals:
+                              type: integer
+                            score:
+                              type: integer
+                          type: object
+                      type: object
+                    home:
+                      properties:
+                        code:
+                          type: string
+                        displayName:
+                          type: string
+                        id:
+                          type: integer
+                        name:
+                          type: string
+                        nickname:
+                          type: string
+                        score:
+                          properties:
+                            goals:
+                              type: integer
+                            score:
+                              type: integer
+                          type: object
+                      type: object
+                  type: object
+                status:
+                  properties:
+                    code:
+                      type: string
+                    id:
+                      type: integer
+                    name:
+                      type: string
+                    period:
+                      type: integer
+                    periodDisplay:
+                      type: string
+                    periodSecs:
+                      type: integer
+                    periodTime:
+                      type: string
+                    remainingDisplay:
+                      type: string
+                    remainingSecs:
+                      type: integer
+                    remainingTime:
+                      type: string
+                    typeId:
+                      type: integer
+                    typeName:
+                      type: string
+                  type: object
+                type:
+                  properties:
+                    code:
+                      type: string
+                    id:
+                      type: integer
+                    name:
+                      type: string
+                  type: object
+                venue:
+                  properties:
+                    code:
+                      type: string
+                    id:
+                      type: integer
+                    name:
+                      type: string
+                    timeZone:
+                      type: string
+                  type: object
+                weekOrder:
+                  type: integer
+                winningSquadId:
+                  type: integer
+              type: object
+            type: array
+          name:
+            type: string
+          number:
+            type: integer
+          phaseNumber:
+            type: integer
+          season_id:
+            type: string
+        type: object
+      type: array
+    Standings:
+      properties:
+        standings_pretty:
+          properties:
+            ? ''
+            : items:
+                properties:
+                  city:
+                    type: string
+                  clinch_text:
+                    type: string
+                  games_played:
+                    type: integer
+                  goal_diff:
+                    type: integer
+                  goal_diff_avg:
+                    type: integer
+                  goals_against:
+                    type: integer
+                  goals_against_avg:
+                    type: string
+                  goals_for:
+                    type: integer
+                  goals_for_avg:
+                    type: string
+                  logo_url:
+                    type: string
+                  losses:
+                    type: integer
+                  name:
+                    type: string
+                  nickname:
+                    type: string
+                  position:
+                    type: integer
+                  team_cell_data:
+                    type: string
+                  team_id:
+                    type: integer
+                  win_percentage:
+                    type: string
+                  wins:
+                    type: integer
+                type: object
+              type: array
+          type: object
+      type: object
+    Teams:
+      properties:
+        map:
+          additionalProperties:
+            properties:
+              champion_data_id:
+                type: string
+              clinch_text:
+                type: string
+              code:
+                type: string
+              displayName:
+                type: string
+              first_season:
+                type: string
+              id:
+                type: integer
+              name:
+                type: string
+              nickname:
+                type: string
+              team_city:
+                type: string
+              team_logo:
+                properties:
+                  ID:
+                    type: integer
+                  alt:
+                    type: string
+                  author:
+                    type: string
+                  caption:
+                    type: string
+                  date:
+                    type: string
+                  description:
+                    type: string
+                  filename:
+                    type: string
+                  filesize:
+                    type: integer
+                  height:
+                    type: integer
+                  icon:
+                    type: string
+                  id:
+                    type: integer
+                  link:
+                    type: string
+                  menu_order:
+                    type: integer
+                  mime_type:
+                    type: string
+                  modified:
+                    type: string
+                  name:
+                    type: string
+                  sizes:
+                    properties:
+                      large:
+                        type: string
+                      large-height:
+                        type: integer
+                      large-width:
+                        type: integer
+                      medium:
+                        type: string
+                      medium-height:
+                        type: integer
+                      medium-width:
+                        type: integer
+                      medium_large:
+                        type: string
+                      medium_large-height:
+                        type: integer
+                      medium_large-width:
+                        type: integer
+                      player_headshot:
+                        type: string
+                      player_headshot-height:
+                        type: integer
+                      player_headshot-width:
+                        type: integer
+                      player_headshot_small:
+                        type: string
+                      player_headshot_small-height:
+                        type: integer
+                      player_headshot_small-width:
+                        type: integer
+                      thumbnail:
+                        type: string
+                      thumbnail-height:
+                        type: integer
+                      thumbnail-width:
+                        type: integer
+                    type: object
+                  status:
+                    type: string
+                  subtype:
+                    type: string
+                  title:
+                    type: string
+                  type:
+                    type: string
+                  uploaded_to:
+                    type: integer
+                  url:
+                    type: string
+                  width:
+                    type: integer
+                type: object
+              team_website_url:
+                type: string
+            type: object
+          type: object
+      type: object
+info:
+  description: 'The feed the National Lacrosse League''s own site (nll.com) draws its schedule, standings,
+    teams, players and match centre from. One route; `data_type` names the query. No key. The JSON is
+    served as text/html. The league''s own feed is the stats provider''s: match, team and player ids are
+    Champion Data''s. Shapes from the short excerpts in nll/captures/. Not official or supported.'
+  title: National Lacrosse League stats app (nllstatsapp.aordev.com)
+  version: '2026-12-22'
+openapi: 3.1.0
+paths:
+  /?data_type=match:
+    get:
+      description: 'One match; quarter scores, team and player statistics, lineups, every goal and every
+        penalty. sdv-py: `nll_match`.'
+      operationId: Match
+      parameters:
+      - description: Match id, from the schedule.
+        example: 720098339
+        in: query
+        name: match_id
+        required: true
+        schema:
+          type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Match'
+          description: OK
+      summary: One match; quarter scores, team and player statistics, lineups, every goal and every penalty.
+      x-rows: details
+  /?data_type=players:
+    get:
+      description: 'The season''s players with team, position, number, size, handedness, hometown and
+        season totals. sdv-py: `nll_players`.'
+      operationId: Players
+      parameters:
+      - description: 'Season id: 200 plus the season''s first year after 2000 (226 = 2026-27, 198 = 1998-99).
+          Answered on 2026-12-22: 198, 200-203, 205-207, 213, 216-219, 221-226.'
+        example: 226
+        in: query
+        name: season_id
+        required: true
+        schema:
+          type: integer
+      - description: Team id, for one roster. Without it the feed sends every player of the season (about
+          1.5 MB).
+        example: 540
+        in: query
+        name: team_id
+        required: false
+        schema:
+          type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Players'
+          description: OK
+      summary: The season's players with team, position, number, size, handedness, hometown and season
+        totals.
+      x-rows: map.*
+  /?data_type=schedule:
+    get:
+      description: 'A season''s matches by week; date, venue, status, teams and score. sdv-py: `nll_schedule`.'
+      operationId: Schedule
+      parameters:
+      - description: 'Season id: 200 plus the season''s first year after 2000 (226 = 2026-27, 198 = 1998-99).
+          Answered on 2026-12-22: 198, 200-203, 205-207, 213, 216-219, 221-226.'
+        example: 226
+        in: query
+        name: season_id
+        required: true
+        schema:
+          type: integer
+      - description: full = every week of the season. Without it the feed answers one week.
+        example: full
+        in: query
+        name: mode
+        required: false
+        schema:
+          type: string
+      - description: Week number, for one week's matches (without mode=full).
+        in: query
+        name: week
+        required: false
+        schema:
+          type: integer
+      - description: Season phase; REG = regular season, PO = playoffs. REG when left out.
+        in: query
+        name: phase
+        required: false
+        schema:
+          enum:
+          - REG
+          - PO
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Schedule'
+          description: OK
+      summary: A season's matches by week; date, venue, status, teams and score.
+      x-rows: matches
+  /?data_type=standings:
+    get:
+      description: 'The season''s table; wins, losses, goals for and against, averages and position. sdv-py:
+        `nll_standings`.'
+      operationId: Standings
+      parameters:
+      - description: 'Season id: 200 plus the season''s first year after 2000 (226 = 2026-27, 198 = 1998-99).
+          Answered on 2026-12-22: 198, 200-203, 205-207, 213, 216-219, 221-226.'
+        example: 226
+        in: query
+        name: season_id
+        required: true
+        schema:
+          type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Standings'
+          description: OK
+      summary: The season's table; wins, losses, goals for and against, averages and position.
+      x-rows: standings_pretty.*
+  /?data_type=teams:
+    get:
+      description: 'The season''s teams with code, city, nickname, logo and first season. sdv-py: `nll_teams`.'
+      operationId: Teams
+      parameters:
+      - description: 'Season id: 200 plus the season''s first year after 2000 (226 = 2026-27, 198 = 1998-99).
+          Answered on 2026-12-22: 198, 200-203, 205-207, 213, 216-219, 221-226.'
+        example: 226
+        in: query
+        name: season_id
+        required: true
+        schema:
+          type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Teams'
+          description: OK
+      summary: The season's teams with code, city, nickname, logo and first season.
+      x-rows: map.*
+servers:
+- url: https://nllstatsapp.aordev.com

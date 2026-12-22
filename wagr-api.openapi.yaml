@@ -1,0 +1,896 @@
+components:
+  schemas:
+    Countries:
+      items:
+        properties:
+          countryId:
+            type: integer
+          countryName:
+            type: string
+          id:
+            type: string
+          name:
+            type: string
+          regionId:
+            type: integer
+          regionName:
+            type: string
+        type: object
+      type: array
+    EventDetails:
+      properties:
+        eventDetailsData:
+          properties:
+            eventDetails:
+              properties:
+                city:
+                  x-observed: null in every capture
+                country:
+                  type: string
+                eventEndDate:
+                  type: string
+                eventName:
+                  type: string
+                eventStartDate:
+                  type: string
+                eventType:
+                  type: string
+                format:
+                  type: string
+                gender:
+                  type: string
+                matchplayRounds:
+                  type: integer
+                organiserName:
+                  type: string
+                power:
+                  type: string
+                region:
+                  type: string
+                strokeplayRounds:
+                  type: integer
+                wagrWeek:
+                  type: string
+              type: object
+          type: object
+      type: object
+    EventResults:
+      properties:
+        eventResultsData:
+          properties:
+            eventResults:
+              properties:
+                results:
+                  items:
+                    properties:
+                      finishPosition:
+                        type: string
+                      nationality:
+                        type: string
+                      playerId:
+                        type: integer
+                      playerName:
+                        type: string
+                      points:
+                        type: string
+                      roundByRoundScores:
+                        items:
+                          properties:
+                            roundNumber:
+                              type: string
+                            score:
+                              type: string
+                          type: object
+                        type: array
+                      totalScore:
+                        type: string
+                    type: object
+                  type: array
+              type: object
+          type: object
+      type: object
+    EventTypes:
+      items:
+        properties:
+          category:
+            type: string
+          id:
+            type: integer
+        type: object
+      type: array
+    Events:
+      properties:
+        events:
+          items:
+            properties:
+              country:
+                type: string
+              course:
+                type: string
+              courses:
+                items:
+                  type: string
+                type: array
+              eventDate:
+                type: string
+              eventEndDate:
+                type: string
+              eventId:
+                type: integer
+              eventName:
+                type: string
+              eventStartDate:
+                type: string
+              eventType:
+                type: string
+              power:
+                type: string
+              powerStrength:
+                type: string
+              strength:
+                x-observed: null in every capture
+              winner:
+                type: string
+              winners:
+                items:
+                  properties:
+                    firstName:
+                      type: string
+                    lastName:
+                      type: string
+                    nationality:
+                      type: string
+                    nationalityId:
+                      type: integer
+                    playerId:
+                      type: integer
+                  type: object
+                type: array
+            type: object
+          type: array
+        eventsTableSettings:
+          properties:
+            hasPower:
+              type: boolean
+            hasStrength:
+              type: boolean
+            powerMax:
+              type: number
+            powerMin:
+              type: integer
+            totalNumberOfEvents:
+              type: integer
+            totalNumberOfPages:
+              type: integer
+          type: object
+      type: object
+    NumberOnes:
+      properties:
+        currentNumberOne:
+          x-observed: null in every capture
+        playerList:
+          items:
+            properties:
+              dateTurnedPro:
+                type: string
+              gender:
+                type: string
+              isCurrentNumberOne:
+                type: boolean
+              name:
+                type: string
+              nationality:
+                type: string
+              nationalityId:
+                type: integer
+              playerId:
+                type: integer
+              wagrWeekFirstRanked:
+                type: integer
+              wagrWeekTurnedPro:
+                type: integer
+              weeksAtNumberOne:
+                type: integer
+            type: object
+          type: array
+        playerListExceptFirst:
+          items:
+            properties:
+              dateTurnedPro:
+                type: string
+              gender:
+                type: string
+              isCurrentNumberOne:
+                type: boolean
+              name:
+                type: string
+              nationality:
+                type: string
+              nationalityId:
+                type: integer
+              playerId:
+                type: integer
+              wagrWeekFirstRanked:
+                type: integer
+              wagrWeekTurnedPro:
+                type: integer
+              weeksAtNumberOne:
+                type: integer
+            type: object
+          type: array
+        totalNumberOfPages:
+          type: integer
+        totalNumberOfPlayers:
+          type: integer
+      type: object
+    Player:
+      properties:
+        appliedDivisor:
+          type: number
+        biography:
+          x-observed: null in every capture
+        countryName:
+          type: string
+        divisor:
+          type: number
+        eventHasPower:
+          type: boolean
+        eventHasStrength:
+          type: boolean
+        favoritesPlayerProfileEventsList:
+          x-observed: null in every capture
+        firstName:
+          type: string
+        gender:
+          type: string
+        graduationYear:
+          type: integer
+        hometown:
+          x-observed: null in every capture
+        honoursAndTeams:
+          items: {}
+          type: array
+        imageUrl:
+          type: string
+        isPro:
+          type: boolean
+        isRightHanded:
+          type: boolean
+        lastName:
+          type: string
+        name:
+          type: string
+        pageAttributes:
+          x-observed: null in every capture
+        playerId:
+          type: integer
+        playerProfileEventsList:
+          x-observed: null in every capture
+        playerProfileLink:
+          type: string
+        playerStatisticsInfo:
+          properties:
+            bestRanking:
+              type: integer
+            countingEvents:
+              type: integer
+            top10Finishes:
+              type: integer
+            wins:
+              type: integer
+          type: object
+        pointsAverage:
+          type: string
+        position:
+          type: integer
+        school:
+          x-observed: null in every capture
+        socialMediaLinks:
+          items: {}
+          type: array
+        tab:
+          x-observed: null in every capture
+      type: object
+    PlayerEvents:
+      properties:
+        playerEventsSettings:
+          properties:
+            hasPowerApi:
+              type: boolean
+            hasStrengthApi:
+              type: boolean
+            totalNumberOfEvents:
+              type: integer
+          type: object
+        playerProfileEvents:
+          items:
+            properties:
+              country:
+                type: string
+              divisors:
+                type: number
+              eventDetailsLink:
+                type: string
+              eventId:
+                type: integer
+              eventName:
+                type: string
+              eventType:
+                type: string
+              finishPosition:
+                type: string
+              format:
+                type: string
+              hasPower:
+                type: boolean
+              hasStrength:
+                type: boolean
+              includesMenPlayer:
+                type: boolean
+              points:
+                type: string
+              power:
+                type: string
+              previousStrangth:
+                x-observed: null in every capture
+              strength:
+                x-observed: null in every capture
+              type:
+                type: string
+              weekYear:
+                type: string
+            type: object
+          type: array
+      type: object
+    PlayerRankingHistory:
+      items:
+        properties:
+          eventId:
+            type:
+            - integer
+            - 'null'
+          eventName:
+            type:
+            - string
+            - 'null'
+          finishPosition:
+            type:
+            - string
+            - 'null'
+          fullName:
+            type: string
+          playerId:
+            type: integer
+          points:
+            type:
+            - number
+            - 'null'
+          rank:
+            type: integer
+          week:
+            type: integer
+        type: object
+      type: array
+    Rankings:
+      properties:
+        rankingLandingModels:
+          items:
+            properties:
+              bestRanking:
+                type: integer
+              change:
+                type: integer
+              countingEvents:
+                type: integer
+              divisor:
+                type: number
+              firstName:
+                type: string
+              gender:
+                type: string
+              imageId:
+                x-observed: null in every capture
+              lastName:
+                type: string
+              nationality:
+                type: string
+              playerFullName:
+                type: string
+              playerId:
+                type: integer
+              playerProfileLink:
+                type: string
+              pointsAverage:
+                type: number
+              rankLastWeek:
+                type: integer
+              rankThisWeek:
+                type: integer
+              top20Finishes:
+                type: integer
+              totalWins:
+                type: integer
+            type: object
+          type: array
+        rankingsTableSettings:
+          properties:
+            headers:
+              items:
+                properties:
+                  key:
+                    type: string
+                  value:
+                    items:
+                      type: string
+                    type: array
+                type: object
+              type: array
+            totalNumberOfPages:
+              type: integer
+            totalRecords:
+              type: integer
+          type: object
+      type: object
+    TurnedPro:
+      properties:
+        playersList:
+          items:
+            properties:
+              bestPosition:
+                type: integer
+              dateTurnedPro:
+                type: string
+              firstName:
+                type: string
+              fullName:
+                type: string
+              gender:
+                type: string
+              lastName:
+                type: string
+              nationality:
+                type: string
+              nationalityId:
+                type: integer
+              playerId:
+                type: integer
+              wagrWeekFirstRanked:
+                type: integer
+              wagrWeekTurnedPro:
+                type: integer
+            type: object
+          type: array
+        totalNumberOfPages:
+          type: integer
+        totalNumberOfPlayers:
+          type: integer
+      type: object
+info:
+  description: 'The API behind wagr.com, the World Amateur Golf Ranking run by The R&A and the USGA: weekly
+    rankings of men and women, every counting event (college events are event type 5) with winner and
+    field strength, player profiles with each finish, and the ranking''s history. Full results of an event
+    are on its page. No key. Shapes from the short excerpts in wagr/captures/. Not official or supported.'
+  title: World Amateur Golf Ranking (worldgolfranking2021api.wagr.com)
+  version: '2026-12-22'
+openapi: 3.1.0
+paths:
+  /events/getEvents:
+    get:
+      description: 'A year''s events; dates, country, type, power (field strength), courses and winners.
+        sdv-py: `wagr_events`.'
+      operationId: Events
+      parameters:
+      - description: 'Event type id: 4 all ages, 5 collegiate, 1 junior, 3 mid-amateur, 2 senior, 6 other.'
+        example: 5
+        in: query
+        name: eventType
+        required: false
+        schema:
+          type: integer
+      - description: M or F.
+        example: M
+        in: query
+        name: gender
+        required: false
+        schema:
+          enum:
+          - M
+          - F
+          type: string
+      - description: 'The year again: the site sends its open tab.'
+        example: '2026'
+        in: query
+        name: tab
+        required: false
+        schema:
+          type: string
+      - description: Ranking year (YYYY).
+        example: 2026
+        in: query
+        name: year
+        required: false
+        schema:
+          type: integer
+      - description: Ranking week; 0 = the whole year.
+        example: 0
+        in: query
+        name: week
+        required: false
+        schema:
+          type: integer
+      - description: Part of an event's name.
+        in: query
+        name: searchText
+        required: false
+        schema:
+          type: string
+      - description: Page, from 1.
+        example: 1
+        in: query
+        name: pageNumber
+        required: false
+        schema:
+          type: integer
+      - description: Rows a page.
+        example: 5
+        in: query
+        name: pageSize
+        required: false
+        schema:
+          type: integer
+      - description: Lowest power; 0 with powerUpper 0 = all.
+        example: 0
+        in: query
+        name: powerLower
+        required: false
+        schema:
+          type: integer
+      - description: Highest power; 0 = no limit.
+        example: 0
+        in: query
+        name: powerUpper
+        required: false
+        schema:
+          type: integer
+      - description: 0, as the site sends.
+        example: 0
+        in: query
+        name: professionalEvents
+        required: false
+        schema:
+          type: integer
+      - description: 0, as the site sends.
+        example: 0
+        in: query
+        name: amateurEvents
+        required: false
+        schema:
+          type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Events'
+          description: OK
+      summary: A year's events; dates, country, type, power (field strength), courses and winners.
+      x-rows: events
+  /events/{event}:
+    get:
+      description: 'Every player''s finish in one event; round scores, total and ranking points. sdv-py:
+        `wagr_event_results`.'
+      operationId: EventResults
+      parameters:
+      - description: Event id. The site's own address puts the event's name and a hyphen in front; the
+          id alone answers too.
+        example: ben-hogan-collegiate-invitational-presented-by-charles-schwab-272227
+        in: path
+        name: event
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          content:
+            text/html:
+              schema:
+                $ref: '#/components/schemas/EventResults'
+          description: OK
+      summary: Every player's finish in one event; round scores, total and ranking points.
+      x-page-data: next
+      x-partial: eventResultsData.eventResults.results
+      x-rows: eventResultsData.eventResults.results
+    servers:
+    - url: https://www.wagr.com
+  /events/{event}#EventDetails:
+    get:
+      description: 'One event''s dates, power, country, format, organiser and rounds. sdv-py: `wagr_event`.'
+      operationId: EventDetails
+      parameters:
+      - description: Event id. The site's own address puts the event's name and a hyphen in front; the
+          id alone answers too.
+        example: ben-hogan-collegiate-invitational-presented-by-charles-schwab-272227
+        in: path
+        name: event
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          content:
+            text/html:
+              schema:
+                $ref: '#/components/schemas/EventDetails'
+          description: OK
+      summary: One event's dates, power, country, format, organiser and rounds.
+      x-page-data: next
+      x-partial: eventDetailsData.eventDetails
+      x-rows: eventDetailsData.eventDetails
+    servers:
+    - url: https://www.wagr.com
+  /getCountries:
+    get:
+      description: 'Countries with their region ids. sdv-py: `wagr_countries`.'
+      operationId: Countries
+      parameters: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Countries'
+          description: OK
+      summary: Countries with their region ids.
+      x-rows: ''
+  /getEventTypes:
+    get:
+      description: 'The event categories the events list filters on. sdv-py: `wagr_event_types`.'
+      operationId: EventTypes
+      parameters: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EventTypes'
+          description: OK
+      summary: The event categories the events list filters on.
+      x-rows: ''
+  /playernumberones/getPlayerNumberOnes:
+    get:
+      description: 'Players who have been ranked first, with weeks at number one. sdv-py: `wagr_number_ones`.'
+      operationId: NumberOnes
+      parameters:
+      - description: 0 = men, 1 = women; a letter is ignored.
+        example: 0
+        in: query
+        name: gender
+        required: false
+        schema:
+          enum:
+          - 0
+          - 1
+          type: integer
+      - description: Page, from 1.
+        example: 1
+        in: query
+        name: pageNumber
+        required: false
+        schema:
+          type: integer
+      - description: Rows a page.
+        example: 5
+        in: query
+        name: pageSize
+        required: false
+        schema:
+          type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NumberOnes'
+          description: OK
+      summary: Players who have been ranked first, with weeks at number one.
+      x-rows: playerList
+  /playerprofile/getPlayerById:
+    get:
+      description: 'One player; rank, points average, best rank, wins, hometown, school and graduation
+        year. sdv-py: `wagr_player`.'
+      operationId: Player
+      parameters:
+      - description: Player id.
+        example: 34568
+        in: query
+        name: profileId
+        required: true
+        schema:
+          type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Player'
+          description: OK
+      summary: One player; rank, points average, best rank, wins, hometown, school and graduation year.
+      x-rows: ''
+  /playerprofile/getPlayerEvents:
+    get:
+      description: 'A player''s events, counting ones or a year''s; finish, points, power and week. sdv-py:
+        `wagr_player_events`.'
+      operationId: PlayerEvents
+      parameters:
+      - description: Player id.
+        example: 34568
+        in: query
+        name: profileId
+        required: true
+        schema:
+          type: integer
+      - description: Counting = the events in the current ranking; a year (2024) = that year's events;
+          All = every event.
+        example: Counting
+        in: query
+        name: tab
+        required: false
+        schema:
+          type: string
+      - description: Page, from 1.
+        example: 1
+        in: query
+        name: pageNumber
+        required: false
+        schema:
+          type: integer
+      - description: Rows a page.
+        example: 5
+        in: query
+        name: pageSize
+        required: false
+        schema:
+          type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PlayerEvents'
+          description: OK
+      summary: A player's events, counting ones or a year's; finish, points, power and week.
+      x-rows: playerProfileEvents
+  /playerprofile/getPlayerRankingGraphData:
+    get:
+      description: 'A player''s rank week by week, with the event played that week. sdv-py: `wagr_player_ranking_history`.'
+      operationId: PlayerRankingHistory
+      parameters:
+      - description: Player id.
+        example: 34568
+        in: query
+        name: playerId
+        required: true
+        schema:
+          type: integer
+      - description: First year (YYYY).
+        example: 2025
+        in: query
+        name: minYear
+        required: true
+        schema:
+          type: integer
+      - description: Last year (YYYY).
+        example: 2026
+        in: query
+        name: maxYear
+        required: true
+        schema:
+          type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PlayerRankingHistory'
+          description: OK
+      summary: A player's rank week by week, with the event played that week.
+      x-rows: ''
+  /playersturnedpro/getPlayersTurnedPro:
+    get:
+      description: 'Ranked amateurs who turned professional, latest first, with their best rank. sdv-py:
+        `wagr_turned_pro`.'
+      operationId: TurnedPro
+      parameters:
+      - description: 0 = men, 1 = women; a letter is ignored.
+        example: 0
+        in: query
+        name: gender
+        required: false
+        schema:
+          enum:
+          - 0
+          - 1
+          type: integer
+      - description: Page, from 1.
+        example: 1
+        in: query
+        name: pageNumber
+        required: false
+        schema:
+          type: integer
+      - description: Rows a page.
+        example: 5
+        in: query
+        name: pageSize
+        required: false
+        schema:
+          type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TurnedPro'
+          description: OK
+      summary: Ranked amateurs who turned professional, latest first, with their best rank.
+      x-rows: playersList
+  /rankings/getRankings:
+    get:
+      description: 'The ranking for one week, a page at a time; rank, last week''s rank, points average
+        and divisor. sdv-py: `wagr_rankings`.'
+      operationId: Rankings
+      parameters:
+      - description: 0 = men, 1 = women. A gender parameter is ignored here.
+        example: 0
+        in: query
+        name: rankingsType
+        required: false
+        schema:
+          enum:
+          - 0
+          - 1
+          type: integer
+      - description: Ranking year (YYYY); with week, a past ranking. Without both, the current one.
+        in: query
+        name: year
+        required: false
+        schema:
+          type: integer
+      - description: Ranking week of the year (1-53).
+        in: query
+        name: week
+        required: false
+        schema:
+          type: integer
+      - description: A player's first or last name; a full name finds nobody.
+        in: query
+        name: playerName
+        required: false
+        schema:
+          type: string
+      - description: Page, from 1.
+        example: 1
+        in: query
+        name: pageNumber
+        required: false
+        schema:
+          type: integer
+      - description: Rows a page.
+        example: 5
+        in: query
+        name: pageSize
+        required: false
+        schema:
+          type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Rankings'
+          description: OK
+      summary: The ranking for one week, a page at a time; rank, last week's rank, points average and
+        divisor.
+      x-rows: rankingLandingModels
+servers:
+- url: https://worldgolfranking2021api.wagr.com/api/wagr
