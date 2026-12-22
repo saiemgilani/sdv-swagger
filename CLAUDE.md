@@ -42,7 +42,8 @@ Coverage by provider:
 - **Golf** — `pgatour-orchestrator.openapi.yaml` (PGA TOUR GraphQL, `orchestrator.pgatour.com/graphql`;
   one `POST /graphql` per operation keyed `/graphql#<Operation>`, document in `x-graphql-document`;
   `x-api-key` discovered from the site at run time, never committed); `lpga-site` (LPGA and Epson Tour) and `dpworld-site`
-  (page data; `/api/` closed by robots.txt); `wagr-api` (World Amateur Golf Ranking: college golf).
+  (page data; `/api/` closed by robots.txt); `wagr-api` (World Amateur Golf Ranking: college golf);
+  `let-tour` (Ladies European Tour).
   ESPN golf/lacrosse ride the ESPN specs. **Tennis** — `wta-api`. **3-on-3 basketball** — `unrivaled-site` (page data).
 - **Lacrosse** — `pll-stats.openapi.yaml` (Premier Lacrosse League stats API, `stats.premierlacrosseleague.com/api`;
   25 GET routes, no token: the 21 stats-host routes take a required `Referer` header of the stats site; the four
