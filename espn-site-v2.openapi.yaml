@@ -310,7 +310,15 @@ paths:
         required: false
         schema:
           type: string
-        description: Date filter YYYYMMDD or YYYYMMDD-YYYYMMDD (compact, no dashes).
+        description: Date filter YYYYMMDD or YYYYMMDD-YYYYMMDD (compact, no dashes); golf and tennis also
+          take YYYY for a whole season.
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+        description: 'Most events to return. The host stops at 100 without saying so (tennis: WTA 2026
+          is 100 events by default, 125 with limit=1000).'
       responses:
         '200':
           description: Successful response.
@@ -994,7 +1002,7 @@ paths:
   /apis/site/v2/sports/{sport}/{league}/injuries:
     get:
       operationId: get_site_v2_apis_site_v2_sports_sport_league_injuries
-      summary: League-wide injuries (HTTP 500 for MMA/tennis/golf)
+      summary: League-wide injuries (HTTP 500 for MMA/golf; an empty league stub for tennis)
       parameters:
       - *id001
       - *id002
@@ -1156,7 +1164,8 @@ paths:
   /apis/site/v2/sports/{sport}/{league}/rankings:
     get:
       operationId: get_site_v2_apis_site_v2_sports_sport_league_rankings
-      summary: Poll rankings (NCAA leagues only)
+      summary: 'Poll rankings (NCAA leagues) and the current ATP / WTA ranking list (tennis: always the
+        latest 150, dates and limit are ignored)'
       parameters:
       - *id001
       - *id002
@@ -1724,10 +1733,17 @@ paths:
   /apis/site/v2/sports/{sport}/{league}/tourschedule:
     get:
       operationId: get_site_v2_apis_site_v2_sports_sport_league_tourschedule
-      summary: 'Golf tour schedule: seasons[] with their events (golf only)'
+      summary: 'Tour schedule: seasons[], with events filled for one season (golf and tennis)'
       parameters:
       - *id001
       - *id002
+      - name: season
+        in: query
+        required: false
+        schema:
+          type: integer
+        description: 'Season whose events to fill; omit for the default season. Proven honored: tennis/atp
+          2025 and golf/pga 2024 return that season''s events.'
       responses:
         '200':
           description: Successful response.

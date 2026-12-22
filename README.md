@@ -12,14 +12,15 @@ spec records whether its schemas are data-backed (captured response bodies) or d
 from documented representative responses. The `{sport}`/`{league}` slug set now covers
 the expanded league catalog wrapped in sportsdataverse-py v0.0.59, including soccer
 (100+ leagues), cricket, and the NCAA/UFL/XFL/CFL families; the per-league slug list
-lives in `sdv-internal-refs/espn/catalogs/`. Lacrosse (`pll`, NCAA men's / women's) and golf
-(`pga`, `lpga`, `liv`, `eur`, `champions-tour`) carry a whole-surface probe there: every endpoint
-x league marked working or dead (`espn_lacrosse_returns.md`, `espn_golf_returns.md`).
+lives in `sdv-internal-refs/espn/catalogs/`. Lacrosse (`pll`, NCAA men's / women's), golf
+(`pga`, `lpga`, `liv`, `eur`, `champions-tour`) and tennis (`atp`, `wta`) carry a whole-surface probe there: every endpoint
+x league marked working or dead (`espn_lacrosse_returns.md`, `espn_golf_returns.md`,
+`espn_tennis_returns.md`).
 
 | Spec | API host | Source |
 |---|---|---|
-| `espn-core-v2.openapi.yaml` | `sports.core.api.espn.com` — reference data: seasons, events, competitions, athletes, teams, odds, statistics, draft | sdv-internal-refs `espn/` — captured bodies (basketball; sport-agnostic shapes; five paths — league season pointer, league team, competition competitors / leaders, competitor status — from the 2026-11-25 lacrosse + golf surface captures) |
-| `espn-site-v2.openapi.yaml` | `site.api.espn.com` — scoreboard, summary, teams, rosters, standings, groups, rankings, injuries, transactions, news, league statistics; golf `tourschedule` and the golf `leaderboard` (`/apis/site/v2/sports/golf/leaderboard?league=`) | sdv-internal-refs `espn/` — documented (statistics / tourschedule / leaderboard from 2026-11-25 lacrosse + golf captures) |
+| `espn-core-v2.openapi.yaml` | `sports.core.api.espn.com` — reference data: seasons, events, competitions, athletes, teams, odds, statistics, draft | sdv-internal-refs `espn/` — captured bodies (basketball; sport-agnostic shapes; five paths — league season pointer, league team, competition competitors / leaders, competitor status — from the 2026-11-25 lacrosse + golf surface captures; three tennis paths — an event's competitions, an athlete's event log, a player's season ranks — from the 2026-12-22 `atp` / `wta` surface captures) |
+| `espn-site-v2.openapi.yaml` | `site.api.espn.com` — scoreboard, summary, teams, rosters, standings, groups, rankings, injuries, transactions, news, league statistics; golf and tennis `tourschedule` (`season=` picks the season whose events are filled) and the golf `leaderboard` (`/apis/site/v2/sports/golf/leaderboard?league=`) | sdv-internal-refs `espn/` — documented (statistics / tourschedule / leaderboard from 2026-11-25 lacrosse + golf captures; tennis rankings / tourschedule from 2026-12-22 captures) |
 | `espn-web-v3.openapi.yaml` | `site.web.api.espn.com` — athlete overview/stats/gamelog/splits, statistics-by-athlete, search | sdv-internal-refs `espn/` — documented |
 | `espn-cdn.openapi.yaml` | `cdn.espn.com` — rich per-game packages (require `?xhr=1`; league-abbreviation slug) | sdv-internal-refs `espn/` — documented |
 | `espn-now.openapi.yaml` | `now.core.api.espn.com` — cross-league news feed | sdv-internal-refs `espn/` — documented |
