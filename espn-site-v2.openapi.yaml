@@ -1186,6 +1186,56 @@ paths:
                           type: string
                         name:
                           type: string
+                        $ref:
+                          type: string
+                        guid:
+                          type: string
+                        uid:
+                          type: string
+                        displayName:
+                          type: string
+                        slug:
+                          type: string
+                        logos:
+                          type: array
+                          items:
+                            type: object
+                            properties:
+                              href:
+                                type: string
+                              width:
+                                type: integer
+                              height:
+                                type: integer
+                              alt:
+                                type: string
+                              rel:
+                                type: array
+                                items:
+                                  type: string
+                              lastUpdated:
+                                type: string
+                        links:
+                          type: array
+                          items:
+                            type: object
+                            properties:
+                              language:
+                                type: string
+                              rel:
+                                type: array
+                                items:
+                                  type: string
+                              href:
+                                type: string
+                              text:
+                                type: string
+                              shortText:
+                                type: string
+                              isExternal:
+                                type: boolean
+                              isPremium:
+                                type: boolean
                   leagues:
                     type: array
                     items:
@@ -1194,6 +1244,16 @@ paths:
                         id:
                           type: string
                         name:
+                          type: string
+                        $ref:
+                          type: string
+                        uid:
+                          type: string
+                        abbreviation:
+                          type: string
+                        shortName:
+                          type: string
+                        midsizeName:
                           type: string
                   rankings:
                     type: array
@@ -1225,7 +1285,7 @@ paths:
                               previous:
                                 type: integer
                               points:
-                                type: integer
+                                type: number
                               firstPlaceVotes:
                                 type: integer
                               team:
@@ -1242,6 +1302,67 @@ paths:
                                     properties:
                                       summary:
                                         type: string
+                              trend:
+                                type: string
+                              athlete:
+                                type: object
+                                properties:
+                                  id:
+                                    type: string
+                                  uid:
+                                    type: string
+                                  guid:
+                                    type: string
+                                  firstName:
+                                    type: string
+                                  lastName:
+                                    type: string
+                                  displayName:
+                                    type: string
+                                  shortname:
+                                    type: string
+                                  links:
+                                    type: array
+                                    items:
+                                      type: object
+                                      properties:
+                                        language:
+                                          type: string
+                                        rel:
+                                          type: array
+                                          items:
+                                            type: string
+                                        href:
+                                          type: string
+                                        text:
+                                          type: string
+                                        shortText:
+                                          type: string
+                                        isExternal:
+                                          type: boolean
+                                        isPremium:
+                                          type: boolean
+                                  flag:
+                                    type: string
+                                  flagAltText:
+                                    type: string
+                                  headshot:
+                                    type: string
+                                  age:
+                                    type: integer
+                                  active:
+                                    type: boolean
+                                  birthPlace:
+                                    type: object
+                                    properties:
+                                      summary:
+                                        type: string
+                                  citizenshipCountry:
+                                    type: string
+                        id:
+                          type: string
+                        update:
+                          type: string
                   latestWeek:
                     type: object
                     properties:
@@ -1249,6 +1370,17 @@ paths:
                         type: integer
                       startDate:
                         type: string
+                  availableRankings:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: string
+                        name:
+                          type: string
+                        shortName:
+                          type: string
   /apis/v2/sports/{sport}/{league}/standings:
     get:
       operationId: get_site_v2_apis_v2_sports_sport_league_standings
