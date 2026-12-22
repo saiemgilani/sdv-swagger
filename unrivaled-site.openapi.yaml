@@ -643,7 +643,7 @@ paths:
       x-rows: tables.rows
   /player/{player}:
     get:
-      description: 'A player''s box score in every game of the latest season played. sdv-py: `unrivaled_player_games`.'
+      description: 'A player''s box score in every game of a season. sdv-py: `unrivaled_player_games`.'
       operationId: PlayerGames
       parameters:
       - description: Name and id from a player link (monique-billings-3i2p8x364hv1).
@@ -653,6 +653,13 @@ paths:
         required: true
         schema:
           type: string
+      - description: Season, named by the year it ends in; omitted, the latest played.
+        example: 2026
+        in: query
+        name: season
+        required: false
+        schema:
+          type: integer
       responses:
         '200':
           content:
@@ -660,7 +667,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/PlayerGames'
           description: OK
-      summary: A player's box score in every game of the latest season played.
+      summary: A player's box score in every game of a season.
       x-page-data: tables
       x-rows: tables.rows
   /players:

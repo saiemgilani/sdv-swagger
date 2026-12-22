@@ -2213,8 +2213,9 @@ info:
   description: 'LPGA Tour and Epson Tour data as the two tour sites read it: one JSON API under /-/ on
     each host, with the same routes and shapes. Schedules, results, hole-by-hole scorecards with round
     statistics, season and tournament statistic tables, player results by season and player profiles.
-    Plain GET, no key. Every operation is documented for the LPGA host; the Epson operations show the
-    same route on the Epson host. Shapes from the short excerpts in lpga/captures/. Not official or supported.'
+    Plain GET, no key. Every operation is sampled on the LPGA host and works on both; where the Epson
+    answer differs in its ids it has an operation of its own. Shapes from the short excerpts in lpga/captures/.
+    Not official or supported.'
   title: LPGA Tour and Epson Tour site API (www.lpga.com, www.epsontour.com)
   version: '2026-12-22'
 openapi: 3.1.0
@@ -2297,6 +2298,9 @@ paths:
       summary: A player's profile; name, age, country, rookie season, year joined.
       x-partial: contextItem
       x-rows: contextItem
+    servers:
+    - url: https://www.lpga.com/-
+    - url: https://www.epsontour.com/-
   /statistics/playertournamentresults:
     get:
       description: 'A player''s tournaments in one season; position, rounds, score to par, money and points.
@@ -2326,6 +2330,9 @@ paths:
           description: OK
       summary: A player's tournaments in one season; position, rounds, score to par, money and points.
       x-rows: result.rows
+    servers:
+    - url: https://www.lpga.com/-
+    - url: https://www.epsontour.com/-
   /statistics/playertournamentyears:
     get:
       description: 'The seasons a player has tournament results for. sdv-py: `lpga_player_seasons`.'
@@ -2347,6 +2354,9 @@ paths:
           description: OK
       summary: The seasons a player has tournament results for.
       x-rows: result
+    servers:
+    - url: https://www.lpga.com/-
+    - url: https://www.epsontour.com/-
   /statistics/statstable:
     get:
       description: 'One statistic table for a season, or for one tournament of it. sdv-py: `lpga_stats`.'
@@ -2432,6 +2442,9 @@ paths:
           description: OK
       summary: The tournaments of a season that have their own statistic tables.
       x-rows: result
+    servers:
+    - url: https://www.lpga.com/-
+    - url: https://www.epsontour.com/-
   /statistics/tournamentpastwinnerscarousel:
     get:
       description: 'A tournament''s past champions. sdv-py: `lpga_past_winners`.'
@@ -2460,6 +2473,9 @@ paths:
           description: OK
       summary: A tournament's past champions.
       x-rows: result
+    servers:
+    - url: https://www.lpga.com/-
+    - url: https://www.epsontour.com/-
   /tournaments/infoline:
     get:
       description: 'A tournament''s par, yardage, points and purse. sdv-py: `lpga_tournament_info`.'
@@ -2488,6 +2504,9 @@ paths:
           description: OK
       summary: A tournament's par, yardage, points and purse.
       x-rows: result.rows
+    servers:
+    - url: https://www.lpga.com/-
+    - url: https://www.epsontour.com/-
   /tournaments/list:
     get:
       description: 'A season''s schedule by month; dates, course, purse, defending champion and winner.

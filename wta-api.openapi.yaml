@@ -474,7 +474,9 @@ components:
       items:
         properties:
           CourtID:
-            type: integer
+            type:
+            - integer
+            - 'null'
           DateSeq:
             type: integer
           DrawLevelType:
@@ -2261,7 +2263,8 @@ paths:
       description: 'Singles or doubles rankings, current or for any past week. sdv-py: `wta_rankings`.'
       operationId: Rankings
       parameters:
-      - description: Ranking list.
+      - description: 'Ranking list. Pair it with the metric of the same name: a mixed pair answers 200
+          with a list that is neither ranking.'
         example: rankSingles
         in: query
         name: type
@@ -2271,7 +2274,7 @@ paths:
           - rankSingles
           - rankDoubles
           type: string
-      - description: Same choice again; both are needed.
+      - description: SINGLES with rankSingles, DOUBLES with rankDoubles; both parameters are needed.
         example: SINGLES
         in: query
         name: metric
@@ -2431,7 +2434,10 @@ paths:
                 $ref: '#/components/schemas/PlayerRankingHistory'
           description: OK
       summary: A player's ranking week by week and by year end.
-      x-rows: weeklyRankings
+      x-rows:
+      - weeklyRankings
+      - yearlyRankings
+      - topRankingsYearByYear
   /players/{player_id}/year/{year}:
     get:
       description: 'A player''s season statistics; serve, return, wins and losses, prize money, titles.
