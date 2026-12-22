@@ -1,0 +1,779 @@
+components:
+  schemas:
+    Bouts:
+      items:
+        properties:
+          boutId:
+            type: integer
+          boxers:
+            properties:
+              boxerA:
+                properties:
+                  born:
+                    type: string
+                  championId:
+                    type: integer
+                  name:
+                    type:
+                    - object
+                    - string
+                type: object
+              boxerB:
+                properties:
+                  born:
+                    type: string
+                  championId:
+                    type: integer
+                  name:
+                    type:
+                    - object
+                    - string
+                type: object
+            type: object
+          date:
+            type: string
+          location:
+            properties:
+              country:
+                type:
+                - string
+                - 'null'
+              latitude:
+                type:
+                - number
+                - 'null'
+              locality:
+                type:
+                - string
+                - 'null'
+              locationId:
+                type:
+                - integer
+                - 'null'
+              longitude:
+                type:
+                - number
+                - 'null'
+              venue:
+                type:
+                - string
+                - 'null'
+            type: object
+          result:
+            properties:
+              methodOfVictory:
+                type:
+                - string
+                - 'null'
+              totalRounds:
+                type:
+                - integer
+                - 'null'
+              winner:
+                type:
+                - string
+                - 'null'
+            type: object
+          scheduledRounds:
+            type: integer
+          status:
+            type: string
+          titles:
+            items:
+              properties:
+                active:
+                  type: boolean
+                org:
+                  properties:
+                    name:
+                      properties:
+                        abbreviation:
+                          type: string
+                        full:
+                          type: string
+                        short:
+                          type: string
+                      type: object
+                  type: object
+                weight:
+                  properties:
+                    class:
+                      type: string
+                    lb:
+                      type: string
+                  type: object
+              type: object
+            type: array
+          weight:
+            properties:
+              class:
+                type: string
+              lb:
+                type: string
+            type: object
+        type: object
+      type: array
+    Champion:
+      properties:
+        bouts:
+          items:
+            properties:
+              boutId:
+                type: integer
+              boxers:
+                properties:
+                  boxerA:
+                    properties:
+                      born:
+                        type: string
+                      championId:
+                        type: integer
+                      name:
+                        properties:
+                          first:
+                            type: string
+                          last:
+                            type: string
+                          short:
+                            type: string
+                        type: object
+                    type: object
+                  boxerB:
+                    properties:
+                      born:
+                        type: string
+                      championId:
+                        type: integer
+                      name:
+                        type:
+                        - object
+                        - string
+                    type: object
+                type: object
+              date:
+                type: string
+              location:
+                properties:
+                  country:
+                    x-observed: null in every capture
+                  latitude:
+                    x-observed: null in every capture
+                  locality:
+                    x-observed: null in every capture
+                  locationId:
+                    x-observed: null in every capture
+                  longitude:
+                    x-observed: null in every capture
+                  venue:
+                    x-observed: null in every capture
+                type: object
+              result:
+                properties:
+                  methodOfVictory:
+                    type: string
+                  totalRounds:
+                    type: integer
+                  winner:
+                    type: string
+                type: object
+              scheduledRounds:
+                type: integer
+              status:
+                type: string
+              titles:
+                items:
+                  properties:
+                    active:
+                      type: boolean
+                    org:
+                      properties:
+                        name:
+                          properties:
+                            abbreviation:
+                              type: string
+                            full:
+                              type: string
+                            short:
+                              type: string
+                          type: object
+                      type: object
+                    weight:
+                      properties:
+                        class:
+                          type: string
+                        lb:
+                          type: string
+                      type: object
+                  type: object
+                type: array
+              weight:
+                properties:
+                  class:
+                    type: string
+                  lb:
+                    type: string
+                type: object
+            type: object
+          type: array
+        champion:
+          properties:
+            born:
+              type: string
+            championId:
+              type: integer
+            name:
+              properties:
+                first:
+                  type: string
+                last:
+                  type: string
+                short:
+                  type: string
+              type: object
+          type: object
+        reigns:
+          items:
+            properties:
+              champion:
+                properties:
+                  born:
+                    type: string
+                  championId:
+                    type: integer
+                  name:
+                    properties:
+                      first:
+                        type: string
+                      last:
+                        type: string
+                      short:
+                        type: string
+                    type: object
+                type: object
+              period:
+                properties:
+                  begins:
+                    type: string
+                  current:
+                    type: boolean
+                  endReason:
+                    x-observed: null in every capture
+                  ends:
+                    type: string
+                type: object
+              reign_id:
+                type: integer
+              title:
+                properties:
+                  active:
+                    type: boolean
+                  org:
+                    properties:
+                      name:
+                        properties:
+                          abbreviation:
+                            type: string
+                          full:
+                            type: string
+                          short:
+                            type: string
+                        type: object
+                    type: object
+                  weight:
+                    properties:
+                      class:
+                        type: string
+                      lb:
+                        type: string
+                    type: object
+                type: object
+            type: object
+          type: array
+      type: object
+    Champions:
+      items:
+        properties:
+          born:
+            type: string
+          championId:
+            type: integer
+          name:
+            properties:
+              first:
+                type: string
+              last:
+                type: string
+              short:
+                type: string
+            type: object
+        type: object
+      type: array
+    Reigns:
+      items:
+        properties:
+          champion:
+            properties:
+              born:
+                type: string
+              championId:
+                type: integer
+              name:
+                properties:
+                  first:
+                    type: string
+                  last:
+                    type: string
+                  short:
+                    type: string
+                type: object
+            type: object
+          period:
+            properties:
+              begins:
+                type: string
+              current:
+                type: boolean
+              endReason:
+                type:
+                - string
+                - 'null'
+              ends:
+                type:
+                - string
+                - 'null'
+            type: object
+          reign_id:
+            type: integer
+          title:
+            properties:
+              active:
+                type: boolean
+              org:
+                properties:
+                  name:
+                    properties:
+                      abbreviation:
+                        type: string
+                      full:
+                        type: string
+                      short:
+                        type: string
+                    type: object
+                type: object
+              weight:
+                properties:
+                  class:
+                    type: string
+                  lb:
+                    type: string
+                type: object
+            type: object
+        type: object
+      type: array
+    ScheduledBouts:
+      items:
+        properties:
+          boutId:
+            type: integer
+          boxers:
+            properties:
+              boxerA:
+                properties:
+                  born:
+                    type: string
+                  championId:
+                    type: integer
+                  name:
+                    type:
+                    - object
+                    - string
+                type: object
+              boxerB:
+                properties:
+                  born:
+                    type: string
+                  championId:
+                    type: integer
+                  name:
+                    type:
+                    - object
+                    - string
+                type: object
+            type: object
+          date:
+            type: string
+          location:
+            properties:
+              country:
+                x-observed: null in every capture
+              latitude:
+                x-observed: null in every capture
+              locality:
+                x-observed: null in every capture
+              locationId:
+                x-observed: null in every capture
+              longitude:
+                x-observed: null in every capture
+              venue:
+                x-observed: null in every capture
+            type: object
+          result:
+            properties:
+              methodOfVictory:
+                x-observed: null in every capture
+              totalRounds:
+                x-observed: null in every capture
+              winner:
+                x-observed: null in every capture
+            type: object
+          scheduledRounds:
+            type: integer
+          status:
+            type: string
+          titles:
+            items:
+              properties:
+                active:
+                  type: boolean
+                org:
+                  properties:
+                    name:
+                      properties:
+                        abbreviation:
+                          type: string
+                        full:
+                          type: string
+                        short:
+                          type: string
+                      type: object
+                  type: object
+                weight:
+                  properties:
+                    class:
+                      type: string
+                    lb:
+                      type: string
+                  type: object
+              type: object
+            type: array
+          weight:
+            properties:
+              class:
+                type: string
+              lb:
+                type: string
+            type: object
+        type: object
+      type: array
+    WeightBouts:
+      items:
+        properties:
+          boutId:
+            type: integer
+          boxers:
+            properties:
+              boxerA:
+                properties:
+                  born:
+                    type: string
+                  championId:
+                    type: integer
+                  name:
+                    type:
+                    - object
+                    - string
+                type: object
+              boxerB:
+                properties:
+                  born:
+                    type: string
+                  championId:
+                    type: integer
+                  name:
+                    type:
+                    - object
+                    - string
+                type: object
+            type: object
+          date:
+            type: string
+          location:
+            properties:
+              country:
+                type:
+                - string
+                - 'null'
+              latitude:
+                type:
+                - number
+                - 'null'
+              locality:
+                type:
+                - string
+                - 'null'
+              locationId:
+                type:
+                - integer
+                - 'null'
+              longitude:
+                type:
+                - number
+                - 'null'
+              venue:
+                type:
+                - string
+                - 'null'
+            type: object
+          result:
+            properties:
+              methodOfVictory:
+                type:
+                - string
+                - 'null'
+              totalRounds:
+                type:
+                - integer
+                - 'null'
+              winner:
+                type:
+                - string
+                - 'null'
+            type: object
+          scheduledRounds:
+            type: integer
+          status:
+            type: string
+          titles:
+            items:
+              properties:
+                active:
+                  type: boolean
+                org:
+                  properties:
+                    name:
+                      properties:
+                        abbreviation:
+                          type: string
+                        full:
+                          type: string
+                        short:
+                          type: string
+                      type: object
+                  type: object
+                weight:
+                  properties:
+                    class:
+                      type: string
+                    lb:
+                      type: string
+                  type: object
+              type: object
+            type: array
+          weight:
+            properties:
+              class:
+                type: string
+              lb:
+                type: string
+            type: object
+        type: object
+      type: array
+    WeightOrgReigns:
+      items:
+        properties:
+          champion:
+            properties:
+              born:
+                type: string
+              championId:
+                type: integer
+              name:
+                properties:
+                  first:
+                    type: string
+                  last:
+                    type: string
+                  short:
+                    type: string
+                type: object
+            type: object
+          period:
+            properties:
+              begins:
+                type: string
+              current:
+                type: boolean
+              endReason:
+                type:
+                - string
+                - 'null'
+              ends:
+                type:
+                - string
+                - 'null'
+            type: object
+          reign_id:
+            type: integer
+          title:
+            properties:
+              active:
+                type: boolean
+              org:
+                properties:
+                  name:
+                    properties:
+                      abbreviation:
+                        type: string
+                      full:
+                        type: string
+                      short:
+                        type: string
+                    type: object
+                type: object
+              weight:
+                properties:
+                  class:
+                    type: string
+                  lb:
+                    type: string
+                type: object
+            type: object
+        type: object
+      type: array
+info:
+  description: 'Open Boxing''s documented JSON files: every world title bout, scheduled title bouts, title
+    reigns and champions since the 1880s, by weight class and sanctioning body. No key. The project says
+    it is early and expects mistakes. Shapes from the short excerpts in open-boxing/captures/. Not official
+    or supported.'
+  title: Open Boxing API (openboxing.org)
+  version: '2026-12-22'
+openapi: 3.1.0
+paths:
+  /bouts/all/index.json:
+    get:
+      description: 'Every world title bout; boxers, result, method, rounds, titles, place. sdv-py: `open_boxing_bouts`.'
+      operationId: Bouts
+      parameters: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Bouts'
+          description: OK
+      summary: Every world title bout; boxers, result, method, rounds, titles, place.
+      x-rows: ''
+  /bouts/scheduled/index.json:
+    get:
+      description: 'World title bouts to come. sdv-py: `open_boxing_scheduled_bouts`.'
+      operationId: ScheduledBouts
+      parameters: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ScheduledBouts'
+          description: OK
+      summary: World title bouts to come.
+      x-rows: ''
+  /champions/all/index.json:
+    get:
+      description: 'Every world champion with birth date. sdv-py: `open_boxing_champions`.'
+      operationId: Champions
+      parameters: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Champions'
+          description: OK
+      summary: Every world champion with birth date.
+      x-rows: ''
+  /champions/{champion_id}/index.json:
+    get:
+      description: One champion's title bouts and reigns.
+      operationId: Champion
+      parameters:
+      - description: championId.
+        example: 1
+        in: path
+        name: champion_id
+        required: true
+        schema:
+          type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Champion'
+          description: OK
+      summary: One champion's title bouts and reigns.
+      x-rows: ''
+  /reigns/all/index.json:
+    get:
+      description: 'Every world title reign; champion, title, start, end and how it ended. sdv-py: `open_boxing_reigns`.'
+      operationId: Reigns
+      parameters: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Reigns'
+          description: OK
+      summary: Every world title reign; champion, title, start, end and how it ended.
+      x-rows: ''
+  /{weight}/bouts/index.json:
+    get:
+      description: One weight class's world title bouts.
+      operationId: WeightBouts
+      parameters:
+      - description: Weight class slug, e.g. heavyweight, light-heavyweight.
+        example: heavyweight
+        in: path
+        name: weight
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WeightBouts'
+          description: OK
+      summary: One weight class's world title bouts.
+      x-rows: ''
+  /{weight}/{org}/reigns/index.json:
+    get:
+      description: Title reigns for one weight class and sanctioning body.
+      operationId: WeightOrgReigns
+      parameters:
+      - description: Weight class slug.
+        example: heavyweight
+        in: path
+        name: weight
+        required: true
+        schema:
+          type: string
+      - description: Sanctioning body; wba, wbc, ibf, wbo and historical bodies.
+        example: wbc
+        in: path
+        name: org
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WeightOrgReigns'
+          description: OK
+      summary: Title reigns for one weight class and sanctioning body.
+      x-rows: ''
+servers:
+- url: https://openboxing.org/api

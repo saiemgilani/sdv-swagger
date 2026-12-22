@@ -1,0 +1,1377 @@
+components:
+  schemas:
+    Boxscore:
+      properties:
+        data:
+          properties:
+            boxscore:
+              properties:
+                __typename:
+                  type: string
+                contestId:
+                  type: integer
+                description:
+                  type: string
+                divisionName:
+                  type: string
+                gameType:
+                  x-observed: null in every capture
+                minutes:
+                  x-observed: null in every capture
+                period:
+                  type: string
+                seconds:
+                  x-observed: null in every capture
+                sportCode:
+                  type: string
+                status:
+                  type: string
+                teamBoxscore:
+                  items:
+                    properties:
+                      __typename:
+                        type: string
+                      playerStats:
+                        items:
+                          properties:
+                            __typename:
+                              type: string
+                            assists:
+                              type: string
+                            attackAttempts:
+                              type: string
+                            attackErrors:
+                              type: string
+                            ballHandlingErrors:
+                              type: string
+                            blockAssists:
+                              type: string
+                            blockSolos:
+                              type: string
+                            blockingErrors:
+                              type: string
+                            digs:
+                              type: string
+                            firstName:
+                              type: string
+                            gamesPlayed:
+                              type: string
+                            hittingPercentage:
+                              type: string
+                            kills:
+                              type: string
+                            lastName:
+                              type: string
+                            number:
+                              type: integer
+                            participated:
+                              type: boolean
+                            points:
+                              type: string
+                            position:
+                              type: string
+                            receptionAttempts:
+                              type: string
+                            receptionErrors:
+                              type: string
+                            serveAttempts:
+                              type: string
+                            serviceAces:
+                              type: string
+                            serviceErrors:
+                              type: string
+                            setAttempts:
+                              type: string
+                            setErrors:
+                              type: string
+                            starter:
+                              type: boolean
+                            totalBlocks:
+                              type: string
+                          type: object
+                        type: array
+                      teamId:
+                        type: integer
+                      teamStats:
+                        properties:
+                          __typename:
+                            type: string
+                          assists:
+                            type: string
+                          attackAttempts:
+                            type: string
+                          attackErrors:
+                            type: string
+                          ballHandlingErrors:
+                            type: string
+                          blockAssists:
+                            type: string
+                          blockSolos:
+                            type: string
+                          blockingErrors:
+                            type: string
+                          digs:
+                            type: string
+                          gamesPlayed:
+                            type: string
+                          hittingPercentage:
+                            type: string
+                          kills:
+                            type: string
+                          points:
+                            type: string
+                          receptionAttempts:
+                            type: string
+                          receptionErrors:
+                            type: string
+                          serveAttempts:
+                            type: string
+                          serviceAces:
+                            type: string
+                          serviceErrors:
+                            type: string
+                          setAttempts:
+                            type: string
+                          setErrors:
+                            type: string
+                          sets:
+                            items:
+                              properties:
+                                __typename:
+                                  type: string
+                                attackAttempts:
+                                  type: string
+                                attackErrors:
+                                  type: string
+                                game:
+                                  type: string
+                                hittingPercentage:
+                                  type: string
+                                kills:
+                                  type: string
+                              type: object
+                            type: array
+                          totalBlocks:
+                            type: string
+                        type: object
+                    type: object
+                  type: array
+                teams:
+                  items:
+                    properties:
+                      __typename:
+                        type: string
+                      color:
+                        type: string
+                      isHome:
+                        type: boolean
+                      name6Char:
+                        type: string
+                      nameFull:
+                        type: string
+                      nameShort:
+                        type: string
+                      seoname:
+                        type: string
+                      teamId:
+                        type: string
+                      teamName:
+                        type: string
+                    type: object
+                  type: array
+                title:
+                  type: string
+              type: object
+          type: object
+      type: object
+    Championship:
+      properties:
+        data:
+          properties:
+            championships:
+              items:
+                properties:
+                  __typename:
+                    type: string
+                  bracketTemplate:
+                    type: string
+                  championshipId:
+                    type: integer
+                  dataPath:
+                    type: string
+                  divisionName:
+                    type: string
+                  games:
+                    items:
+                      properties:
+                        __typename:
+                          type: string
+                        bracketId:
+                          type: integer
+                        bracketPositionId:
+                          type: integer
+                        broadcaster:
+                          properties:
+                            __typename:
+                              type: string
+                            name:
+                              type: string
+                          type:
+                          - object
+                          - 'null'
+                        contestClock:
+                          x-observed: null in every capture
+                        contestId:
+                          type: integer
+                        currentPeriod:
+                          type: string
+                        enabled:
+                          type: boolean
+                        finalMessage:
+                          type: string
+                        gameState:
+                          type: string
+                        hasStartTime:
+                          type: boolean
+                        isBottomVisible:
+                          type: boolean
+                        isIfNecessary:
+                          type: boolean
+                        isTopVisible:
+                          type: boolean
+                        liveVideoEnabled:
+                          type: boolean
+                        loserBracketPositionId:
+                          x-observed: null in every capture
+                        loserGamePosition:
+                          x-observed: null in every capture
+                        sectionId:
+                          type:
+                          - integer
+                          - 'null'
+                        startDate:
+                          type: string
+                        startTime:
+                          type: string
+                        startTimeEpoch:
+                          type: integer
+                        statusCodeDisplay:
+                          type: string
+                        stream:
+                          properties:
+                            __typename:
+                              type: string
+                            enabled:
+                              type: boolean
+                            state:
+                              type: string
+                            syndicateOnly:
+                              type: boolean
+                            url:
+                              type: string
+                          type: object
+                        teams:
+                          items:
+                            properties:
+                              __typename:
+                                type: string
+                              isHome:
+                                type: boolean
+                              isTop:
+                                type: boolean
+                              isVisible:
+                                type: boolean
+                              isWinner:
+                                type: boolean
+                              logoUrl:
+                                type: string
+                              nameFull:
+                                type: string
+                              nameShort:
+                                type: string
+                              score:
+                                type: integer
+                              seed:
+                                type:
+                                - integer
+                                - 'null'
+                              seoname:
+                                type: string
+                              textOverride:
+                                x-observed: null in every capture
+                            type: object
+                          type: array
+                        title:
+                          type: string
+                        url:
+                          type: string
+                        victorBracketPositionId:
+                          type:
+                          - integer
+                          - 'null'
+                        victorGamePosition:
+                          type:
+                          - string
+                          - 'null'
+                        visible:
+                          type: boolean
+                      type: object
+                    type: array
+                  regions:
+                    items:
+                      properties:
+                        __typename:
+                          type: string
+                        abbreviation:
+                          type: string
+                        id:
+                          type: string
+                        regionCode:
+                          type: string
+                        sectionId:
+                          type: integer
+                        subtitle:
+                          type: string
+                        title:
+                          type: string
+                      type: object
+                    type: array
+                  rounds:
+                    items:
+                      properties:
+                        __typename:
+                          type: string
+                        id:
+                          type: string
+                        label:
+                          type: string
+                        roundNumber:
+                          type: integer
+                        staged:
+                          type: boolean
+                        subtitle:
+                          type: string
+                        title:
+                          type: string
+                      type: object
+                    type: array
+                  season:
+                    type: integer
+                  sections:
+                    items: {}
+                    type: array
+                  sportUrl:
+                    type: string
+                  title:
+                    type: string
+                  year:
+                    type: integer
+                type: object
+              type: array
+          type: object
+      type: object
+    Game:
+      properties:
+        data:
+          properties:
+            contests:
+              items:
+                properties:
+                  __typename:
+                    type: string
+                  championship:
+                    properties:
+                      __typename:
+                        type: string
+                      championshipId:
+                        type: integer
+                      divisionName:
+                        type: string
+                      isMML:
+                        type: boolean
+                      links:
+                        items: {}
+                        type: array
+                      season:
+                        type: integer
+                      sportName:
+                        type: string
+                      sportUrl:
+                        type: string
+                      title:
+                        type: string
+                      year:
+                        type: integer
+                    type: object
+                  championshipGame:
+                    properties:
+                      __typename:
+                        type: string
+                      bracketId:
+                        type: integer
+                      broadcasterName:
+                        type: string
+                      region:
+                        properties:
+                          __typename:
+                            type: string
+                          abbreviation:
+                            type: string
+                          position:
+                            type: string
+                          subtitle:
+                            type: string
+                          title:
+                            type: string
+                        type: object
+                      round:
+                        properties:
+                          __typename:
+                            type: string
+                          label:
+                            type: string
+                          roundNumber:
+                            type: integer
+                          subtitle:
+                            type: string
+                          title:
+                            type: string
+                        type: object
+                    type: object
+                  clock:
+                    x-observed: null in every capture
+                  currentPeriod:
+                    type: string
+                  division:
+                    type: integer
+                  finalMessage:
+                    type: string
+                  gameState:
+                    type: string
+                  hasBoxscore:
+                    type: boolean
+                  hasPbp:
+                    type: boolean
+                  hasPreview:
+                    type: boolean
+                  hasRecap:
+                    type: boolean
+                  hasScoringSummary:
+                    type: boolean
+                  hasStartTime:
+                    type: boolean
+                  hasTeamStats:
+                    type: boolean
+                  id:
+                    type: string
+                  linescores:
+                    items:
+                      properties:
+                        __typename:
+                          type: string
+                        home:
+                          type: string
+                        period:
+                          type: string
+                        visit:
+                          type: string
+                      type: object
+                    type: array
+                  links:
+                    items:
+                      properties:
+                        __typename:
+                          type: string
+                        linkKey:
+                          type: string
+                        value:
+                          type: string
+                      type: object
+                    type: array
+                  liveVideos:
+                    items:
+                      properties:
+                        __typename:
+                          type: string
+                        enabled:
+                          type: boolean
+                        mediaId:
+                          type: string
+                        profileId:
+                          type: string
+                        state:
+                          type: string
+                        stateCode:
+                          type: integer
+                        streamId:
+                          type: string
+                        syndicateOnly:
+                          type: boolean
+                        thumbnail:
+                          type: string
+                        title:
+                          type: string
+                        url:
+                          type: string
+                        videoId:
+                          type: string
+                      type: object
+                    type: array
+                  location:
+                    properties:
+                      __typename:
+                        type: string
+                      city:
+                        type: string
+                      stateUsps:
+                        type: string
+                      venue:
+                        type: string
+                    type: object
+                  network:
+                    type: string
+                  seasonYear:
+                    type: integer
+                  sportCode:
+                    type: string
+                  sportUrl:
+                    type: string
+                  startTime:
+                    type: string
+                  startTimeEpoch:
+                    type: integer
+                  stats:
+                    x-observed: null in every capture
+                  statusCodeDisplay:
+                    type: string
+                  teams:
+                    items:
+                      properties:
+                        __typename:
+                          type: string
+                        color:
+                          type: string
+                        division:
+                          type: integer
+                        divisionName:
+                          type: string
+                        gameRank:
+                          x-observed: null in every capture
+                        isHome:
+                          type: boolean
+                        isWinner:
+                          type: boolean
+                        name6Char:
+                          type: string
+                        nameFull:
+                          type: string
+                        nameShort:
+                          type: string
+                        record:
+                          type: string
+                        score:
+                          type: integer
+                        seed:
+                          type: integer
+                        seoname:
+                          type: string
+                        teamId:
+                          type: string
+                        teamRank:
+                          x-observed: null in every capture
+                      type: object
+                    type: array
+                  week:
+                    x-observed: null in every capture
+                  winner:
+                    type: integer
+                type: object
+              type: array
+          type: object
+      type: object
+    PlayByPlay:
+      properties:
+        data:
+          properties:
+            playbyplay:
+              properties:
+                __typename:
+                  type: string
+                contestId:
+                  type: integer
+                description:
+                  type: string
+                divisionName:
+                  type: string
+                minutes:
+                  type: string
+                period:
+                  type: integer
+                periods:
+                  items:
+                    properties:
+                      __typename:
+                        type: string
+                      periodDisplay:
+                        type: string
+                      periodNumber:
+                        type: integer
+                      playbyplayStats:
+                        items:
+                          properties:
+                            __typename:
+                              type: string
+                            clock:
+                              type: string
+                            plays:
+                              items:
+                                properties:
+                                  __typename:
+                                    type: string
+                                  clock:
+                                    type: string
+                                  homeScore:
+                                    type:
+                                    - integer
+                                    - 'null'
+                                  playText:
+                                    type: string
+                                  visitorScore:
+                                    type:
+                                    - integer
+                                    - 'null'
+                                type: object
+                              type: array
+                            teamId:
+                              type: integer
+                          type: object
+                        type: array
+                    type: object
+                  type: array
+                seconds:
+                  type: string
+                status:
+                  type: string
+                teams:
+                  items:
+                    properties:
+                      __typename:
+                        type: string
+                      color:
+                        type: string
+                      isHome:
+                        type: boolean
+                      name6Char:
+                        type: string
+                      nameFull:
+                        type: string
+                      nameShort:
+                        type: string
+                      seoname:
+                        type: string
+                      teamId:
+                        type: string
+                      teamName:
+                        type: string
+                    type: object
+                  type: array
+                title:
+                  type: string
+              type: object
+          type: object
+      type: object
+    ScheduleDates:
+      properties:
+        data:
+          properties:
+            schedules:
+              properties:
+                games:
+                  items:
+                    properties:
+                      contestDate:
+                        type: string
+                      count:
+                        type: integer
+                    type: object
+                  type: array
+                today:
+                  properties:
+                    date:
+                      type: string
+                    season:
+                      type: integer
+                    week:
+                      x-observed: null in every capture
+                  type: object
+              type: object
+          type: object
+      type: object
+    Scoreboard:
+      properties:
+        data:
+          properties:
+            contests:
+              items:
+                properties:
+                  __typename:
+                    type: string
+                  bracketId:
+                    type: integer
+                  broadcasterId:
+                    type: integer
+                  broadcasterName:
+                    type: string
+                  championshipGame:
+                    properties:
+                      __typename:
+                        type: string
+                      round:
+                        properties:
+                          __typename:
+                            type: string
+                          roundNumber:
+                            type: integer
+                          subtitle:
+                            type: string
+                          title:
+                            type: string
+                        type: object
+                    type: object
+                  championshipId:
+                    type: integer
+                  contestClock:
+                    x-observed: null in every capture
+                  contestId:
+                    type: integer
+                  currentPeriod:
+                    type: string
+                  finalMessage:
+                    type: string
+                  gameState:
+                    type: string
+                  hasStartTime:
+                    type: boolean
+                  isChampionship:
+                    type: boolean
+                  liveVideos:
+                    items:
+                      properties:
+                        __typename:
+                          type: string
+                        doNotSyndicate:
+                          type: boolean
+                        enabled:
+                          type: boolean
+                        state:
+                          type: string
+                        stateCode:
+                          type: integer
+                        syndicateOnly:
+                          type: boolean
+                      type: object
+                    type: array
+                  roundDescription:
+                    type: string
+                  roundNumber:
+                    type: integer
+                  sportUrl:
+                    type: string
+                  stage:
+                    type: integer
+                  startDate:
+                    type: string
+                  startTime:
+                    type: string
+                  startTimeEpoch:
+                    type: integer
+                  statusCodeDisplay:
+                    type: string
+                  tba:
+                    type: boolean
+                  teams:
+                    items:
+                      properties:
+                        __typename:
+                          type: string
+                        conferenceSeo:
+                          type: string
+                        isHome:
+                          type: boolean
+                        isWinner:
+                          type: boolean
+                        name10Char:
+                          type: string
+                        name6Char:
+                          type: string
+                        name8Char:
+                          type: string
+                        nameShort:
+                          type: string
+                        score:
+                          type: integer
+                        seed:
+                          type: integer
+                        seoname:
+                          type: string
+                        teamRank:
+                          x-observed: null in every capture
+                      type: object
+                    type: array
+                  url:
+                    type: string
+                type: object
+              type: array
+          type: object
+      type: object
+    ScoreboardWaterPolo:
+      properties:
+        data:
+          properties:
+            contests:
+              items:
+                properties:
+                  __typename:
+                    type: string
+                  bracketId:
+                    type: integer
+                  broadcasterId:
+                    type: integer
+                  broadcasterName:
+                    type: string
+                  championshipGame:
+                    properties:
+                      __typename:
+                        type: string
+                      round:
+                        properties:
+                          __typename:
+                            type: string
+                          roundNumber:
+                            type: integer
+                          subtitle:
+                            type: string
+                          title:
+                            type: string
+                        type: object
+                    type: object
+                  championshipId:
+                    type: integer
+                  contestClock:
+                    type: string
+                  contestId:
+                    type: integer
+                  currentPeriod:
+                    type: string
+                  finalMessage:
+                    type: string
+                  gameState:
+                    type: string
+                  hasStartTime:
+                    type: boolean
+                  isChampionship:
+                    type: boolean
+                  liveVideos:
+                    items:
+                      properties:
+                        __typename:
+                          type: string
+                        doNotSyndicate:
+                          type: boolean
+                        enabled:
+                          type: boolean
+                        state:
+                          type: string
+                        stateCode:
+                          type: integer
+                        syndicateOnly:
+                          type: boolean
+                      type: object
+                    type: array
+                  roundDescription:
+                    type: string
+                  roundNumber:
+                    type: integer
+                  sportUrl:
+                    type: string
+                  stage:
+                    type: integer
+                  startDate:
+                    type: string
+                  startTime:
+                    type: string
+                  startTimeEpoch:
+                    type: integer
+                  statusCodeDisplay:
+                    type: string
+                  tba:
+                    type: boolean
+                  teams:
+                    items:
+                      properties:
+                        __typename:
+                          type: string
+                        conferenceSeo:
+                          type: string
+                        isHome:
+                          type: boolean
+                        isWinner:
+                          type: boolean
+                        name10Char:
+                          type: string
+                        name6Char:
+                          type: string
+                        name8Char:
+                          type: string
+                        nameShort:
+                          type: string
+                        score:
+                          type: integer
+                        seed:
+                          type: integer
+                        seoname:
+                          type: string
+                        teamRank:
+                          x-observed: null in every capture
+                      type: object
+                    type: array
+                  url:
+                    type: string
+                type: object
+              type: array
+          type: object
+      type: object
+    ScoringSummary:
+      properties:
+        data:
+          properties:
+            scoringSummary:
+              properties:
+                periods:
+                  items:
+                    properties:
+                      __typename:
+                        type: string
+                      summary:
+                        items:
+                          properties:
+                            __typename:
+                              type: string
+                            homeScore:
+                              type: string
+                            scoreText:
+                              type: string
+                            scoreType:
+                              type: string
+                            teamId:
+                              type: string
+                            time:
+                              type: string
+                            visitScore:
+                              type: string
+                          type: object
+                        type: array
+                      title:
+                        type: string
+                    type: object
+                  type: array
+                teams:
+                  items:
+                    properties:
+                      __typename:
+                        type: string
+                      isHome:
+                        type: boolean
+                      name6Char:
+                        type: string
+                      nameShort:
+                        type: string
+                      score:
+                        type: integer
+                      seoname:
+                        type: string
+                      teamId:
+                        type: string
+                    type: object
+                  type: array
+              type: object
+          type: object
+      type: object
+    TeamStats:
+      properties:
+        data:
+          properties:
+            boxscore:
+              properties:
+                __typename:
+                  type: string
+                contestId:
+                  type: integer
+                description:
+                  type: string
+                divisionName:
+                  type: string
+                gameType:
+                  x-observed: null in every capture
+                minutes:
+                  x-observed: null in every capture
+                period:
+                  type: string
+                seconds:
+                  x-observed: null in every capture
+                sportCode:
+                  type: string
+                status:
+                  type: string
+                teamBoxscore:
+                  items:
+                    properties:
+                      __typename:
+                        type: string
+                      teamId:
+                        type: integer
+                      teamStats:
+                        properties:
+                          __typename:
+                            type: string
+                          assists:
+                            type: string
+                          attackAttempts:
+                            type: string
+                          attackErrors:
+                            type: string
+                          blockAssists:
+                            type: string
+                          blockSolos:
+                            type: string
+                          blockingErrors:
+                            type: string
+                          digs:
+                            type: string
+                          hittingPercentage:
+                            type: string
+                          kills:
+                            type: string
+                          points:
+                            type: string
+                          receptionAttempts:
+                            type: string
+                          receptionErrors:
+                            type: string
+                          serveAttempts:
+                            type: string
+                          serviceAces:
+                            type: string
+                          serviceErrors:
+                            type: string
+                          setAttempts:
+                            type: string
+                          setErrors:
+                            type: string
+                          totalBlocks:
+                            type: string
+                        type: object
+                    type: object
+                  type: array
+                teams:
+                  items:
+                    properties:
+                      __typename:
+                        type: string
+                      color:
+                        type: string
+                      isHome:
+                        type: boolean
+                      name6Char:
+                        type: string
+                      nameFull:
+                        type: string
+                      nameShort:
+                        type: string
+                      seoname:
+                        type: string
+                      teamId:
+                        type: string
+                      teamName:
+                        type: string
+                    type: object
+                  type: array
+                title:
+                  type: string
+              type: object
+          type: object
+      type: object
+info:
+  description: 'The GraphQL gateway behind ncaa.com''s scoreboards and game pages, for every NCAA championship
+    sport and division: schedule dates, scoreboards, games, box scores, team statistics, play-by-play,
+    scoring summaries and championship brackets. It answers persisted queries only: a GET with the query''s
+    hash in `extensions` and its variables as JSON. No key. Box score, team statistics and play-by-play
+    hashes differ by sport; the README lists them. This is not stats.ncaa.org (see `ncaa/`). Shapes from
+    the short excerpts in ncaa-gql/captures/. Not official or supported.'
+  title: NCAA.com GraphQL gateway (sdataprod.ncaa.com)
+  version: '2026-12-22'
+openapi: 3.1.0
+paths:
+  /#Boxscore:
+    get:
+      description: 'Player box score (the volleyball query). sdv-py: `ncaa_gql_boxscore`.'
+      operationId: Boxscore
+      parameters:
+      - description: The persisted query's hash.
+        example: '{"persistedQuery":{"version":1,"sha256Hash":"4320484382257c2a7ac3be318db2dee09a7fb74029448825c285d5dbdda365ae"}}'
+        in: query
+        name: extensions
+        required: true
+        schema:
+          type: string
+      - description: The query's variables as JSON.
+        example: '{"contestId":"6645228","staticTestEnv":null}'
+        in: query
+        name: variables
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Boxscore'
+          description: OK
+      summary: Player box score (the volleyball query).
+      x-rows: data.boxscore.teamBoxscore.playerStats
+  /#Championship:
+    get:
+      description: 'A championship''s bracket; rounds, regions, every game. sdv-py: `ncaa_gql_championship`.'
+      operationId: Championship
+      parameters:
+      - description: Operation name; this query needs it.
+        example: get_championship_ncaa
+        in: query
+        name: operationName
+        required: true
+        schema:
+          type: string
+      - description: The persisted query's hash.
+        example: '{"persistedQuery":{"version":1,"sha256Hash":"e651c2602fb9e82cdad6e947389600c6b69e0e463e437b78bf7ec614d6d15f80"}}'
+        in: query
+        name: extensions
+        required: true
+        schema:
+          type: string
+      - description: The query's variables as JSON.
+        example: '{"sportUrl":"volleyball-women","division":1,"year":2026}'
+        in: query
+        name: variables
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Championship'
+          description: OK
+      summary: A championship's bracket; rounds, regions, every game.
+      x-rows: data.championships.games
+  /#Game:
+    get:
+      description: 'One game; teams with records and colors, line score, venue, status, which tabs have
+        data. sdv-py: `ncaa_gql_game`.'
+      operationId: Game
+      parameters:
+      - description: The persisted query's hash.
+        example: '{"persistedQuery":{"version":1,"sha256Hash":"93a02c7193c89d85bcdda8c1784925d9b64657f73ef584382e2297af555acd4b"}}'
+        in: query
+        name: extensions
+        required: true
+        schema:
+          type: string
+      - description: The query's variables as JSON.
+        example: '{"id":"6645228","week":null,"staticTestEnv":null}'
+        in: query
+        name: variables
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Game'
+          description: OK
+      summary: One game; teams with records and colors, line score, venue, status, which tabs have data.
+      x-rows: data.contests.teams
+  /#PlayByPlay:
+    get:
+      description: 'Play-by-play by period (the generic-sport query; basketball and football have their
+        own). sdv-py: `ncaa_gql_pbp`.'
+      operationId: PlayByPlay
+      parameters:
+      - description: The persisted query's hash.
+        example: '{"persistedQuery":{"version":1,"sha256Hash":"57f922d56d60d88326b62202b3d88e8cd3cfb6687931bc0b5b3dfab089b84faa"}}'
+        in: query
+        name: extensions
+        required: true
+        schema:
+          type: string
+      - description: The query's variables as JSON.
+        example: '{"contestId":"6645228","staticTestEnv":null}'
+        in: query
+        name: variables
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PlayByPlay'
+          description: OK
+      summary: Play-by-play by period (the generic-sport query; basketball and football have their own).
+      x-rows: data.playbyplay.periods.playbyplayStats
+  /#ScheduleDates:
+    get:
+      description: 'The dates of a sport''s season that have games, with the count. sdv-py: `ncaa_gql_schedule_dates`.'
+      operationId: ScheduleDates
+      parameters:
+      - description: The persisted query's hash.
+        example: '{"persistedQuery":{"version":1,"sha256Hash":"a25ad021179ce1d97fb951a49954dc98da150089f9766e7e85890e439516ffbf"}}'
+        in: query
+        name: extensions
+        required: true
+        schema:
+          type: string
+      - description: The query's variables as JSON.
+        example: '{"sportCode":"WVB","division":1,"seasonYear":2026}'
+        in: query
+        name: variables
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ScheduleDates'
+          description: OK
+      summary: The dates of a sport's season that have games, with the count.
+      x-rows: data.schedules.games
+  /#Scoreboard:
+    get:
+      description: 'A day''s games; teams, scores, seeds, status, start time, broadcaster. sdv-py: `ncaa_gql_scoreboard`.'
+      operationId: Scoreboard
+      parameters:
+      - description: The persisted query's hash.
+        example: '{"persistedQuery":{"version":1,"sha256Hash":"7287cda610a9326931931080cb3a604828febe6fe3c9016a7e4a36db99efdb7c"}}'
+        in: query
+        name: extensions
+        required: true
+        schema:
+          type: string
+      - description: The query's variables as JSON.
+        example: '{"sportCode":"WVB","division":1,"seasonYear":2026,"contestDate":"12/17/2026"}'
+        in: query
+        name: variables
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Scoreboard'
+          description: OK
+      summary: A day's games; teams, scores, seeds, status, start time, broadcaster.
+      x-rows: data.contests.teams
+  /#ScoreboardWaterPolo:
+    get:
+      description: 'The same query for men''s water polo, a sport ESPN covers thinly. sdv-py: `ncaa_gql_scoreboard`.'
+      operationId: ScoreboardWaterPolo
+      parameters:
+      - description: The persisted query's hash.
+        example: '{"persistedQuery":{"version":1,"sha256Hash":"7287cda610a9326931931080cb3a604828febe6fe3c9016a7e4a36db99efdb7c"}}'
+        in: query
+        name: extensions
+        required: true
+        schema:
+          type: string
+      - description: The query's variables as JSON.
+        example: '{"sportCode":"MWP","division":1,"seasonYear":2026,"contestDate":"12/06/2026"}'
+        in: query
+        name: variables
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ScoreboardWaterPolo'
+          description: OK
+      summary: The same query for men's water polo, a sport ESPN covers thinly.
+      x-rows: data.contests.teams
+  /#ScoringSummary:
+    get:
+      description: 'Scoring summary by period, for sports that have one. sdv-py: `ncaa_gql_scoring_summary`.'
+      operationId: ScoringSummary
+      parameters:
+      - description: The persisted query's hash.
+        example: '{"persistedQuery":{"version":1,"sha256Hash":"7f86673d4875cd18102b7fa598e2bc5da3f49d05a1c15b1add0e2367ee890198"}}'
+        in: query
+        name: extensions
+        required: true
+        schema:
+          type: string
+      - description: The query's variables as JSON.
+        example: '{"contestId":"6640609","staticTestEnv":null}'
+        in: query
+        name: variables
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ScoringSummary'
+          description: OK
+      summary: Scoring summary by period, for sports that have one.
+      x-rows: data.scoringSummary.periods
+  /#TeamStats:
+    get:
+      description: 'Team statistics (the volleyball query). sdv-py: `ncaa_gql_team_stats`.'
+      operationId: TeamStats
+      parameters:
+      - description: The persisted query's hash.
+        example: '{"persistedQuery":{"version":1,"sha256Hash":"9b4d5dcdc81e3df6a8388700f2d54c43a4cf9680ee85eab5b89e4c0e17bedbb2"}}'
+        in: query
+        name: extensions
+        required: true
+        schema:
+          type: string
+      - description: The query's variables as JSON.
+        example: '{"contestId":"6645228","staticTestEnv":null}'
+        in: query
+        name: variables
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TeamStats'
+          description: OK
+      summary: Team statistics (the volleyball query).
+      x-rows: data.boxscore.teamBoxscore
+servers:
+- url: https://sdataprod.ncaa.com

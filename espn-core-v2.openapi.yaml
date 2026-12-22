@@ -80,10 +80,10 @@ paths:
         statuses:
           '200': 26
         n_fetches: 26
-  /v2/sports/{sport}/leagues/{league}:
+  /v2/sports/{sport}/athletes/{athleteId}:
     get:
-      operationId: getCoreV2_v2_sports_sport_leagues_league
-      summary: 'Core v2: league root'
+      operationId: getCoreV2_v2_sports_sport_athletes_athleteId
+      summary: 'Core v2: sports/athletes'
       parameters:
       - &id001
         name: sport
@@ -110,7 +110,334 @@ paths:
           - tennis
           - volleyball
           - water-polo
+      - name: athleteId
+        in: path
+        required: true
+        description: athleteId path segment.
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Successful response.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  $ref:
+                    type: string
+                  id:
+                    type: string
+                  uid:
+                    type: string
+                  type:
+                    type: string
+                  guid:
+                    type: string
+                  alternateId:
+                    type: string
+                  firstName:
+                    type: string
+                  middleName:
+                    type: string
+                  lastName:
+                    type: string
+                  fullName:
+                    type: string
+                  displayName:
+                    type: string
+                  shortName:
+                    type: string
+                  dateOfBirth:
+                    type: string
+                  links:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        language:
+                          type: string
+                        rel:
+                          type: array
+                          items:
+                            type: string
+                        href:
+                          type: string
+                        text:
+                          type: string
+                        shortText:
+                          type: string
+                        isExternal:
+                          type: boolean
+                        isPremium:
+                          type: boolean
+                  birthPlace:
+                    type: object
+                    properties:
+                      city:
+                        type: string
+                  slug:
+                    type: string
+                  headshot:
+                    type: object
+                    properties:
+                      href:
+                        type: string
+                      alt:
+                        type: string
+                  flag:
+                    type: object
+                    properties:
+                      href:
+                        type: string
+                      alt:
+                        type: string
+                      rel:
+                        type: array
+                        items:
+                          type: string
+                  linked:
+                    type: boolean
+                  active:
+                    type: boolean
+                  status:
+                    type: object
+                    properties:
+                      id:
+                        type: string
+                      name:
+                        type: string
+                      type:
+                        type: string
+                      abbreviation:
+                        type: string
+                  abbreviation:
+                    type: string
+                  leagues:
+                    $ref: '#/components/schemas/Reference'
+                  defaultLeague:
+                    $ref: '#/components/schemas/Reference'
+                  vehicles:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        number:
+                          type: string
+                        manufacturer:
+                          type: string
+                        engine:
+                          type: string
+                        tire:
+                          type: string
+                        team:
+                          type: string
+                        series:
+                          $ref: '#/components/schemas/Reference'
+  /v2/sports/{sport}/athletes/{athleteId}/eventlog:
+    get:
+      operationId: getCoreV2_v2_sports_sport_athletes_athleteId_eventlog
+      summary: 'Core v2: sports/athletes/eventlog'
+      parameters:
+      - *id001
+      - name: athleteId
+        in: path
+        required: true
+        description: athleteId path segment.
+        schema:
+          type: string
       - &id002
+        $ref: '#/components/parameters/CoreV2Limit'
+      - &id003
+        $ref: '#/components/parameters/CoreV2Page'
+      responses:
+        '200':
+          description: Successful response.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  $ref:
+                    type: string
+                  events:
+                    type: object
+                    properties:
+                      count:
+                        type: integer
+                      pageIndex:
+                        type: integer
+                      pageSize:
+                        type: integer
+                      pageCount:
+                        type: integer
+                      items:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            event:
+                              $ref: '#/components/schemas/Reference'
+                            competition:
+                              $ref: '#/components/schemas/Reference'
+                            competitor:
+                              $ref: '#/components/schemas/Reference'
+                            played:
+                              type: boolean
+  /v2/sports/{sport}/athletes/{athleteId}/records:
+    get:
+      operationId: getCoreV2_v2_sports_sport_athletes_athleteId_records
+      summary: 'Core v2: sports/athletes/records'
+      parameters:
+      - *id001
+      - name: athleteId
+        in: path
+        required: true
+        description: athleteId path segment.
+        schema:
+          type: string
+      - *id002
+      - *id003
+      responses:
+        '200':
+          description: Successful response.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  count:
+                    type: integer
+                  pageIndex:
+                    type: integer
+                  pageSize:
+                    type: integer
+                  pageCount:
+                    type: integer
+                  items:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        $ref:
+                          type: string
+                        id:
+                          type: string
+                        name:
+                          type: string
+                        abbreviation:
+                          type: string
+                        displayName:
+                          type: string
+                        shortDisplayName:
+                          type: string
+                        description:
+                          type: string
+                        type:
+                          type: string
+                        summary:
+                          type: string
+                        displayValue:
+                          type: string
+                        value:
+                          type: number
+                        stats:
+                          type: array
+                          items:
+                            type: object
+                            properties:
+                              name:
+                                type: string
+                              displayName:
+                                type: string
+                              shortDisplayName:
+                                type: string
+                              description:
+                                type: string
+                              abbreviation:
+                                type: string
+                              type:
+                                type: string
+                              value:
+                                type: number
+                              displayValue:
+                                type: string
+  /v2/sports/{sport}/athletes/{athleteId}/statistics:
+    get:
+      operationId: getCoreV2_v2_sports_sport_athletes_athleteId_statistics
+      summary: 'Core v2: sports/athletes/statistics'
+      parameters:
+      - *id001
+      - name: athleteId
+        in: path
+        required: true
+        description: athleteId path segment.
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Successful response.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  $ref:
+                    type: string
+                  athlete:
+                    $ref: '#/components/schemas/Reference'
+                  splits:
+                    type: object
+                    properties:
+                      id:
+                        type: string
+                      name:
+                        type: string
+                      abbreviation:
+                        type: string
+                      type:
+                        type: string
+                      categories:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            name:
+                              type: string
+                            displayName:
+                              type: string
+                            shortDisplayName:
+                              type: string
+                            abbreviation:
+                              type: string
+                            summary:
+                              type: string
+                            stats:
+                              type: array
+                              items:
+                                type: object
+                                properties:
+                                  name:
+                                    type: string
+                                  displayName:
+                                    type: string
+                                  shortDisplayName:
+                                    type: string
+                                  description:
+                                    type: string
+                                  abbreviation:
+                                    type: string
+                                  value:
+                                    type: number
+                                  displayValue:
+                                    type: string
+  /v2/sports/{sport}/leagues/{league}:
+    get:
+      operationId: getCoreV2_v2_sports_sport_leagues_league
+      summary: 'Core v2: league root'
+      parameters:
+      - *id001
+      - &id004
         name: league
         in: path
         required: true
@@ -120,16 +447,30 @@ paths:
           type: string
           enum:
           - '164205'
+          - '17567'
           - '180659'
+          - '2009'
+          - '236461'
           - '242041'
           - '244293'
           - '267979'
           - '268565'
+          - '270555'
           - '270557'
           - '270559'
+          - '270563'
           - '271937'
+          - '272073'
+          - '282'
+          - '283'
           - '289234'
+          - '289237'
           - '289262'
+          - '289271'
+          - '289272'
+          - '289274'
+          - '289277'
+          - '289279'
           - '3'
           - '8039'
           - '8040'
@@ -139,9 +480,25 @@ paths:
           - '8050'
           - '8052'
           - '8053'
+          - absolute
+          - affliction
           - afl
           - atp
+          - bang-fighting
+          - banni-fight
+          - banzay
+          - barracao
+          - battlezone
           - bellator
+          - benevides
+          - big-fight
+          - blackout
+          - bosnia
+          - boxe
+          - brazilian-freestyle
+          - bslf
+          - bslm
+          - budo
           - cage-warriors
           - campeones.cup
           - caribbean-series
@@ -152,6 +509,7 @@ paths:
           - college-softball
           - concacaf.leagues.cup
           - dominican-winter-league
+          - dream
           - eng.1
           - eng.fa
           - eng.league_cup
@@ -165,20 +523,27 @@ paths:
           - fifa.w.champions_cup
           - fifa.world
           - fifa.wwc
+          - fivb
+          - fivbwl
+          - fng
           - fra.1
           - ger.1
           - ger.dfb_pokal
           - hockey-world-cup
           - ifc
+          - ifl
           - irl
           - ita.1
           - ita.coppa_italia
+          - k1
           - ksw
           - lfa
+          - lfc
           - liv
           - llb
           - lls
           - lpga
+          - m1
           - mens-college-basketball
           - mens-college-hockey
           - mens-college-lacrosse
@@ -188,7 +553,9 @@ paths:
           - mens-olympics-golf
           - mex.1
           - mexican-winter-league
+          - mfc
           - mlb
+          - mvp
           - nascar-premier
           - nascar-secondary
           - nascar-truck
@@ -205,22 +572,42 @@ paths:
           - nhl
           - nll
           - ntw
+          - ofc
           - olympics-baseball
           - olympics-mens-ice-hockey
           - olympics-womens-ice-hockey
+          - other
+          - pancrase
+          - pfl
           - pga
           - pll
+          - pride
+          - proelite
           - puerto-rican-winter-league
+          - rfa
+          - rizin
+          - roc
+          - sfl
+          - shark-fights
+          - shooto-brazil
+          - shooto-japan
+          - shoxc
+          - strikeforce
+          - tfc
           - tgl
+          - tpf
           - uefa.champions
           - uefa.europa
           - uefa.europa.conf
           - uefa.wchampions
+          - ufc
           - ufl
           - usa.1
           - usa.nwsl
           - usa.nwsl.cup
           - venezuelan-winter-league
+          - vfc
+          - wec
           - wnba
           - womens-college-basketball
           - womens-college-field-hockey
@@ -233,6 +620,7 @@ paths:
           - world-baseball-classic
           - wta
           - wtgl
+          - xfc
           - xfl
         x-espn-slugs:
           basketball:
@@ -324,11 +712,54 @@ paths:
           - atp
           - wta
           mma:
+          - absolute
+          - affliction
+          - bang-fighting
+          - banni-fight
+          - banzay
+          - barracao
+          - battlezone
           - bellator
+          - benevides
+          - big-fight
+          - blackout
+          - bosnia
+          - boxe
+          - brazilian-freestyle
+          - budo
           - cage-warriors
+          - dream
+          - fng
           - ifc
+          - ifl
+          - k1
           - ksw
           - lfa
+          - lfc
+          - m1
+          - mfc
+          - mvp
+          - ofc
+          - other
+          - pancrase
+          - pfl
+          - pride
+          - proelite
+          - rfa
+          - rizin
+          - roc
+          - sfl
+          - shark-fights
+          - shooto-brazil
+          - shooto-japan
+          - shoxc
+          - strikeforce
+          - tfc
+          - tpf
+          - ufc
+          - vfc
+          - wec
+          - xfc
           lacrosse:
           - mens-college-lacrosse
           - nll
@@ -336,16 +767,30 @@ paths:
           - womens-college-lacrosse
           rugby:
           - '164205'
+          - '17567'
           - '180659'
+          - '2009'
+          - '236461'
           - '242041'
           - '244293'
           - '267979'
           - '268565'
+          - '270555'
           - '270557'
           - '270559'
+          - '270563'
           - '271937'
+          - '272073'
+          - '282'
+          - '283'
           - '289234'
+          - '289237'
           - '289262'
+          - '289271'
+          - '289272'
+          - '289274'
+          - '289277'
+          - '289279'
           rugby-league:
           - '3'
           australian-football:
@@ -360,6 +805,10 @@ paths:
           - '8052'
           - '8053'
           volleyball:
+          - bslf
+          - bslm
+          - fivb
+          - fivbwl
           - mens-college-volleyball
           - womens-college-volleyball
           field-hockey:
@@ -618,11 +1067,9 @@ paths:
       summary: 'Core v2: athletes'
       parameters:
       - *id001
+      - *id004
       - *id002
-      - &id003
-        $ref: '#/components/parameters/CoreV2Limit'
-      - &id004
-        $ref: '#/components/parameters/CoreV2Page'
+      - *id003
       responses:
         '200':
           description: Successful response.
@@ -664,7 +1111,7 @@ paths:
       summary: 'Core v2: athletes'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: athleteId
         in: path
         required: true
@@ -928,15 +1375,15 @@ paths:
       summary: 'Core v2: athletes/contracts'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: athleteId
         in: path
         required: true
         description: athleteId path segment.
         schema:
           type: string
+      - *id002
       - *id003
-      - *id004
       responses:
         '200':
           description: Successful response.
@@ -972,7 +1419,7 @@ paths:
       summary: 'Core v2: athletes/contracts'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: athleteId
         in: path
         required: true
@@ -1005,15 +1452,15 @@ paths:
       summary: 'Core v2: athletes/eventlog'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: athleteId
         in: path
         required: true
         description: athleteId path segment.
         schema:
           type: string
+      - *id002
       - *id003
-      - *id004
       responses:
         '200':
           description: Successful response.
@@ -1048,21 +1495,100 @@ paths:
                               $ref: '#/components/schemas/Reference'
                             played:
                               type: boolean
-  /v2/sports/{sport}/leagues/{league}/athletes/{athleteId}/seasons:
+  /v2/sports/{sport}/leagues/{league}/athletes/{athleteId}/records:
     get:
-      operationId: getCoreV2_athletes_athleteId_seasons
-      summary: 'Core v2: athletes/seasons'
+      operationId: getCoreV2_athletes_athleteId_records
+      summary: 'Core v2: athletes/records'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: athleteId
         in: path
         required: true
         description: athleteId path segment.
         schema:
           type: string
+      - *id002
       - *id003
+      responses:
+        '200':
+          description: Successful response.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  count:
+                    type: integer
+                  pageIndex:
+                    type: integer
+                  pageSize:
+                    type: integer
+                  pageCount:
+                    type: integer
+                  items:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        $ref:
+                          type: string
+                        id:
+                          type: string
+                        name:
+                          type: string
+                        abbreviation:
+                          type: string
+                        displayName:
+                          type: string
+                        shortDisplayName:
+                          type: string
+                        description:
+                          type: string
+                        type:
+                          type: string
+                        summary:
+                          type: string
+                        displayValue:
+                          type: string
+                        value:
+                          type: number
+                        stats:
+                          type: array
+                          items:
+                            type: object
+                            properties:
+                              name:
+                                type: string
+                              displayName:
+                                type: string
+                              shortDisplayName:
+                                type: string
+                              description:
+                                type: string
+                              abbreviation:
+                                type: string
+                              type:
+                                type: string
+                              value:
+                                type: number
+                              displayValue:
+                                type: string
+  /v2/sports/{sport}/leagues/{league}/athletes/{athleteId}/seasons:
+    get:
+      operationId: getCoreV2_athletes_athleteId_seasons
+      summary: 'Core v2: athletes/seasons'
+      parameters:
+      - *id001
       - *id004
+      - name: athleteId
+        in: path
+        required: true
+        description: athleteId path segment.
+        schema:
+          type: string
+      - *id002
+      - *id003
       responses:
         '200':
           description: Successful response.
@@ -1097,7 +1623,7 @@ paths:
       summary: 'Core v2: athletes/statistics'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: athleteId
         in: path
         required: true
@@ -1178,7 +1704,7 @@ paths:
       summary: 'Core v2: athletes/statistics'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: athleteId
         in: path
         required: true
@@ -1267,7 +1793,7 @@ paths:
       summary: 'Core v2: athletes/statisticslog'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: athleteId
         in: path
         required: true
@@ -1319,9 +1845,9 @@ paths:
       summary: 'Core v2: awards'
       parameters:
       - *id001
+      - *id004
       - *id002
       - *id003
-      - *id004
       responses:
         '200':
           description: Successful response.
@@ -1361,15 +1887,15 @@ paths:
       summary: 'Core v2: awards'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: awardId
         in: path
         required: true
         description: awardId path segment.
         schema:
           type: string
+      - *id002
       - *id003
-      - *id004
       responses:
         '200':
           description: Successful response.
@@ -1406,9 +1932,9 @@ paths:
       summary: 'Core v2: calendar'
       parameters:
       - *id001
+      - *id004
       - *id002
       - *id003
-      - *id004
       responses:
         '200':
           description: Successful response.
@@ -1449,7 +1975,7 @@ paths:
       summary: 'Core v2: calendar/blacklist'
       parameters:
       - *id001
-      - *id002
+      - *id004
       responses:
         '200':
           description: Successful response.
@@ -1509,7 +2035,7 @@ paths:
       summary: 'Core v2: calendar/offdays'
       parameters:
       - *id001
-      - *id002
+      - *id004
       responses:
         '200':
           description: Successful response.
@@ -1569,7 +2095,7 @@ paths:
       summary: 'Core v2: calendar/ondays'
       parameters:
       - *id001
-      - *id002
+      - *id004
       responses:
         '200':
           description: Successful response.
@@ -1629,7 +2155,7 @@ paths:
       summary: 'Core v2: calendar/whitelist'
       parameters:
       - *id001
-      - *id002
+      - *id004
       responses:
         '200':
           description: Successful response.
@@ -1689,7 +2215,7 @@ paths:
       summary: 'Core v2: casinos'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: casinoId
         in: path
         required: true
@@ -1722,13 +2248,115 @@ paths:
         statuses:
           '200': 4
         n_fetches: 4
+  /v2/sports/{sport}/leagues/{league}/circuits:
+    get:
+      operationId: getCoreV2_circuits
+      summary: 'Core v2: circuits'
+      parameters:
+      - *id001
+      - *id004
+      - *id002
+      - *id003
+      responses:
+        '200':
+          description: Successful response.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  count:
+                    type: integer
+                  pageIndex:
+                    type: integer
+                  pageSize:
+                    type: integer
+                  pageCount:
+                    type: integer
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Reference'
+  /v2/sports/{sport}/leagues/{league}/circuits/{circuitId}:
+    get:
+      operationId: getCoreV2_circuits_circuitId
+      summary: 'Core v2: circuits'
+      parameters:
+      - *id001
+      - *id004
+      - name: circuitId
+        in: path
+        required: true
+        description: circuitId path segment.
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Successful response.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  $ref:
+                    type: string
+                  id:
+                    type: string
+                  fullName:
+                    type: string
+                  address:
+                    type: object
+                    properties:
+                      city:
+                        type: string
+                      country:
+                        type: string
+                  type:
+                    type: string
+                  length:
+                    type: string
+                  distance:
+                    type: string
+                  laps:
+                    type: integer
+                  turns:
+                    type: integer
+                  direction:
+                    type: string
+                  established:
+                    type: integer
+                  fastestLapDriver:
+                    $ref: '#/components/schemas/Reference'
+                  fastestLapTime:
+                    type: string
+                  fastestLapYear:
+                    type: integer
+                  track:
+                    $ref: '#/components/schemas/Reference'
+                  diagrams:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        href:
+                          type: string
+                        width:
+                          type: integer
+                        height:
+                          type: integer
+                        alt:
+                          type: string
+                        rel:
+                          type: array
+                          items:
+                            type: string
   /v2/sports/{sport}/leagues/{league}/coaches/{coachId}:
     get:
       operationId: getCoreV2_coaches_coachId
       summary: 'Core v2: coaches'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: coachId
         in: path
         required: true
@@ -1759,7 +2387,7 @@ paths:
       summary: 'Core v2: coaches/record'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: coachId
         in: path
         required: true
@@ -1829,9 +2457,9 @@ paths:
       summary: 'Core v2: events'
       parameters:
       - *id001
+      - *id004
       - *id002
       - *id003
-      - *id004
       responses:
         '200':
           description: Successful response.
@@ -1898,7 +2526,7 @@ paths:
       summary: 'Core v2: events'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: eventId
         in: path
         required: true
@@ -1930,15 +2558,15 @@ paths:
       summary: 'Core v2: events/competitions'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: eventId
         in: path
         required: true
         description: eventId path segment.
         schema:
           type: string
+      - *id002
       - *id003
-      - *id004
       responses:
         '200':
           description: Successful response.
@@ -2145,7 +2773,7 @@ paths:
       summary: 'Core v2: events/competitions'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: eventId
         in: path
         required: true
@@ -2184,7 +2812,7 @@ paths:
       summary: 'Core v2: events/competitions/broadcasts'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: eventId
         in: path
         required: true
@@ -2197,8 +2825,8 @@ paths:
         description: competitionId path segment.
         schema:
           type: string
+      - *id002
       - *id003
-      - *id004
       responses:
         '200':
           description: Successful response.
@@ -2314,7 +2942,7 @@ paths:
       summary: 'Core v2: events/competitions/competitors'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: eventId
         in: path
         required: true
@@ -2327,8 +2955,8 @@ paths:
         description: competitionId path segment.
         schema:
           type: string
+      - *id002
       - *id003
-      - *id004
       responses:
         '200':
           description: Successful response.
@@ -2380,7 +3008,7 @@ paths:
       summary: 'Core v2: events/competitions/competitors'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: eventId
         in: path
         required: true
@@ -2423,7 +3051,7 @@ paths:
       summary: 'Core v2: events/competitions/competitors/leaders'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: eventId
         in: path
         required: true
@@ -2509,7 +3137,7 @@ paths:
       summary: 'Core v2: events/competitions/competitors/linescores'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: eventId
         in: path
         required: true
@@ -2528,8 +3156,8 @@ paths:
         description: competitorId path segment.
         schema:
           type: string
+      - *id002
       - *id003
-      - *id004
       responses:
         '200':
           description: Successful response.
@@ -2583,7 +3211,7 @@ paths:
       summary: 'Core v2: events/competitions/competitors/linescores'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: eventId
         in: path
         required: true
@@ -2653,7 +3281,7 @@ paths:
       summary: 'Core v2: events/competitions/competitors/records'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: eventId
         in: path
         required: true
@@ -2672,8 +3300,8 @@ paths:
         description: competitorId path segment.
         schema:
           type: string
+      - *id002
       - *id003
-      - *id004
       responses:
         '200':
           description: Successful response.
@@ -2754,7 +3382,7 @@ paths:
       summary: 'Core v2: events/competitions/competitors/records'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: eventId
         in: path
         required: true
@@ -2846,7 +3474,7 @@ paths:
       summary: 'Core v2: events/competitions/competitors/roster'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: eventId
         in: path
         required: true
@@ -2929,7 +3557,7 @@ paths:
       summary: 'Core v2: events/competitions/competitors/roster/statistics'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: eventId
         in: path
         required: true
@@ -3035,7 +3663,7 @@ paths:
       summary: 'Core v2: events/competitions/competitors/score'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: eventId
         in: path
         required: true
@@ -3094,7 +3722,7 @@ paths:
       summary: 'Core v2: events/competitions/competitors/scores'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: eventId
         in: path
         required: true
@@ -3158,7 +3786,7 @@ paths:
       summary: 'Core v2: events/competitions/competitors/statistics'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: eventId
         in: path
         required: true
@@ -3262,7 +3890,7 @@ paths:
       summary: 'Core v2: events/competitions/competitors/statistics'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: eventId
         in: path
         required: true
@@ -3371,7 +3999,7 @@ paths:
       summary: 'Core v2: events/competitions/competitors/status'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: eventId
         in: path
         required: true
@@ -3448,7 +4076,7 @@ paths:
       summary: 'Core v2: events/competitions/leaders'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: eventId
         in: path
         required: true
@@ -3515,7 +4143,7 @@ paths:
       summary: 'Core v2: events/competitions/odds'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: eventId
         in: path
         required: true
@@ -3528,8 +4156,8 @@ paths:
         description: competitionId path segment.
         schema:
           type: string
+      - *id002
       - *id003
-      - *id004
       responses:
         '200':
           description: Successful response.
@@ -4024,7 +4652,7 @@ paths:
       summary: 'Core v2: events/competitions/odds'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: eventId
         in: path
         required: true
@@ -4066,7 +4694,7 @@ paths:
       summary: 'Core v2: events/competitions/odds/propBets'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: eventId
         in: path
         required: true
@@ -4085,8 +4713,8 @@ paths:
         description: oddsId path segment.
         schema:
           type: string
+      - *id002
       - *id003
-      - *id004
       responses:
         '200':
           description: Successful response.
@@ -4248,7 +4876,7 @@ paths:
       summary: 'Core v2: events/competitions/officials'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: eventId
         in: path
         required: true
@@ -4261,8 +4889,8 @@ paths:
         description: competitionId path segment.
         schema:
           type: string
+      - *id002
       - *id003
-      - *id004
       responses:
         '200':
           description: Successful response.
@@ -4324,7 +4952,7 @@ paths:
       summary: 'Core v2: events/competitions/officials'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: eventId
         in: path
         required: true
@@ -4390,7 +5018,7 @@ paths:
       summary: 'Core v2: events/competitions/plays'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: eventId
         in: path
         required: true
@@ -4403,8 +5031,8 @@ paths:
         description: competitionId path segment.
         schema:
           type: string
+      - *id002
       - *id003
-      - *id004
       responses:
         '200':
           description: Successful response.
@@ -4530,7 +5158,7 @@ paths:
       summary: 'Core v2: events/competitions/plays'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: eventId
         in: path
         required: true
@@ -4572,7 +5200,7 @@ paths:
       summary: 'Core v2: events/competitions/plays/personnel'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: eventId
         in: path
         required: true
@@ -4642,7 +5270,7 @@ paths:
       summary: 'Core v2: events/competitions/powerindex'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: eventId
         in: path
         required: true
@@ -4655,8 +5283,8 @@ paths:
         description: competitionId path segment.
         schema:
           type: string
+      - *id002
       - *id003
-      - *id004
       responses:
         '200':
           description: Successful response.
@@ -4693,7 +5321,7 @@ paths:
       summary: 'Core v2: events/competitions/powerindex'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: eventId
         in: path
         required: true
@@ -4771,7 +5399,7 @@ paths:
       summary: 'Core v2: events/competitions/predictor'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: eventId
         in: path
         required: true
@@ -4864,7 +5492,7 @@ paths:
       summary: 'Core v2: events/competitions/probabilities'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: eventId
         in: path
         required: true
@@ -4877,8 +5505,8 @@ paths:
         description: competitionId path segment.
         schema:
           type: string
+      - *id002
       - *id003
-      - *id004
       responses:
         '200':
           description: Successful response.
@@ -4951,7 +5579,7 @@ paths:
       summary: 'Core v2: events/competitions/probabilities'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: eventId
         in: path
         required: true
@@ -5029,7 +5657,7 @@ paths:
       summary: 'Core v2: events/competitions/relevancy'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: eventId
         in: path
         required: true
@@ -5077,7 +5705,7 @@ paths:
       summary: 'Core v2: events/competitions/situation'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: eventId
         in: path
         required: true
@@ -5149,13 +5777,82 @@ paths:
         statuses:
           '200': 15
         n_fetches: 15
+  /v2/sports/{sport}/leagues/{league}/events/{eventId}/competitions/{competitionId}/statistics:
+    get:
+      operationId: getCoreV2_events_eventId_competitions_competitionId_statistics
+      summary: 'Core v2: events/competitions/statistics'
+      parameters:
+      - *id001
+      - *id004
+      - name: eventId
+        in: path
+        required: true
+        description: eventId path segment.
+        schema:
+          type: string
+      - name: competitionId
+        in: path
+        required: true
+        description: competitionId path segment.
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Successful response.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  $ref:
+                    type: string
+                  id:
+                    type: string
+                  name:
+                    type: string
+                  abbreviation:
+                    type: string
+                  categories:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        name:
+                          type: string
+                        displayName:
+                          type: string
+                        shortDisplayName:
+                          type: string
+                        abbreviation:
+                          type: string
+                        summary:
+                          type: string
+                        stats:
+                          type: array
+                          items:
+                            type: object
+                            properties:
+                              name:
+                                type: string
+                              displayName:
+                                type: string
+                              shortDisplayName:
+                                type: string
+                              description:
+                                type: string
+                              abbreviation:
+                                type: string
+                              value:
+                                type: number
+                              displayValue:
+                                type: string
   /v2/sports/{sport}/leagues/{league}/events/{eventId}/competitions/{competitionId}/status:
     get:
       operationId: getCoreV2_events_eventId_competitions_competitionId_status
       summary: 'Core v2: events/competitions/status'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: eventId
         in: path
         required: true
@@ -5220,7 +5917,7 @@ paths:
       summary: 'Core v2: events/competitions/tickets'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: eventId
         in: path
         required: true
@@ -5233,8 +5930,8 @@ paths:
         description: competitionId path segment.
         schema:
           type: string
+      - *id002
       - *id003
-      - *id004
       responses:
         '200':
           description: Successful response.
@@ -5268,7 +5965,7 @@ paths:
       summary: 'Core v2: events/competitions/tickets'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: eventId
         in: path
         required: true
@@ -5346,9 +6043,9 @@ paths:
       summary: 'Core v2: franchises'
       parameters:
       - *id001
+      - *id004
       - *id002
       - *id003
-      - *id004
       responses:
         '200':
           description: Successful response.
@@ -5389,7 +6086,7 @@ paths:
       summary: 'Core v2: franchises'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: franchiseId
         in: path
         required: true
@@ -5422,7 +6119,7 @@ paths:
       summary: 'Core v2: leaders'
       parameters:
       - *id001
-      - *id002
+      - *id004
       responses:
         '200':
           description: Successful response.
@@ -5497,7 +6194,7 @@ paths:
       summary: 'Core v2: leaders'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: leaderId
         in: path
         required: true
@@ -5572,7 +6269,7 @@ paths:
       summary: 'Core v2: media'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: mediaId
         in: path
         required: true
@@ -5643,9 +6340,9 @@ paths:
       summary: 'Core v2: positions'
       parameters:
       - *id001
+      - *id004
       - *id002
       - *id003
-      - *id004
       responses:
         '200':
           description: Successful response.
@@ -5686,7 +6383,7 @@ paths:
       summary: 'Core v2: positions'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: positionId
         in: path
         required: true
@@ -5719,7 +6416,7 @@ paths:
       summary: 'Core v2: providers'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: providerId
         in: path
         required: true
@@ -5758,9 +6455,9 @@ paths:
       summary: 'Core v2: rankings'
       parameters:
       - *id001
+      - *id004
       - *id002
       - *id003
-      - *id004
       responses:
         '200':
           description: Successful response.
@@ -5794,13 +6491,65 @@ paths:
         statuses:
           '200': 14
         n_fetches: 14
+  /v2/sports/{sport}/leagues/{league}/rankings/{rankingId}:
+    get:
+      operationId: getCoreV2_rankings_rankingId
+      summary: 'Core v2: rankings'
+      parameters:
+      - *id001
+      - *id004
+      - name: rankingId
+        in: path
+        required: true
+        description: rankingId path segment.
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Successful response.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  $ref:
+                    type: string
+                  id:
+                    type: string
+                  name:
+                    type: string
+                  shortName:
+                    type: string
+                  type:
+                    type: string
+                  ranks:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        current:
+                          type: integer
+                        trend:
+                          type: string
+                        athlete:
+                          $ref: '#/components/schemas/Reference'
+                        hasAccolade:
+                          type: boolean
+                        winningFight:
+                          $ref: '#/components/schemas/Reference'
+                        defenses:
+                          type: integer
+                  gender:
+                    type: string
+                  note:
+                    type: string
   /v2/sports/{sport}/leagues/{league}/season:
     get:
       operationId: getCoreV2_season
       summary: 'Core v2: season'
       parameters:
       - *id001
-      - *id002
+      - *id004
       responses:
         '200':
           description: Successful response.
@@ -5900,9 +6649,9 @@ paths:
       summary: 'Core v2: seasons'
       parameters:
       - *id001
+      - *id004
       - *id002
       - *id003
-      - *id004
       responses:
         '200':
           description: Successful response.
@@ -5943,9 +6692,9 @@ paths:
       summary: 'Core v2: seasons/powerindex'
       parameters:
       - *id001
+      - *id004
       - *id002
       - *id003
-      - *id004
       responses:
         '200':
           description: Successful response.
@@ -5979,7 +6728,7 @@ paths:
       summary: 'Core v2: seasons'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: season
         in: path
         required: true
@@ -6170,15 +6919,15 @@ paths:
       summary: 'Core v2: seasons/athletes'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: season
         in: path
         required: true
         description: Season year (4-digit). Meaning varies by league; see the response `season` field.
         schema:
           type: integer
+      - *id002
       - *id003
-      - *id004
       responses:
         '200':
           description: Successful response.
@@ -6225,7 +6974,7 @@ paths:
       summary: 'Core v2: seasons/athletes'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: season
         in: path
         required: true
@@ -6277,7 +7026,7 @@ paths:
       summary: 'Core v2: seasons/athletes/eventlog'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: season
         in: path
         required: true
@@ -6290,8 +7039,8 @@ paths:
         description: athleteId path segment.
         schema:
           type: string
+      - *id002
       - *id003
-      - *id004
       responses:
         '200':
           description: Successful response.
@@ -6364,104 +7113,13 @@ paths:
         statuses:
           '200': 15
         n_fetches: 15
-  /v2/sports/{sport}/leagues/{league}/seasons/{season}/athletes/{athleteId}/injuries/-50368:
-    get:
-      operationId: getCoreV2_seasons_season_athletes_athleteId_injuries_-50368
-      summary: 'Core v2: seasons/athletes/injuries/-50368'
-      parameters:
-      - *id001
-      - *id002
-      - name: season
-        in: path
-        required: true
-        description: Season year (4-digit). Meaning varies by league; see the response `season` field.
-        schema:
-          type: integer
-      - name: athleteId
-        in: path
-        required: true
-        description: athleteId path segment.
-        schema:
-          type: string
-      responses:
-        '200':
-          description: Successful response.
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  $ref:
-                    type: string
-                  id:
-                    type: string
-                  longComment:
-                    type: string
-                  shortComment:
-                    type: string
-                  status:
-                    type: string
-                  date:
-                    type: string
-                  athlete:
-                    $ref: '#/components/schemas/Reference'
-                  team:
-                    $ref: '#/components/schemas/Reference'
-                  source:
-                    type: object
-                    properties:
-                      id:
-                        type: string
-                      description:
-                        type: string
-                      state:
-                        type: string
-                  type:
-                    type: object
-                    properties:
-                      id:
-                        type: string
-                      name:
-                        type: string
-                      description:
-                        type: string
-                      abbreviation:
-                        type: string
-                  details:
-                    type: object
-                    properties:
-                      fantasyStatus:
-                        type: object
-                        properties:
-                          description:
-                            type: string
-                          abbreviation:
-                            type: string
-                      type:
-                        type: string
-                      location:
-                        type: string
-                      detail:
-                        type: string
-                      side:
-                        type: string
-                      returnDate:
-                        type: string
-      x-espn-coverage:
-        leagues:
-        - nba
-        seasons_with_data:
-        - 2026
-        statuses:
-          '200': 1
-        n_fetches: 1
   /v2/sports/{sport}/leagues/{league}/seasons/{season}/athletes/{athleteId}/injuries/{injuryId}:
     get:
       operationId: getCoreV2_seasons_season_athletes_athleteId_injuries_injuryId
       summary: 'Core v2: seasons/athletes/injuries'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: season
         in: path
         required: true
@@ -6551,15 +7209,15 @@ paths:
         seasons_with_data:
         - 2026
         statuses:
-          '200': 11
-        n_fetches: 11
+          '200': 12
+        n_fetches: 12
   /v2/sports/{sport}/leagues/{league}/seasons/{season}/athletes/{athleteId}/notes:
     get:
       operationId: getCoreV2_seasons_season_athletes_athleteId_notes
       summary: 'Core v2: seasons/athletes/notes'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: season
         in: path
         required: true
@@ -6572,8 +7230,8 @@ paths:
         description: athleteId path segment.
         schema:
           type: string
+      - *id002
       - *id003
-      - *id004
       responses:
         '200':
           description: Successful response.
@@ -6625,15 +7283,15 @@ paths:
       summary: 'Core v2: seasons/awards'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: season
         in: path
         required: true
         description: Season year (4-digit). Meaning varies by league; see the response `season` field.
         schema:
           type: integer
+      - *id002
       - *id003
-      - *id004
       responses:
         '200':
           description: Successful response.
@@ -6682,7 +7340,7 @@ paths:
       summary: 'Core v2: seasons/awards'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: season
         in: path
         required: true
@@ -6788,15 +7446,15 @@ paths:
       summary: 'Core v2: seasons/coaches'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: season
         in: path
         required: true
         description: Season year (4-digit). Meaning varies by league; see the response `season` field.
         schema:
           type: integer
+      - *id002
       - *id003
-      - *id004
       responses:
         '200':
           description: Successful response.
@@ -6843,7 +7501,7 @@ paths:
       summary: 'Core v2: seasons/coaches'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: season
         in: path
         required: true
@@ -6945,7 +7603,7 @@ paths:
       summary: 'Core v2: seasons/draft'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: season
         in: path
         required: true
@@ -7084,15 +7742,15 @@ paths:
       summary: 'Core v2: seasons/draft/athletes'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: season
         in: path
         required: true
         description: Season year (4-digit). Meaning varies by league; see the response `season` field.
         schema:
           type: integer
+      - *id002
       - *id003
-      - *id004
       responses:
         '200':
           description: Successful response.
@@ -7128,7 +7786,7 @@ paths:
       summary: 'Core v2: seasons/draft/athletes'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: season
         in: path
         required: true
@@ -7168,15 +7826,15 @@ paths:
       summary: 'Core v2: seasons/draft/rounds'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: season
         in: path
         required: true
         description: Season year (4-digit). Meaning varies by league; see the response `season` field.
         schema:
           type: integer
+      - *id002
       - *id003
-      - *id004
       responses:
         '200':
           description: Successful response.
@@ -7263,7 +7921,7 @@ paths:
       summary: 'Core v2: seasons/draft/rounds/picks'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: season
         in: path
         required: true
@@ -7335,7 +7993,7 @@ paths:
       summary: 'Core v2: seasons/draft/status'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: season
         in: path
         required: true
@@ -7380,15 +8038,15 @@ paths:
       summary: 'Core v2: seasons/futures'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: season
         in: path
         required: true
         description: Season year (4-digit). Meaning varies by league; see the response `season` field.
         schema:
           type: integer
+      - *id002
       - *id003
-      - *id004
       responses:
         '200':
           description: Successful response.
@@ -7476,7 +8134,7 @@ paths:
       summary: 'Core v2: seasons/futures'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: season
         in: path
         required: true
@@ -7547,13 +8205,89 @@ paths:
         statuses:
           '200': 63
         n_fetches: 63
+  /v2/sports/{sport}/leagues/{league}/seasons/{season}/manufacturers:
+    get:
+      operationId: getCoreV2_seasons_season_manufacturers
+      summary: 'Core v2: seasons/manufacturers'
+      parameters:
+      - *id001
+      - *id004
+      - name: season
+        in: path
+        required: true
+        description: Season year (4-digit). Meaning varies by league; see the response `season` field.
+        schema:
+          type: integer
+      - *id002
+      - *id003
+      responses:
+        '200':
+          description: Successful response.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  count:
+                    type: integer
+                  pageIndex:
+                    type: integer
+                  pageSize:
+                    type: integer
+                  pageCount:
+                    type: integer
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Reference'
+  /v2/sports/{sport}/leagues/{league}/seasons/{season}/manufacturers/{manufacturerId}:
+    get:
+      operationId: getCoreV2_seasons_season_manufacturers_manufacturerId
+      summary: 'Core v2: seasons/manufacturers'
+      parameters:
+      - *id001
+      - *id004
+      - name: season
+        in: path
+        required: true
+        description: Season year (4-digit). Meaning varies by league; see the response `season` field.
+        schema:
+          type: integer
+      - name: manufacturerId
+        in: path
+        required: true
+        description: manufacturerId path segment.
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Successful response.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  $ref:
+                    type: string
+                  id:
+                    type: string
+                  name:
+                    type: string
+                  displayName:
+                    type: string
+                  shortDisplayName:
+                    type: string
+                  abbreviation:
+                    type: string
+                  eventLog:
+                    $ref: '#/components/schemas/Reference'
   /v2/sports/{sport}/leagues/{league}/seasons/{season}/players/{athleteId}/ranks:
     get:
       operationId: getCoreV2_seasons_season_players_athleteId_ranks
       summary: 'Core v2: seasons/players/ranks'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: season
         in: path
         required: true
@@ -7566,8 +8300,8 @@ paths:
         description: athleteId path segment.
         schema:
           type: string
+      - *id002
       - *id003
-      - *id004
       responses:
         '200':
           description: Successful response.
@@ -7594,15 +8328,15 @@ paths:
       summary: 'Core v2: seasons/powerindex'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: season
         in: path
         required: true
         description: Season year (4-digit). Meaning varies by league; see the response `season` field.
         schema:
           type: integer
+      - *id002
       - *id003
-      - *id004
       responses:
         '200':
           description: Successful response.
@@ -7701,15 +8435,15 @@ paths:
       summary: 'Core v2: seasons/powerindex/leaders'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: season
         in: path
         required: true
         description: Season year (4-digit). Meaning varies by league; see the response `season` field.
         schema:
           type: integer
+      - *id002
       - *id003
-      - *id004
       responses:
         '200':
           description: Successful response.
@@ -7768,15 +8502,15 @@ paths:
       summary: 'Core v2: seasons/rankings'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: season
         in: path
         required: true
         description: Season year (4-digit). Meaning varies by league; see the response `season` field.
         schema:
           type: integer
+      - *id002
       - *id003
-      - *id004
       responses:
         '200':
           description: Successful response.
@@ -7827,7 +8561,7 @@ paths:
       summary: 'Core v2: seasons/rankings'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: season
         in: path
         required: true
@@ -7879,15 +8613,15 @@ paths:
       summary: 'Core v2: seasons/teams'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: season
         in: path
         required: true
         description: Season year (4-digit). Meaning varies by league; see the response `season` field.
         schema:
           type: integer
+      - *id002
       - *id003
-      - *id004
       responses:
         '200':
           description: Successful response.
@@ -7930,7 +8664,7 @@ paths:
       summary: 'Core v2: seasons/teams'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: season
         in: path
         required: true
@@ -8010,7 +8744,7 @@ paths:
       summary: 'Core v2: seasons/teams/athletes'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: season
         in: path
         required: true
@@ -8023,8 +8757,8 @@ paths:
         description: teamId path segment.
         schema:
           type: string
+      - *id002
       - *id003
-      - *id004
       responses:
         '200':
           description: Successful response.
@@ -8063,7 +8797,7 @@ paths:
       summary: 'Core v2: seasons/teams/awards'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: season
         in: path
         required: true
@@ -8076,8 +8810,8 @@ paths:
         description: teamId path segment.
         schema:
           type: string
+      - *id002
       - *id003
-      - *id004
       responses:
         '200':
           description: Successful response.
@@ -8116,7 +8850,7 @@ paths:
       summary: 'Core v2: seasons/teams/coaches'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: season
         in: path
         required: true
@@ -8129,8 +8863,8 @@ paths:
         description: teamId path segment.
         schema:
           type: string
+      - *id002
       - *id003
-      - *id004
       responses:
         '200':
           description: Successful response.
@@ -8169,7 +8903,7 @@ paths:
       summary: 'Core v2: seasons/teams/depthcharts'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: season
         in: path
         required: true
@@ -8182,8 +8916,8 @@ paths:
         description: teamId path segment.
         schema:
           type: string
+      - *id002
       - *id003
-      - *id004
       responses:
         '200':
           description: Successful response.
@@ -8369,7 +9103,7 @@ paths:
       summary: 'Core v2: seasons/teams/events'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: season
         in: path
         required: true
@@ -8382,8 +9116,8 @@ paths:
         description: teamId path segment.
         schema:
           type: string
+      - *id002
       - *id003
-      - *id004
       responses:
         '200':
           description: Successful response.
@@ -8422,15 +9156,15 @@ paths:
       summary: 'Core v2: seasons/types'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: season
         in: path
         required: true
         description: Season year (4-digit). Meaning varies by league; see the response `season` field.
         schema:
           type: integer
+      - *id002
       - *id003
-      - *id004
       responses:
         '200':
           description: Successful response.
@@ -8481,7 +9215,7 @@ paths:
       summary: 'Core v2: seasons/types'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: season
         in: path
         required: true
@@ -8534,7 +9268,7 @@ paths:
       summary: 'Core v2: seasons/types/athletes/statistics'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: season
         in: path
         required: true
@@ -8636,7 +9370,7 @@ paths:
       summary: 'Core v2: seasons/types/athletes/statistics'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: season
         in: path
         required: true
@@ -8759,7 +9493,7 @@ paths:
       summary: 'Core v2: seasons/types/coaches/record'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: season
         in: path
         required: true
@@ -8833,7 +9567,7 @@ paths:
       summary: 'Core v2: seasons/types/groups'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: season
         in: path
         required: true
@@ -8846,8 +9580,8 @@ paths:
         description: 'Season type: 1=pre, 2=regular, 3=post, 4=off/all-star.'
         schema:
           type: integer
+      - *id002
       - *id003
-      - *id004
       responses:
         '200':
           description: Successful response.
@@ -8898,7 +9632,7 @@ paths:
       summary: 'Core v2: seasons/types/groups'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: season
         in: path
         required: true
@@ -8975,7 +9709,7 @@ paths:
       summary: 'Core v2: seasons/types/groups/children'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: season
         in: path
         required: true
@@ -8994,8 +9728,8 @@ paths:
         description: group path segment.
         schema:
           type: string
+      - *id002
       - *id003
-      - *id004
       responses:
         '200':
           description: Successful response.
@@ -9034,7 +9768,7 @@ paths:
       summary: 'Core v2: seasons/types/groups/standings'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: season
         in: path
         required: true
@@ -9053,8 +9787,8 @@ paths:
         description: group path segment.
         schema:
           type: string
+      - *id002
       - *id003
-      - *id004
       responses:
         '200':
           description: Successful response.
@@ -9127,7 +9861,7 @@ paths:
       summary: 'Core v2: seasons/types/groups/standings'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: season
         in: path
         required: true
@@ -9262,7 +9996,7 @@ paths:
       summary: 'Core v2: seasons/types/groups/teams'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: season
         in: path
         required: true
@@ -9281,8 +10015,8 @@ paths:
         description: group path segment.
         schema:
           type: string
+      - *id002
       - *id003
-      - *id004
       responses:
         '200':
           description: Successful response.
@@ -9321,7 +10055,7 @@ paths:
       summary: 'Core v2: seasons/types/groups/teams/records'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: season
         in: path
         required: true
@@ -9421,7 +10155,7 @@ paths:
       summary: 'Core v2: seasons/types/leaders'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: season
         in: path
         required: true
@@ -9504,13 +10238,197 @@ paths:
         statuses:
           '200': 83
         n_fetches: 83
+  /v2/sports/{sport}/leagues/{league}/seasons/{season}/types/{type}/standings:
+    get:
+      operationId: getCoreV2_seasons_season_types_type_standings
+      summary: 'Core v2: seasons/types/standings'
+      parameters:
+      - *id001
+      - *id004
+      - name: season
+        in: path
+        required: true
+        description: Season year (4-digit). Meaning varies by league; see the response `season` field.
+        schema:
+          type: integer
+      - name: type
+        in: path
+        required: true
+        description: 'Season type: 1=pre, 2=regular, 3=post, 4=off/all-star.'
+        schema:
+          type: integer
+      - *id002
+      - *id003
+      responses:
+        '200':
+          description: Successful response.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  count:
+                    type: integer
+                  pageIndex:
+                    type: integer
+                  pageSize:
+                    type: integer
+                  pageCount:
+                    type: integer
+                  items:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        $ref:
+                          type: string
+                        id:
+                          type: string
+                        name:
+                          type: string
+                        displayName:
+                          type: string
+                        links:
+                          type: array
+                          items:
+                            type: object
+                            properties:
+                              language:
+                                type: string
+                              rel:
+                                type: array
+                                items:
+                                  type: string
+                              href:
+                                type: string
+                              text:
+                                type: string
+                              shortText:
+                                type: string
+                              isExternal:
+                                type: boolean
+                              isPremium:
+                                type: boolean
+  /v2/sports/{sport}/leagues/{league}/seasons/{season}/types/{type}/standings/{standingId}:
+    get:
+      operationId: getCoreV2_seasons_season_types_type_standings_standingId
+      summary: 'Core v2: seasons/types/standings'
+      parameters:
+      - *id001
+      - *id004
+      - name: season
+        in: path
+        required: true
+        description: Season year (4-digit). Meaning varies by league; see the response `season` field.
+        schema:
+          type: integer
+      - name: type
+        in: path
+        required: true
+        description: 'Season type: 1=pre, 2=regular, 3=post, 4=off/all-star.'
+        schema:
+          type: integer
+      - name: standingId
+        in: path
+        required: true
+        description: standingId path segment.
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Successful response.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  $ref:
+                    type: string
+                  id:
+                    type: string
+                  name:
+                    type: string
+                  displayName:
+                    type: string
+                  standings:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        records:
+                          type: array
+                          items:
+                            type: object
+                            properties:
+                              $ref:
+                                type: string
+                              id:
+                                type: string
+                              name:
+                                type: string
+                              abbreviation:
+                                type: string
+                              displayName:
+                                type: string
+                              shortDisplayName:
+                                type: string
+                              description:
+                                type: string
+                              type:
+                                type: string
+                              stats:
+                                type: array
+                                items:
+                                  type: object
+                                  properties:
+                                    name:
+                                      type: string
+                                    displayName:
+                                      type: string
+                                    shortDisplayName:
+                                      type: string
+                                    description:
+                                      type: string
+                                    abbreviation:
+                                      type: string
+                                    type:
+                                      type: string
+                                    value:
+                                      type: number
+                                    displayValue:
+                                      type: string
+                              season:
+                                $ref: '#/components/schemas/Reference'
+                        athlete:
+                          $ref: '#/components/schemas/Reference'
+                  links:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        language:
+                          type: string
+                        rel:
+                          type: array
+                          items:
+                            type: string
+                        href:
+                          type: string
+                        text:
+                          type: string
+                        shortText:
+                          type: string
+                        isExternal:
+                          type: boolean
+                        isPremium:
+                          type: boolean
   /v2/sports/{sport}/leagues/{league}/seasons/{season}/types/{type}/teams/{teamId}/athletes/{athleteId}/statistics:
     get:
       operationId: getCoreV2_seasons_season_types_type_teams_teamId_athletes_athleteId_statistics
       summary: 'Core v2: seasons/types/teams/athletes/statistics'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: season
         in: path
         required: true
@@ -9625,7 +10543,7 @@ paths:
       summary: 'Core v2: seasons/types/teams/athletes/statistics'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: season
         in: path
         required: true
@@ -9739,7 +10657,7 @@ paths:
       summary: 'Core v2: seasons/types/teams/leaders'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: season
         in: path
         required: true
@@ -9826,7 +10744,7 @@ paths:
       summary: 'Core v2: seasons/types/teams/odds-records'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: season
         in: path
         required: true
@@ -9845,8 +10763,8 @@ paths:
         description: teamId path segment.
         schema:
           type: string
+      - *id002
       - *id003
-      - *id004
       responses:
         '200':
           description: Successful response.
@@ -9906,7 +10824,7 @@ paths:
       summary: 'Core v2: seasons/types/teams/record'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: season
         in: path
         required: true
@@ -9925,8 +10843,8 @@ paths:
         description: teamId path segment.
         schema:
           type: string
+      - *id002
       - *id003
-      - *id004
       responses:
         '200':
           description: Successful response.
@@ -10009,7 +10927,7 @@ paths:
       summary: 'Core v2: seasons/types/teams/records'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: season
         in: path
         required: true
@@ -10102,7 +11020,7 @@ paths:
       summary: 'Core v2: seasons/types/teams/statistics'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: season
         in: path
         required: true
@@ -10208,7 +11126,7 @@ paths:
       summary: 'Core v2: seasons/types/teams/statistics'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: season
         in: path
         required: true
@@ -10319,7 +11237,7 @@ paths:
       summary: 'Core v2: seasons/types/weeks'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: season
         in: path
         required: true
@@ -10332,8 +11250,8 @@ paths:
         description: 'Season type: 1=pre, 2=regular, 3=post, 4=off/all-star.'
         schema:
           type: integer
+      - *id002
       - *id003
-      - *id004
       responses:
         '200':
           description: Successful response.
@@ -10384,7 +11302,7 @@ paths:
       summary: 'Core v2: seasons/types/weeks'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: season
         in: path
         required: true
@@ -10444,7 +11362,7 @@ paths:
       summary: 'Core v2: seasons/types/weeks/events'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: season
         in: path
         required: true
@@ -10463,8 +11381,8 @@ paths:
         description: week path segment.
         schema:
           type: string
+      - *id002
       - *id003
-      - *id004
       responses:
         '200':
           description: Successful response.
@@ -10517,7 +11435,7 @@ paths:
       summary: 'Core v2: seasons/types/weeks/rankings'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: season
         in: path
         required: true
@@ -10536,8 +11454,8 @@ paths:
         description: week path segment.
         schema:
           type: string
+      - *id002
       - *id003
-      - *id004
       responses:
         '200':
           description: Successful response.
@@ -10579,7 +11497,7 @@ paths:
       summary: 'Core v2: seasons/types/weeks/rankings'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: season
         in: path
         required: true
@@ -10894,7 +11812,7 @@ paths:
       summary: 'Core v2: standings'
       parameters:
       - *id001
-      - *id002
+      - *id004
       responses:
         '200':
           description: Successful response.
@@ -10922,9 +11840,9 @@ paths:
       summary: 'Core v2: teams'
       parameters:
       - *id001
+      - *id004
       - *id002
       - *id003
-      - *id004
       responses:
         '200':
           description: Successful response.
@@ -10965,7 +11883,7 @@ paths:
       summary: 'Core v2: teams'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: teamId
         in: path
         required: true
@@ -11069,15 +11987,15 @@ paths:
       summary: 'Core v2: teams/injuries'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: teamId
         in: path
         required: true
         description: teamId path segment.
         schema:
           type: string
+      - *id002
       - *id003
-      - *id004
       responses:
         '200':
           description: Successful response.
@@ -11115,9 +12033,9 @@ paths:
       summary: 'Core v2: tournaments'
       parameters:
       - *id001
+      - *id004
       - *id002
       - *id003
-      - *id004
       responses:
         '200':
           description: Successful response.
@@ -11159,7 +12077,7 @@ paths:
       summary: 'Core v2: tournaments'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: tournamentId
         in: path
         required: true
@@ -11198,15 +12116,15 @@ paths:
       summary: 'Core v2: tournaments/seasons'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: tournamentId
         in: path
         required: true
         description: tournamentId path segment.
         schema:
           type: string
+      - *id002
       - *id003
-      - *id004
       responses:
         '200':
           description: Successful response.
@@ -11243,7 +12161,7 @@ paths:
       summary: 'Core v2: tournaments/seasons'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: tournamentId
         in: path
         required: true
@@ -11319,7 +12237,7 @@ paths:
       summary: 'Core v2: tournaments/seasons/bracketology'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: tournamentId
         in: path
         required: true
@@ -11332,8 +12250,8 @@ paths:
         description: Season year (4-digit). Meaning varies by league; see the response `season` field.
         schema:
           type: integer
+      - *id002
       - *id003
-      - *id004
       responses:
         '200':
           description: Successful response.
@@ -11390,7 +12308,7 @@ paths:
       summary: 'Core v2: tournaments/seasons/bracketology'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: tournamentId
         in: path
         required: true
@@ -11479,9 +12397,9 @@ paths:
       summary: 'Core v2: venues'
       parameters:
       - *id001
+      - *id004
       - *id002
       - *id003
-      - *id004
       responses:
         '200':
           description: Successful response.
@@ -11522,7 +12440,7 @@ paths:
       summary: 'Core v2: venues'
       parameters:
       - *id001
-      - *id002
+      - *id004
       - name: venueId
         in: path
         required: true

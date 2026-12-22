@@ -17,10 +17,10 @@ tags:
 - name: web-v3
   description: site.web.api.espn.com /apis/common/v3 athlete endpoints + search
 paths:
-  /apis/common/v3/sports/{sport}/{league}/athletes/{athleteId}/overview:
+  /apis/common/v3/sports/{sport}/{league}/athletes/{athleteId}:
     get:
-      operationId: get_web_v3_apis_common_v3_sports_sport_league_athletes_athleteId_overview
-      summary: Athlete overview (stats snapshot + next game + news + rotowire)
+      operationId: get_web_v3_apis_common_v3_sports_sport_league_athletes_athleteId
+      summary: Athlete profile; for MMA also the full fight history (events, keyed eventsMap)
       parameters:
       - &id001
         name: sport
@@ -57,16 +57,30 @@ paths:
           type: string
           enum:
           - '164205'
+          - '17567'
           - '180659'
+          - '2009'
+          - '236461'
           - '242041'
           - '244293'
           - '267979'
           - '268565'
+          - '270555'
           - '270557'
           - '270559'
+          - '270563'
           - '271937'
+          - '272073'
+          - '282'
+          - '283'
           - '289234'
+          - '289237'
           - '289262'
+          - '289271'
+          - '289272'
+          - '289274'
+          - '289277'
+          - '289279'
           - '3'
           - '8039'
           - '8040'
@@ -76,9 +90,25 @@ paths:
           - '8050'
           - '8052'
           - '8053'
+          - absolute
+          - affliction
           - afl
           - atp
+          - bang-fighting
+          - banni-fight
+          - banzay
+          - barracao
+          - battlezone
           - bellator
+          - benevides
+          - big-fight
+          - blackout
+          - bosnia
+          - boxe
+          - brazilian-freestyle
+          - bslf
+          - bslm
+          - budo
           - cage-warriors
           - campeones.cup
           - caribbean-series
@@ -89,6 +119,7 @@ paths:
           - college-softball
           - concacaf.leagues.cup
           - dominican-winter-league
+          - dream
           - eng.1
           - eng.fa
           - eng.league_cup
@@ -102,20 +133,27 @@ paths:
           - fifa.w.champions_cup
           - fifa.world
           - fifa.wwc
+          - fivb
+          - fivbwl
+          - fng
           - fra.1
           - ger.1
           - ger.dfb_pokal
           - hockey-world-cup
           - ifc
+          - ifl
           - irl
           - ita.1
           - ita.coppa_italia
+          - k1
           - ksw
           - lfa
+          - lfc
           - liv
           - llb
           - lls
           - lpga
+          - m1
           - mens-college-basketball
           - mens-college-hockey
           - mens-college-lacrosse
@@ -125,7 +163,9 @@ paths:
           - mens-olympics-golf
           - mex.1
           - mexican-winter-league
+          - mfc
           - mlb
+          - mvp
           - nascar-premier
           - nascar-secondary
           - nascar-truck
@@ -142,22 +182,42 @@ paths:
           - nhl
           - nll
           - ntw
+          - ofc
           - olympics-baseball
           - olympics-mens-ice-hockey
           - olympics-womens-ice-hockey
+          - other
+          - pancrase
+          - pfl
           - pga
           - pll
+          - pride
+          - proelite
           - puerto-rican-winter-league
+          - rfa
+          - rizin
+          - roc
+          - sfl
+          - shark-fights
+          - shooto-brazil
+          - shooto-japan
+          - shoxc
+          - strikeforce
+          - tfc
           - tgl
+          - tpf
           - uefa.champions
           - uefa.europa
           - uefa.europa.conf
           - uefa.wchampions
+          - ufc
           - ufl
           - usa.1
           - usa.nwsl
           - usa.nwsl.cup
           - venezuelan-winter-league
+          - vfc
+          - wec
           - wnba
           - womens-college-basketball
           - womens-college-field-hockey
@@ -170,6 +230,7 @@ paths:
           - world-baseball-classic
           - wta
           - wtgl
+          - xfc
           - xfl
         x-espn-slugs:
           basketball:
@@ -261,11 +322,54 @@ paths:
           - atp
           - wta
           mma:
+          - absolute
+          - affliction
+          - bang-fighting
+          - banni-fight
+          - banzay
+          - barracao
+          - battlezone
           - bellator
+          - benevides
+          - big-fight
+          - blackout
+          - bosnia
+          - boxe
+          - brazilian-freestyle
+          - budo
           - cage-warriors
+          - dream
+          - fng
           - ifc
+          - ifl
+          - k1
           - ksw
           - lfa
+          - lfc
+          - m1
+          - mfc
+          - mvp
+          - ofc
+          - other
+          - pancrase
+          - pfl
+          - pride
+          - proelite
+          - rfa
+          - rizin
+          - roc
+          - sfl
+          - shark-fights
+          - shooto-brazil
+          - shooto-japan
+          - shoxc
+          - strikeforce
+          - tfc
+          - tpf
+          - ufc
+          - vfc
+          - wec
+          - xfc
           lacrosse:
           - mens-college-lacrosse
           - nll
@@ -273,16 +377,30 @@ paths:
           - womens-college-lacrosse
           rugby:
           - '164205'
+          - '17567'
           - '180659'
+          - '2009'
+          - '236461'
           - '242041'
           - '244293'
           - '267979'
           - '268565'
+          - '270555'
           - '270557'
           - '270559'
+          - '270563'
           - '271937'
+          - '272073'
+          - '282'
+          - '283'
           - '289234'
+          - '289237'
           - '289262'
+          - '289271'
+          - '289272'
+          - '289274'
+          - '289277'
+          - '289279'
           rugby-league:
           - '3'
           australian-football:
@@ -297,6 +415,10 @@ paths:
           - '8052'
           - '8053'
           volleyball:
+          - bslf
+          - bslm
+          - fivb
+          - fivbwl
           - mens-college-volleyball
           - womens-college-volleyball
           field-hockey:
@@ -304,6 +426,762 @@ paths:
           water-polo:
           - mens-college-water-polo
           - womens-college-water-polo
+      - name: athleteId
+        in: path
+        required: true
+        schema:
+          type: string
+        description: athleteId path parameter.
+      responses:
+        '200':
+          description: Successful response.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  athlete:
+                    type: object
+                    properties:
+                      id:
+                        type: string
+                      uid:
+                        type: string
+                      guid:
+                        type: string
+                      firstName:
+                        type: string
+                      lastName:
+                        type: string
+                      displayName:
+                        type: string
+                      fullName:
+                        type: string
+                      links:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            language:
+                              type: string
+                            rel:
+                              type: array
+                              items:
+                                type: string
+                            href:
+                              type: string
+                            text:
+                              type: string
+                            shortText:
+                              type: string
+                            isExternal:
+                              type: boolean
+                            isPremium:
+                              type: boolean
+                      headshot:
+                        type: object
+                        properties:
+                          href:
+                            type: string
+                          alt:
+                            type: string
+                      active:
+                        type: boolean
+                      status:
+                        type: object
+                        properties:
+                          id:
+                            type: string
+                          name:
+                            type: string
+                          type:
+                            type: string
+                          abbreviation:
+                            type: string
+                      statsSummary:
+                        type: object
+                        properties:
+                          displayName:
+                            type: string
+                          statistics:
+                            type: array
+                            items:
+                              type: object
+                              properties:
+                                name:
+                                  type: string
+                                type:
+                                  type: string
+                                displayName:
+                                  type: string
+                                shortDisplayName:
+                                  type: string
+                                description:
+                                  type: string
+                                abbreviation:
+                                  type: string
+                                value:
+                                  type: number
+                                displayValue:
+                                  type: string
+                      displayHeight:
+                        type: string
+                      displayWeight:
+                        type: string
+                      displayDOB:
+                        type: string
+                      age:
+                        type: integer
+                      gender:
+                        type: string
+                      association:
+                        type: object
+                        properties:
+                          id:
+                            type: string
+                          name:
+                            type: string
+                      citizenship:
+                        type: string
+                      citizenshipCountry:
+                        type: object
+                        properties:
+                          alternateId:
+                            type: string
+                          abbreviation:
+                            type: string
+                          color:
+                            type: string
+                          alternateColor:
+                            type: string
+                      flag:
+                        type: object
+                        properties:
+                          href:
+                            type: string
+                          alt:
+                            type: string
+                          rel:
+                            type: array
+                            items:
+                              type: string
+                      weightClass:
+                        type: object
+                        properties:
+                          id:
+                            type: string
+                          text:
+                            type: string
+                          shortName:
+                            type: string
+                          slug:
+                            type: string
+                      displayReach:
+                        type: string
+                      stance:
+                        type: object
+                        properties:
+                          id:
+                            type: string
+                          text:
+                            type: string
+                  season:
+                    type: object
+                    properties:
+                      year:
+                        type: integer
+                      startDate:
+                        type: string
+                      endDate:
+                        type: string
+                      type:
+                        type: object
+                        properties:
+                          id:
+                            type: string
+                          type:
+                            type: integer
+                          name:
+                            type: string
+                          abbreviation:
+                            type: string
+                          slug:
+                            type: string
+                          startDate:
+                            type: string
+                          endDate:
+                            type: string
+                          hasGroups:
+                            type: boolean
+                          hasStandings:
+                            type: boolean
+                          hasLegs:
+                            type: boolean
+                          year:
+                            type: integer
+                      types:
+                        type: object
+                        properties:
+                          count:
+                            type: integer
+                          pageIndex:
+                            type: integer
+                          pageSize:
+                            type: integer
+                          pageCount:
+                            type: integer
+                          items:
+                            type: array
+                            items:
+                              type: object
+                              properties:
+                                id:
+                                  type: string
+                                type:
+                                  type: integer
+                                name:
+                                  type: string
+                                abbreviation:
+                                  type: string
+                                slug:
+                                  type: string
+                                startDate:
+                                  type: string
+                                endDate:
+                                  type: string
+                                hasGroups:
+                                  type: boolean
+                                hasStandings:
+                                  type: boolean
+                                hasLegs:
+                                  type: boolean
+                                year:
+                                  type: integer
+                      displayName:
+                        type: string
+                  playerSwitcher:
+                    type: object
+                    properties:
+                      athletes:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            id:
+                              type: string
+                            uid:
+                              type: string
+                            lastName:
+                              type: string
+                            displayName:
+                              type: string
+                            links:
+                              type: array
+                              items:
+                                type: object
+                                properties:
+                                  language:
+                                    type: string
+                                  rel:
+                                    type: array
+                                    items:
+                                      type: string
+                                  href:
+                                    type: string
+                                  text:
+                                    type: string
+                                  shortText:
+                                    type: string
+                                  isExternal:
+                                    type: boolean
+                                  isPremium:
+                                    type: boolean
+                            headshot:
+                              type: object
+                              properties:
+                                href:
+                                  type: string
+                                alt:
+                                  type: string
+                            weightClass:
+                              type: object
+                              properties:
+                                id:
+                                  type: string
+                                text:
+                                  type: string
+                                shortName:
+                                  type: string
+                                slug:
+                                  type: string
+                      filters:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            displayName:
+                              type: string
+                            name:
+                              type: string
+                            value:
+                              type: string
+                            options:
+                              type: array
+                              items:
+                                type: object
+                                properties:
+                                  value:
+                                    type: string
+                                  displayValue:
+                                    type: string
+                                  shortDisplayName:
+                                    type: string
+                  quicklinks:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        text:
+                          type: string
+                        title:
+                          type: string
+                        items:
+                          type: array
+                          items:
+                            type: object
+                            properties:
+                              title:
+                                type: string
+                              links:
+                                type: array
+                                items:
+                                  type: object
+                                  properties:
+                                    href:
+                                      type: string
+                                    text:
+                                      type: string
+                                    shortText:
+                                      type: string
+                                    isExternal:
+                                      type: boolean
+                                    isPremium:
+                                      type: boolean
+                                    attributes:
+                                      type: object
+                                      properties:
+                                        icon:
+                                          type: string
+                  links:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        language:
+                          type: string
+                        rel:
+                          type: array
+                          items:
+                            type: string
+                        href:
+                          type: string
+                        text:
+                          type: string
+                        shortText:
+                          type: string
+                        isExternal:
+                          type: boolean
+                        isPremium:
+                          type: boolean
+                  videos:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        source:
+                          type: string
+                        id:
+                          type: integer
+                        headline:
+                          type: string
+                        title:
+                          type: string
+                        caption:
+                          type: string
+                        description:
+                          type: string
+                        premium:
+                          type: boolean
+                        ad:
+                          type: object
+                          properties:
+                            sport:
+                              type: string
+                            bundle:
+                              type: string
+                        tracking:
+                          type: object
+                          properties:
+                            sportName:
+                              type: string
+                            leagueName:
+                              type: string
+                            coverageType:
+                              type: string
+                            trackingName:
+                              type: string
+                            trackingId:
+                              type: string
+                        cerebroId:
+                          type: string
+                        lastModified:
+                          type: string
+                        originalPublishDate:
+                          type: string
+                        timeRestrictions:
+                          type: object
+                          properties:
+                            embargoDate:
+                              type: string
+                            expirationDate:
+                              type: string
+                        deviceRestrictions:
+                          type: object
+                          properties:
+                            type:
+                              type: string
+                            devices:
+                              type: array
+                              items:
+                                type: string
+                        geoRestrictions:
+                          type: object
+                          properties:
+                            type:
+                              type: string
+                            countries:
+                              type: array
+                              items:
+                                type: string
+                        syndicatable:
+                          type: boolean
+                        duration:
+                          type: integer
+                        categories:
+                          type: array
+                          items:
+                            type: object
+                            properties:
+                              id:
+                                type: integer
+                              uid:
+                                type: string
+                              description:
+                                type: string
+                              type:
+                                type: string
+                              sportId:
+                                type: integer
+                              leagueId:
+                                type: integer
+                              league:
+                                type: object
+                                properties:
+                                  id:
+                                    type: integer
+                                  abbreviation:
+                                    type: string
+                                  links:
+                                    type: object
+                                    properties:
+                                      web:
+                                        type: object
+                                        properties: {}
+                                      mobile:
+                                        type: object
+                                        properties: {}
+                              athleteId:
+                                type: integer
+                              athlete:
+                                type: object
+                                properties:
+                                  id:
+                                    type: integer
+                                  links:
+                                    type: object
+                                    properties:
+                                      web:
+                                        type: object
+                                        properties:
+                                          athletes:
+                                            type: object
+                                            properties:
+                                              href:
+                                                type: string
+                                      mobile:
+                                        type: object
+                                        properties:
+                                          athletes:
+                                            type: object
+                                            properties:
+                                              href:
+                                                type: string
+                        posterImages:
+                          type: object
+                          properties:
+                            square:
+                              type: object
+                              properties:
+                                href:
+                                  type: string
+                            default:
+                              type: object
+                              properties:
+                                href:
+                                  type: string
+                                width:
+                                  type: integer
+                                height:
+                                  type: integer
+                            firstFrame:
+                              type: object
+                              properties:
+                                href:
+                                  type: string
+                            wide:
+                              type: object
+                              properties:
+                                href:
+                                  type: string
+                            vertical:
+                              type: object
+                              properties:
+                                href:
+                                  type: string
+                            full:
+                              type: object
+                              properties:
+                                href:
+                                  type: string
+                            verticalFirstFrame:
+                              type: object
+                              properties:
+                                href:
+                                  type: string
+                        images:
+                          type: array
+                          items:
+                            type: object
+                            properties:
+                              width:
+                                type: integer
+                              height:
+                                type: integer
+                              url:
+                                type: string
+                              name:
+                                type: string
+                        thumbnail:
+                          type: string
+                        links:
+                          type: object
+                          properties:
+                            sportscenter:
+                              type: object
+                              properties:
+                                href:
+                                  type: string
+                            web:
+                              type: object
+                              properties:
+                                href:
+                                  type: string
+                                self:
+                                  type: object
+                                  properties:
+                                    href:
+                                      type: string
+                            mobile:
+                              type: object
+                              properties:
+                                href:
+                                  type: string
+                                alert:
+                                  type: object
+                                  properties:
+                                    href:
+                                      type: string
+                                progressiveDownload:
+                                  type: object
+                                  properties:
+                                    href:
+                                      type: string
+                                source:
+                                  type: object
+                                  properties:
+                                    href:
+                                      type: string
+                                streaming:
+                                  type: object
+                                  properties:
+                                    href:
+                                      type: string
+                            api:
+                              type: object
+                              properties:
+                                artwork:
+                                  type: object
+                                  properties:
+                                    href:
+                                      type: string
+                                self:
+                                  type: object
+                                  properties:
+                                    href:
+                                      type: string
+                            source:
+                              type: object
+                              properties:
+                                href:
+                                  type: string
+                                flash:
+                                  type: object
+                                  properties:
+                                    href:
+                                      type: string
+                                full:
+                                  type: object
+                                  properties:
+                                    href:
+                                      type: string
+                                hds:
+                                  type: object
+                                  properties:
+                                    href:
+                                      type: string
+                                mezzanine:
+                                  type: object
+                                  properties:
+                                    href:
+                                      type: string
+                                HD:
+                                  type: object
+                                  properties:
+                                    href:
+                                      type: string
+                                HLS:
+                                  type: object
+                                  properties:
+                                    href:
+                                      type: string
+                                    HD:
+                                      type: object
+                                      properties:
+                                        href:
+                                          type: string
+                  events:
+                    type: array
+                    items:
+                      type: string
+                  eventsMap:
+                    type: object
+                    additionalProperties:
+                      type: object
+                      properties:
+                        id:
+                          type: string
+                        uid:
+                          type: string
+                        name:
+                          type: string
+                        shortName:
+                          type: string
+                        links:
+                          type: array
+                          items:
+                            type: object
+                            properties:
+                              language:
+                                type: string
+                              rel:
+                                type: array
+                                items:
+                                  type: string
+                              href:
+                                type: string
+                              text:
+                                type: string
+                              shortText:
+                                type: string
+                              isExternal:
+                                type: boolean
+                              isPremium:
+                                type: boolean
+                        gameDate:
+                          type: string
+                        gameResult:
+                          type: string
+                        opponent:
+                          type: object
+                          properties:
+                            id:
+                              type: string
+                            uid:
+                              type: string
+                            displayName:
+                              type: string
+                            fullName:
+                              type: string
+                            lastName:
+                              type: string
+                            shortName:
+                              type: string
+                            links:
+                              type: array
+                              items:
+                                type: object
+                                properties:
+                                  language:
+                                    type: string
+                                  rel:
+                                    type: array
+                                    items:
+                                      type: string
+                                  href:
+                                    type: string
+                                  text:
+                                    type: string
+                                  shortText:
+                                    type: string
+                                  isExternal:
+                                    type: boolean
+                                  isPremium:
+                                    type: boolean
+                        status:
+                          type: object
+                          properties:
+                            displayClock:
+                              type: string
+                            period:
+                              type: integer
+                            result:
+                              type: object
+                              properties:
+                                name:
+                                  type: string
+                                displayName:
+                                  type: string
+                                shortDisplayName:
+                                  type: string
+                        titleFight:
+                          type: boolean
+  /apis/common/v3/sports/{sport}/{league}/athletes/{athleteId}/overview:
+    get:
+      operationId: get_web_v3_apis_common_v3_sports_sport_league_athletes_athleteId_overview
+      summary: Athlete overview (stats snapshot + next game + news + rotowire)
+      parameters:
+      - *id001
+      - *id002
       - name: athleteId
         in: path
         required: true

@@ -1,0 +1,326 @@
+components:
+  schemas:
+    BeachMatches:
+      properties:
+        responses:
+          items:
+            properties:
+              data:
+                items:
+                  properties:
+                    court:
+                      type: string
+                    localDate:
+                      type: string
+                    localTime:
+                      type: string
+                    matchPointsA:
+                      type: integer
+                    matchPointsB:
+                      type: integer
+                    'no':
+                      type: integer
+                    noInTournament:
+                      type: integer
+                    noTournament:
+                      type: integer
+                    pointsTeamASet1:
+                      type: integer
+                    pointsTeamASet2:
+                      type: integer
+                    pointsTeamASet3:
+                      type:
+                      - integer
+                      - 'null'
+                    pointsTeamBSet1:
+                      type: integer
+                    pointsTeamBSet2:
+                      type: integer
+                    pointsTeamBSet3:
+                      type:
+                      - integer
+                      - 'null'
+                    roundName:
+                      type: string
+                    status:
+                      type: integer
+                    teamAName:
+                      type: string
+                    teamBName:
+                      type: string
+                  type: object
+                type: array
+              nbItems:
+                type: integer
+              version:
+                type: integer
+            type: object
+          type: array
+      type: object
+    BeachTournaments:
+      properties:
+        responses:
+          items:
+            properties:
+              data:
+                items:
+                  properties:
+                    code:
+                      type: string
+                    countryCode:
+                      type: string
+                    endDateMainDraw:
+                      type: string
+                    gender:
+                      type: integer
+                    name:
+                      type: string
+                    'no':
+                      type: integer
+                    season:
+                      type: string
+                    startDateMainDraw:
+                      type: string
+                    type:
+                      type: integer
+                  type: object
+                type: array
+              nbItems:
+                type: integer
+              version:
+                type: integer
+            type: object
+          type: array
+      type: object
+    VolleyMatches:
+      properties:
+        responses:
+          items:
+            properties:
+              data:
+                items:
+                  properties:
+                    city:
+                      type: string
+                    dateLocal:
+                      type: string
+                    hall:
+                      type: string
+                    matchPointsA:
+                      type: integer
+                    matchPointsB:
+                      type: integer
+                    'no':
+                      type: integer
+                    noInTournament:
+                      type: integer
+                    noTournament:
+                      type: integer
+                    pointsTeamASet1:
+                      type: integer
+                    pointsTeamASet2:
+                      type: integer
+                    pointsTeamASet3:
+                      type: integer
+                    pointsTeamASet4:
+                      type:
+                      - integer
+                      - 'null'
+                    pointsTeamASet5:
+                      type:
+                      - integer
+                      - 'null'
+                    pointsTeamBSet1:
+                      type: integer
+                    pointsTeamBSet2:
+                      type: integer
+                    pointsTeamBSet3:
+                      type: integer
+                    pointsTeamBSet4:
+                      type:
+                      - integer
+                      - 'null'
+                    pointsTeamBSet5:
+                      type:
+                      - integer
+                      - 'null'
+                    status:
+                      type: integer
+                    teamACode:
+                      type: string
+                    teamAName:
+                      type: string
+                    teamBCode:
+                      type: string
+                    teamBName:
+                      type: string
+                    timeLocal:
+                      type: string
+                  type: object
+                type: array
+              nbItems:
+                type: integer
+              version:
+                type: integer
+            type: object
+          type: array
+      type: object
+    VolleyTournaments:
+      properties:
+        responses:
+          items:
+            properties:
+              data:
+                items:
+                  properties:
+                    endDate:
+                      type: string
+                    gender:
+                      type: integer
+                    name:
+                      type: string
+                    'no':
+                      type: integer
+                    season:
+                      type: string
+                    startDate:
+                      type: string
+                    type:
+                      type: integer
+                  type: object
+                type: array
+              nbItems:
+                type: integer
+              version:
+                type: integer
+            type: object
+          type: array
+      type: object
+info:
+  description: 'The federation''s own Volleyball Information System: international volleyball and beach
+    volleyball tournaments and matches with set scores. One POST route; the body is an XML request naming
+    the type, the fields wanted and a filter, and `Accept: application/json` returns JSON. No key for
+    public data. Shapes from the short excerpts in fivb/captures/. Not official or supported.'
+  title: FIVB VIS web service (www.fivb.org/vis2009)
+  version: '2026-12-22'
+openapi: 3.1.0
+paths:
+  /XmlRequest.asmx#BeachMatches:
+    post:
+      description: 'Beach volleyball matches of one tournament with set scores. sdv-py: `fivb_beach_matches`.'
+      operationId: BeachMatches
+      parameters: []
+      requestBody:
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              properties:
+                Request:
+                  description: The XML request.
+                  example: <Requests><Request Type="GetBeachMatchList" Fields="No NoInTournament NoTournament
+                    LocalDate LocalTime TeamAName TeamBName Court MatchPointsA MatchPointsB PointsTeamASet1
+                    PointsTeamBSet1 PointsTeamASet2 PointsTeamBSet2 PointsTeamASet3 PointsTeamBSet3 RoundName
+                    Status"><Filter NoTournament="8938"/></Request></Requests>
+                  type: string
+              required:
+              - Request
+              type: object
+        required: true
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BeachMatches'
+          description: OK
+      summary: Beach volleyball matches of one tournament with set scores.
+      x-rows: responses.data
+  /XmlRequest.asmx#BeachTournaments:
+    post:
+      description: 'Beach volleyball tournaments of a season. sdv-py: `fivb_beach_tournaments`.'
+      operationId: BeachTournaments
+      parameters: []
+      requestBody:
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              properties:
+                Request:
+                  description: The XML request.
+                  example: <Requests><Request Type="GetBeachTournamentList" Fields="No Code Name Season
+                    Gender StartDateMainDraw EndDateMainDraw CountryCode Type"><Filter Season="2026"/></Request></Requests>
+                  type: string
+              required:
+              - Request
+              type: object
+        required: true
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BeachTournaments'
+          description: OK
+      summary: Beach volleyball tournaments of a season.
+      x-rows: responses.data
+  /XmlRequest.asmx#VolleyMatches:
+    post:
+      description: 'Volleyball matches between two dates with set and point scores. sdv-py: `fivb_volleyball_matches`.'
+      operationId: VolleyMatches
+      parameters: []
+      requestBody:
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              properties:
+                Request:
+                  description: The XML request.
+                  example: <Requests><Request Type="GetVolleyMatchList" Fields="No NoInTournament NoTournament
+                    DateLocal TimeLocal City Hall TeamACode TeamBCode TeamAName TeamBName MatchPointsA
+                    MatchPointsB PointsTeamASet1 PointsTeamBSet1 PointsTeamASet2 PointsTeamBSet2 PointsTeamASet3
+                    PointsTeamBSet3 PointsTeamASet4 PointsTeamBSet4 PointsTeamASet5 PointsTeamBSet5 Status"><Filter
+                    FirstDate="2026-08-20" LastDate="2026-08-24"/></Request></Requests>
+                  type: string
+              required:
+              - Request
+              type: object
+        required: true
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VolleyMatches'
+          description: OK
+      summary: Volleyball matches between two dates with set and point scores.
+      x-rows: responses.data
+  /XmlRequest.asmx#VolleyTournaments:
+    post:
+      description: 'Volleyball tournaments of a season. sdv-py: `fivb_volleyball_tournaments`.'
+      operationId: VolleyTournaments
+      parameters: []
+      requestBody:
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              properties:
+                Request:
+                  description: The XML request.
+                  example: <Requests><Request Type="GetVolleyTournamentList" Fields="No Name Season Gender
+                    StartDate EndDate Type"><Filter Seasons="2026"/></Request></Requests>
+                  type: string
+              required:
+              - Request
+              type: object
+        required: true
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VolleyTournaments'
+          description: OK
+      summary: Volleyball tournaments of a season.
+      x-rows: responses.data
+servers:
+- url: https://www.fivb.org/vis2009

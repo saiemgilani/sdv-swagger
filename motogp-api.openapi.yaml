@@ -1,0 +1,1218 @@
+components:
+  schemas:
+    Categories:
+      items:
+        properties:
+          id:
+            type: string
+          legacy_id:
+            type: integer
+          name:
+            type: string
+        type: object
+      type: array
+    Classification:
+      properties:
+        classification:
+          items:
+            properties:
+              average_speed:
+                type: number
+              constructor:
+                properties:
+                  id:
+                    type: string
+                  legacy_id:
+                    type: integer
+                  name:
+                    type: string
+                type: object
+              gap:
+                properties:
+                  first:
+                    type: string
+                  lap:
+                    type: string
+                type: object
+              id:
+                type: string
+              points:
+                type: integer
+              position:
+                type:
+                - integer
+                - 'null'
+              rider:
+                properties:
+                  country:
+                    properties:
+                      iso:
+                        type: string
+                      name:
+                        type: string
+                      region_iso:
+                        type: string
+                    type: object
+                  full_name:
+                    type: string
+                  id:
+                    type: string
+                  legacy_id:
+                    type: integer
+                  number:
+                    type: integer
+                  riders_api_uuid:
+                    type: string
+                  riders_id:
+                    type: string
+                type: object
+              status:
+                type: string
+              team:
+                properties:
+                  id:
+                    type: string
+                  legacy_id:
+                    type: integer
+                  name:
+                    type: string
+                  season:
+                    properties:
+                      active:
+                        type: boolean
+                      current:
+                        type: boolean
+                      id:
+                        type: string
+                      year:
+                        type: integer
+                    type: object
+                type: object
+              time:
+                type: string
+              total_laps:
+                type: integer
+            type: object
+          type: array
+        file:
+          type: string
+        files:
+          x-observed: null in every capture
+        records:
+          items:
+            properties:
+              bestLap:
+                properties:
+                  number:
+                    type:
+                    - integer
+                    - 'null'
+                  time:
+                    type: string
+                type: object
+              isNewRecord:
+                type: boolean
+              rider:
+                properties:
+                  country:
+                    properties:
+                      iso:
+                        type: string
+                      name:
+                        type: string
+                      region_iso:
+                        type: string
+                    type: object
+                  full_name:
+                    type: string
+                  id:
+                    type: string
+                  legacy_id:
+                    type: integer
+                  riders_id:
+                    type: string
+                type: object
+              speed:
+                type: string
+              type:
+                type: string
+              year:
+                type:
+                - integer
+                - 'null'
+            type: object
+          type: array
+      type: object
+    Events:
+      items:
+        properties:
+          additional_name:
+            type: string
+          circuit:
+            properties:
+              events_id:
+                x-observed: null in every capture
+              id:
+                type: string
+              legacy_id:
+                type: integer
+              name:
+                type: string
+              nation:
+                type: string
+              place:
+                type: string
+            type: object
+          country:
+            properties:
+              iso:
+                type: string
+              name:
+                type: string
+              region_iso:
+                type: string
+            type: object
+          date_end:
+            type: string
+          date_start:
+            type: string
+          event_files:
+            properties:
+              circuit_information:
+                properties:
+                  menu_position:
+                    type: integer
+                  url:
+                    type: string
+                type: object
+              nations_statistics:
+                properties:
+                  menu_position:
+                    type: integer
+                  url:
+                    type: string
+                type: object
+              podiums:
+                properties:
+                  menu_position:
+                    type: integer
+                  url:
+                    type: string
+                type: object
+              pole_positions:
+                properties:
+                  menu_position:
+                    type: integer
+                  url:
+                    type: string
+                type: object
+              riders_all_time:
+                properties:
+                  menu_position:
+                    type: integer
+                  url:
+                    type: string
+                type: object
+            type: object
+          id:
+            type: string
+          legacy_id:
+            items:
+              properties:
+                categoryId:
+                  type: integer
+                eventId:
+                  type: integer
+              type: object
+            type: array
+          name:
+            type: string
+          season:
+            properties:
+              active:
+                type: boolean
+              current:
+                type: boolean
+              id:
+                type: string
+              year:
+                type: integer
+            type: object
+          short_name:
+            type: string
+          sponsored_name:
+            type: string
+          status:
+            type: string
+          test:
+            type: boolean
+          toad_api_uuid:
+            type: string
+        type: object
+      type: array
+    Grid:
+      items:
+        properties:
+          category:
+            properties:
+              id:
+                type: string
+              legacy_id:
+                type: integer
+              name:
+                type: string
+            type: object
+          event:
+            properties:
+              circuit:
+                properties:
+                  events_id:
+                    x-observed: null in every capture
+                  id:
+                    type: string
+                  legacy_id:
+                    type: integer
+                  name:
+                    type: string
+                  nation:
+                    type: string
+                  place:
+                    type: string
+                type: object
+              country:
+                properties:
+                  iso:
+                    type: string
+                  name:
+                    type: string
+                  region_iso:
+                    type: string
+                type: object
+              id:
+                type: string
+              name:
+                type: string
+              season:
+                type: string
+              short_name:
+                type: string
+              sponsored_name:
+                type: string
+              test:
+                type: boolean
+            type: object
+          qualifying_position:
+            type: integer
+          qualifying_time:
+            type: string
+          rider:
+            properties:
+              country:
+                properties:
+                  iso:
+                    type: string
+                  name:
+                    type: string
+                  region_iso:
+                    type: string
+                type: object
+              full_name:
+                type: string
+              id:
+                type: string
+              legacy_id:
+                type: integer
+              riders_api_uuid:
+                type: string
+              riders_id:
+                type: string
+            type: object
+          team_name:
+            type: string
+        type: object
+      type: array
+    LiveTimingLite:
+      properties:
+        event:
+          properties:
+            additional_name:
+              type: string
+            assets:
+              items:
+                properties:
+                  path:
+                    type: string
+                  type:
+                    type: string
+                type: object
+              type: array
+            circuit:
+              properties:
+                asset:
+                  type: string
+                country:
+                  type: string
+                iso_code:
+                  type: string
+                left_corners:
+                  type: string
+                length:
+                  properties:
+                    feet:
+                      type: number
+                    kiloMeters:
+                      type: number
+                    meters:
+                      type: integer
+                    miles:
+                      type: number
+                  type: object
+                longest_straight:
+                  properties:
+                    feet:
+                      type: number
+                    kiloMeters:
+                      type: number
+                    meters:
+                      type: integer
+                    miles:
+                      type: number
+                  type: object
+                name:
+                  type: string
+                region:
+                  type: string
+                right_corners:
+                  type: string
+                width:
+                  properties:
+                    feet:
+                      type: number
+                    kiloMeters:
+                      type: number
+                    meters:
+                      type: integer
+                    miles:
+                      type: number
+                  type: object
+              type: object
+            date_end:
+              type: string
+            date_start:
+              type: string
+            hashtag:
+              type: string
+            id:
+              type: string
+            kind:
+              type: string
+            name:
+              type: string
+            remain:
+              type: integer
+            season:
+              type: integer
+            shortname:
+              type: string
+            status:
+              type: string
+            time_zone:
+              type: string
+            type:
+              type: string
+            url:
+              type: string
+          type: object
+        head:
+          properties:
+            category:
+              type: string
+            championship_id:
+              type: string
+            circuit_id:
+              type: string
+            circuit_name:
+              type: string
+            date:
+              type: string
+            date_formated:
+              type: string
+            datet:
+              type: integer
+            datst:
+              type: integer
+            duration:
+              type: string
+            event_id:
+              type: string
+            event_shortname:
+              type: string
+            event_tv_name:
+              type: string
+            global_event_id:
+              type: string
+            gmt:
+              type: string
+            num_laps:
+              type: integer
+            remaining:
+              type: string
+            session_id:
+              type: string
+            session_name:
+              type: string
+            session_shortname:
+              type: string
+            session_status_id:
+              type: string
+            session_status_name:
+              type: string
+            session_type:
+              type: integer
+            trsid:
+              type: integer
+            url:
+              x-observed: null in every capture
+          type: object
+        rider:
+          additionalProperties:
+            properties:
+              bike_id:
+                type: integer
+              bike_name:
+                type: string
+              color:
+                type: string
+              gap_first:
+                type: string
+              gap_prev:
+                type: string
+              lap_time:
+                type: string
+              last_lap:
+                type: integer
+              last_lap_time:
+                type: string
+              num_lap:
+                type: integer
+              on_pit:
+                type: boolean
+              order:
+                type: integer
+              pos:
+                type: integer
+              rider_id:
+                type: integer
+              rider_name:
+                type: string
+              rider_nation:
+                type: string
+              rider_number:
+                type: string
+              rider_shortname:
+                type: string
+              rider_surname:
+                type: string
+              status_id:
+                type: string
+              status_name:
+                type: string
+              team_name:
+                type: string
+              text_color:
+                type: string
+              trac_status:
+                type: string
+            type: object
+          type: object
+      type: object
+    Riders:
+      items:
+        properties:
+          birth_city:
+            type: string
+          birth_country:
+            type: string
+          birth_date:
+            type: string
+          country:
+            properties:
+              flag:
+                type: string
+              iso:
+                type: string
+              name:
+                type: string
+            type: object
+          current_career_step:
+            properties:
+              category:
+                properties:
+                  id:
+                    type: string
+                  legacy_id:
+                    type: integer
+                  name:
+                    type: string
+                type: object
+              current:
+                type: boolean
+              id:
+                type: string
+              in_grid:
+                type: boolean
+              number:
+                type: integer
+              pictures:
+                properties:
+                  bike:
+                    properties:
+                      main:
+                        type:
+                        - string
+                        - 'null'
+                      secondary:
+                        x-observed: null in every capture
+                    type: object
+                  helmet:
+                    properties:
+                      main:
+                        type:
+                        - string
+                        - 'null'
+                      secondary:
+                        x-observed: null in every capture
+                    type: object
+                  number:
+                    type:
+                    - string
+                    - 'null'
+                  portrait:
+                    x-observed: null in every capture
+                  profile:
+                    properties:
+                      main:
+                        type:
+                        - string
+                        - 'null'
+                      secondary:
+                        x-observed: null in every capture
+                    type: object
+                type: object
+              season:
+                type: integer
+              short_nickname:
+                type: string
+              sponsored_team:
+                type: string
+              team:
+                properties:
+                  background_picture:
+                    type:
+                    - string
+                    - 'null'
+                  category:
+                    properties:
+                      id:
+                        type: string
+                      legacy_id:
+                        type: integer
+                      name:
+                        type: string
+                    type: object
+                  color:
+                    type: string
+                  constructor:
+                    properties:
+                      id:
+                        type: string
+                      legacy_id:
+                        type: integer
+                      name:
+                        type: string
+                    type: object
+                  id:
+                    type: string
+                  legacy_id:
+                    type: integer
+                  name:
+                    type: string
+                  picture:
+                    type:
+                    - string
+                    - 'null'
+                  text_color:
+                    type: string
+                  type:
+                    type: string
+                type: object
+              type:
+                type: string
+            type: object
+          famous_attributes:
+            properties:
+              famous:
+                x-observed: null in every capture
+              order:
+                x-observed: null in every capture
+              picture:
+                type: string
+            type: object
+          id:
+            type: string
+          legacy_id:
+            type: integer
+          name:
+            type: string
+          nickname:
+            type:
+            - string
+            - 'null'
+          published:
+            type: boolean
+          retired:
+            type: boolean
+          retired_year:
+            type:
+            - integer
+            - 'null'
+          start_year:
+            type: integer
+          surname:
+            type: string
+          years_old:
+            type: integer
+        type: object
+      type: array
+    Seasons:
+      items:
+        properties:
+          current:
+            type: boolean
+          id:
+            type: string
+          name:
+            x-observed: null in every capture
+          year:
+            type: integer
+        type: object
+      type: array
+    Sessions:
+      items:
+        properties:
+          category:
+            properties:
+              id:
+                type: string
+              legacy_id:
+                type: integer
+              name:
+                type: string
+            type: object
+          circuit:
+            type: string
+          condition:
+            properties:
+              air:
+                type: string
+              ground:
+                type: string
+              humidity:
+                type: string
+              track:
+                type: string
+              weather:
+                type: string
+            type: object
+          date:
+            type: string
+          event:
+            properties:
+              circuit:
+                properties:
+                  events_id:
+                    x-observed: null in every capture
+                  id:
+                    type: string
+                  legacy_id:
+                    type: integer
+                  name:
+                    type: string
+                  nation:
+                    type: string
+                  place:
+                    type: string
+                type: object
+              country:
+                properties:
+                  iso:
+                    type: string
+                  name:
+                    type: string
+                  region_iso:
+                    type: string
+                type: object
+              id:
+                type: string
+              name:
+                type: string
+              season:
+                type: string
+              short_name:
+                type: string
+              sponsored_name:
+                type: string
+              test:
+                type: boolean
+            type: object
+          id:
+            type: string
+          number:
+            type:
+            - integer
+            - 'null'
+          session_files:
+            properties:
+              analysis:
+                properties:
+                  menu_position:
+                    type: integer
+                  url:
+                    type: string
+                type: object
+              analysis_by_lap:
+                properties:
+                  menu_position:
+                    type: integer
+                  url:
+                    type: string
+                type: object
+              average_speed:
+                properties:
+                  menu_position:
+                    type: integer
+                  url:
+                    type: string
+                type: object
+              best_partial_time:
+                properties:
+                  menu_position:
+                    type: integer
+                  url:
+                    type: string
+                type: object
+              classification:
+                properties:
+                  menu_position:
+                    type: integer
+                  url:
+                    type: string
+                type: object
+              combined_classification:
+                properties:
+                  menu_position:
+                    type: integer
+                  url:
+                    type: string
+                type: object
+              combined_practice:
+                properties:
+                  menu_position:
+                    type: integer
+                  url:
+                    type: string
+                type: object
+              fast_lap_rider:
+                properties:
+                  menu_position:
+                    type: integer
+                  url:
+                    type: string
+                type: object
+              fast_lap_sequence:
+                properties:
+                  menu_position:
+                    type: integer
+                  url:
+                    type: string
+                type: object
+              grid:
+                properties:
+                  menu_position:
+                    type: integer
+                  url:
+                    type: string
+                type: object
+              lap_chart:
+                properties:
+                  menu_position:
+                    type: integer
+                  url:
+                    type: string
+                type: object
+              maximum_speed:
+                properties:
+                  menu_position:
+                    type: integer
+                  url:
+                    type: string
+                type: object
+              session:
+                properties:
+                  menu_position:
+                    type: integer
+                  url:
+                    type: string
+                type: object
+              world_standing:
+                properties:
+                  menu_position:
+                    type: integer
+                  url:
+                    type: string
+                type: object
+            type: object
+          status:
+            type: string
+          type:
+            type: string
+        type: object
+      type: array
+    WorldStandings:
+      properties:
+        classification:
+          properties:
+            constructor:
+              x-observed: null in every capture
+            rider:
+              items:
+                properties:
+                  constructor:
+                    properties:
+                      id:
+                        type: string
+                      legacy_id:
+                        type: integer
+                      name:
+                        type: string
+                    type: object
+                  id:
+                    type: string
+                  last_positions:
+                    properties:
+                      POR:
+                        type:
+                        - integer
+                        - 'null'
+                      QAT:
+                        type:
+                        - integer
+                        - 'null'
+                      VAL:
+                        type:
+                        - integer
+                        - 'null'
+                    type: object
+                  podiums:
+                    type: integer
+                  points:
+                    type: integer
+                  pointsFromFirst:
+                    type: integer
+                  pointsFromPrevious:
+                    type: integer
+                  position:
+                    type: integer
+                  position_change:
+                    type: integer
+                  race_wins:
+                    type: integer
+                  rider:
+                    properties:
+                      country:
+                        properties:
+                          iso:
+                            type: string
+                          name:
+                            type: string
+                          region_iso:
+                            type: string
+                        type: object
+                      full_name:
+                        type: string
+                      id:
+                        type: string
+                      legacy_id:
+                        type: integer
+                      number:
+                        type: integer
+                      riders_api_uuid:
+                        type: string
+                      riders_id:
+                        type: string
+                    type: object
+                  session:
+                    type: string
+                  sprint_last_positions:
+                    properties:
+                      POR:
+                        type:
+                        - integer
+                        - 'null'
+                      QAT:
+                        type:
+                        - integer
+                        - 'null'
+                      VAL:
+                        type:
+                        - integer
+                        - 'null'
+                    type: object
+                  sprint_podiums:
+                    type: integer
+                  sprint_wins:
+                    type: integer
+                  team_name:
+                    type: string
+                type: object
+              type: array
+            team:
+              x-observed: null in every capture
+          type: object
+        files:
+          properties:
+            pdf:
+              type: string
+            xml:
+              type: string
+          type: object
+        official:
+          type: boolean
+      type: object
+info:
+  description: 'The API behind motogp.com''s results pages: seasons since 1949, events, categories, sessions,
+    classifications, starting grids, world standings, the rider list and the live timing snapshot. No
+    key. Ids are UUIDs that change with every season. Shapes from the short excerpts in motogp/captures/.
+    Not official or supported.'
+  title: MotoGP results API (api.motogp.pulselive.com)
+  version: '2026-12-22'
+openapi: 3.1.0
+paths:
+  /v1/results/categories:
+    get:
+      description: 'A season''s classes (MotoGP, Moto2, Moto3) with their UUIDs. sdv-py: `motogp_categories`.'
+      operationId: Categories
+      parameters:
+      - description: Season UUID, from Seasons.
+        example: e88b4e43-2209-47aa-8e83-0e0b1cedde6e
+        in: query
+        name: seasonUuid
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Categories'
+          description: OK
+      summary: A season's classes (MotoGP, Moto2, Moto3) with their UUIDs.
+      x-rows: ''
+  /v1/results/event/{event_id}/category/{category_id}/grid:
+    get:
+      description: 'The starting grid; qualifying position, time and lap. sdv-py: `motogp_grid`.'
+      operationId: Grid
+      parameters:
+      - description: Event UUID.
+        example: f3fd8ba7-2966-46bd-8687-b92047f5e733
+        in: path
+        name: event_id
+        required: true
+        schema:
+          type: string
+      - description: Class UUID.
+        example: e8c110ad-64aa-4e8e-8a86-f2f152f6a942
+        in: path
+        name: category_id
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Grid'
+          description: OK
+      summary: The starting grid; qualifying position, time and lap.
+      x-rows: ''
+  /v1/results/events:
+    get:
+      description: 'A season''s events; circuit, country and dates. sdv-py: `motogp_events`.'
+      operationId: Events
+      parameters:
+      - description: Season UUID, from Seasons.
+        example: e88b4e43-2209-47aa-8e83-0e0b1cedde6e
+        in: query
+        name: seasonUuid
+        required: true
+        schema:
+          type: string
+      - description: true for finished events, false for the ones to come.
+        example: true
+        in: query
+        name: isFinished
+        required: false
+        schema:
+          type: boolean
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Events'
+          description: OK
+      summary: A season's events; circuit, country and dates.
+      x-rows: ''
+  /v1/results/seasons:
+    get:
+      description: 'Every season since 1949 with its UUID. sdv-py: `motogp_seasons`.'
+      operationId: Seasons
+      parameters: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Seasons'
+          description: OK
+      summary: Every season since 1949 with its UUID.
+      x-rows: ''
+  /v1/results/session/{session_id}/classification:
+    get:
+      description: 'A session''s classification; position, rider, team, constructor, time, gap, speed,
+        points. sdv-py: `motogp_session_results`.'
+      operationId: Classification
+      parameters:
+      - description: Session UUID, from Sessions.
+        example: 656efa33-5c39-4d93-b8ef-8b669fdbec05
+        in: path
+        name: session_id
+        required: true
+        schema:
+          type: string
+      - description: true for a test session.
+        example: false
+        in: query
+        name: test
+        required: false
+        schema:
+          type: boolean
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Classification'
+          description: OK
+      summary: A session's classification; position, rider, team, constructor, time, gap, speed, points.
+      x-rows: classification
+  /v1/results/sessions:
+    get:
+      description: 'An event''s sessions in one class, with weather and track conditions. sdv-py: `motogp_sessions`.'
+      operationId: Sessions
+      parameters:
+      - description: Event UUID, from Events.
+        example: f3fd8ba7-2966-46bd-8687-b92047f5e733
+        in: query
+        name: eventUuid
+        required: true
+        schema:
+          type: string
+      - description: Class UUID, from Categories.
+        example: e8c110ad-64aa-4e8e-8a86-f2f152f6a942
+        in: query
+        name: categoryUuid
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Sessions'
+          description: OK
+      summary: An event's sessions in one class, with weather and track conditions.
+      x-rows: ''
+  /v1/riders:
+    get:
+      description: 'The current riders of every class with their team, number and biography fields. sdv-py:
+        `motogp_riders`.'
+      operationId: Riders
+      parameters: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Riders'
+          description: OK
+      summary: The current riders of every class with their team, number and biography fields.
+      x-rows: ''
+  /v1/timing-gateway/livetiming-lite:
+    get:
+      description: 'The current or last session''s timing snapshot, one entry per rider. sdv-py: `motogp_live_timing`.'
+      operationId: LiveTimingLite
+      parameters: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LiveTimingLite'
+          description: OK
+      summary: The current or last session's timing snapshot, one entry per rider.
+      x-rows: rider.*
+  /v2/results/world-standings:
+    get:
+      description: 'Championship standings for riders, constructors or teams. sdv-py: `motogp_standings`.'
+      operationId: WorldStandings
+      parameters:
+      - description: Season UUID, from Seasons.
+        example: e88b4e43-2209-47aa-8e83-0e0b1cedde6e
+        in: query
+        name: season
+        required: true
+        schema:
+          type: string
+      - description: Class UUID.
+        example: e8c110ad-64aa-4e8e-8a86-f2f152f6a942
+        in: query
+        name: category
+        required: true
+        schema:
+          type: string
+      - description: Which championship.
+        example: rider
+        in: query
+        name: type
+        required: false
+        schema:
+          enum:
+          - rider
+          - constructor
+          - team
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WorldStandings'
+          description: OK
+      summary: Championship standings for riders, constructors or teams.
+      x-rows: classification.rider
+servers:
+- url: https://api.motogp.pulselive.com/motogp

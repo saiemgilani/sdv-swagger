@@ -1,0 +1,827 @@
+components:
+  schemas:
+    Event:
+      properties:
+        LiveEventDetail:
+          properties:
+            EventId:
+              type: integer
+            FightCard:
+              items:
+                properties:
+                  Accolades:
+                    items: {}
+                    type: array
+                  CardSegment:
+                    type: string
+                  CardSegmentBroadcaster:
+                    type: string
+                  CardSegmentStartTime:
+                    type: string
+                  FightId:
+                    type: integer
+                  FightNightTracking:
+                    items:
+                      properties:
+                        ActionId:
+                          type: integer
+                        FighterId:
+                          type:
+                          - integer
+                          - 'null'
+                        RoundNumber:
+                          type:
+                          - integer
+                          - 'null'
+                        RoundTime:
+                          type:
+                          - string
+                          - 'null'
+                        Timestamp:
+                          type: string
+                        Type:
+                          type: string
+                      type: object
+                    type: array
+                  FightOrder:
+                    type: integer
+                  Fighters:
+                    items:
+                      properties:
+                        Age:
+                          type: integer
+                        Born:
+                          properties:
+                            City:
+                              type: string
+                            Country:
+                              type: string
+                            State:
+                              type:
+                              - string
+                              - 'null'
+                            TriCode:
+                              type: string
+                          type: object
+                        Corner:
+                          type: string
+                        DOB:
+                          type: string
+                        FighterId:
+                          type: integer
+                        FightingOutOf:
+                          properties:
+                            City:
+                              type:
+                              - string
+                              - 'null'
+                            Country:
+                              type: string
+                            State:
+                              type:
+                              - string
+                              - 'null'
+                            TriCode:
+                              type: string
+                          type: object
+                        Height:
+                          type: number
+                        KOOfTheNight:
+                          type: boolean
+                        MMAId:
+                          type: integer
+                        Name:
+                          properties:
+                            FirstName:
+                              type: string
+                            LastName:
+                              type: string
+                            NickName:
+                              type:
+                              - string
+                              - 'null'
+                          type: object
+                        Outcome:
+                          properties:
+                            Outcome:
+                              type: string
+                            OutcomeId:
+                              type: integer
+                          type: object
+                        PerformanceOfTheNight:
+                          type: boolean
+                        Reach:
+                          type: number
+                        Record:
+                          properties:
+                            Draws:
+                              type: integer
+                            Losses:
+                              type: integer
+                            NoContests:
+                              type: integer
+                            Wins:
+                              type: integer
+                          type: object
+                        Stance:
+                          type: string
+                        SubmissionOfTheNight:
+                          type: boolean
+                        UFCLink:
+                          type: string
+                        WeighIn:
+                          type: number
+                        Weight:
+                          type: number
+                        WeightClasses:
+                          items:
+                            properties:
+                              Abbreviation:
+                                type: string
+                              Description:
+                                type: string
+                              WeightClassId:
+                                type: integer
+                              WeightClassOrder:
+                                type: integer
+                            type: object
+                          type: array
+                      type: object
+                    type: array
+                  Referee:
+                    properties:
+                      FirstName:
+                        type: string
+                      LastName:
+                        type: string
+                      RefereeId:
+                        type: integer
+                    type: object
+                  Result:
+                    properties:
+                      EndingNotes:
+                        type:
+                        - string
+                        - 'null'
+                      EndingPosition:
+                        type:
+                        - string
+                        - 'null'
+                      EndingRound:
+                        type: integer
+                      EndingStrike:
+                        type:
+                        - string
+                        - 'null'
+                      EndingSubmission:
+                        type:
+                        - string
+                        - 'null'
+                      EndingTarget:
+                        type:
+                        - string
+                        - 'null'
+                      EndingTime:
+                        type: string
+                      FightOfTheNight:
+                        type: boolean
+                      FightScores:
+                        items:
+                          properties:
+                            Fighters:
+                              items:
+                                properties:
+                                  FighterId:
+                                    type: integer
+                                  Score:
+                                    type: integer
+                                type: object
+                              type: array
+                            JudgeFirstName:
+                              type: string
+                            JudgeId:
+                              type: integer
+                            JudgeLastName:
+                              type: string
+                          type: object
+                        type: array
+                      Method:
+                        type: string
+                    type: object
+                  RuleSet:
+                    properties:
+                      Description:
+                        type: string
+                      PossibleRounds:
+                        type: integer
+                    type: object
+                  Status:
+                    type: string
+                  WeightClass:
+                    properties:
+                      Abbreviation:
+                        type: string
+                      CatchWeight:
+                        x-observed: null in every capture
+                      Description:
+                        type: string
+                      Weight:
+                        type: string
+                      WeightClassId:
+                        type: integer
+                    type: object
+                type: object
+              type: array
+            LiveEventId:
+              x-observed: null in every capture
+            LiveFightId:
+              x-observed: null in every capture
+            LiveRoundElapsedTime:
+              x-observed: null in every capture
+            LiveRoundNumber:
+              x-observed: null in every capture
+            Location:
+              properties:
+                City:
+                  type: string
+                Country:
+                  type: string
+                State:
+                  type: string
+                TriCode:
+                  type: string
+                Venue:
+                  type: string
+                VenueId:
+                  type: integer
+              type: object
+            Name:
+              type: string
+            Organization:
+              properties:
+                Name:
+                  type: string
+                OrganizationId:
+                  type: integer
+              type: object
+            StartTime:
+              type: string
+            Status:
+              type: string
+            TimeZone:
+              type: string
+          type: object
+      type: object
+    Fight:
+      properties:
+        LiveFightDetail:
+          properties:
+            Accolades:
+              items: {}
+              type: array
+            CardSegment:
+              type: string
+            CardSegmentBroadcaster:
+              type: string
+            CardSegmentStartTime:
+              type: string
+            Event:
+              properties:
+                EventId:
+                  type: integer
+                LiveEventId:
+                  x-observed: null in every capture
+                LiveFightId:
+                  x-observed: null in every capture
+                LiveRoundElapsedTime:
+                  x-observed: null in every capture
+                LiveRoundNumber:
+                  x-observed: null in every capture
+                Location:
+                  properties:
+                    City:
+                      type: string
+                    Country:
+                      type: string
+                    State:
+                      type: string
+                    TriCode:
+                      type: string
+                    Venue:
+                      type: string
+                    VenueId:
+                      type: integer
+                  type: object
+                Name:
+                  type: string
+                StartTime:
+                  type: string
+                Status:
+                  type: string
+                TimeZone:
+                  type: string
+              type: object
+            FightId:
+              type: integer
+            FightOrder:
+              type: integer
+            FightStats:
+              items:
+                properties:
+                  BackControlTime:
+                    type: string
+                  ClinchControlTime:
+                    type: string
+                  ClinchTime:
+                    type: string
+                  ControlTime:
+                    type: string
+                  DistanceTime:
+                    type: string
+                  FighterId:
+                    type: integer
+                  GroundControlTime:
+                    type: string
+                  GroundTime:
+                    type: string
+                  GuardControlTime:
+                    type: string
+                  HalfGuardControlTime:
+                    type: string
+                  Knockdowns:
+                    type: integer
+                  MiscGroundControlTime:
+                    type: string
+                  MountControlTime:
+                    type: string
+                  NeutralTime:
+                    type: string
+                  Reversals:
+                    type: integer
+                  SideControlTime:
+                    type: string
+                  SigBodyStrikesAttempted:
+                    type: integer
+                  SigBodyStrikesLanded:
+                    type: integer
+                  SigClinchBodyStrikesAttempted:
+                    type: integer
+                  SigClinchBodyStrikesLanded:
+                    type: integer
+                  SigClinchHeadStrikesAttempted:
+                    type: integer
+                  SigClinchHeadStrikesLanded:
+                    type: integer
+                  SigClinchLegStrikesAttempted:
+                    type: integer
+                  SigClinchLegStrikesLanded:
+                    type: integer
+                  SigClinchStrikesAttempted:
+                    type: integer
+                  SigClinchStrikesLanded:
+                    type: integer
+                  SigDistanceBodyStrikesAttempted:
+                    type: integer
+                  SigDistanceBodyStrikesLanded:
+                    type: integer
+                  SigDistanceHeadStrikesAttempted:
+                    type: integer
+                  SigDistanceHeadStrikesLanded:
+                    type: integer
+                  SigDistanceLegStrikesAttempted:
+                    type: integer
+                  SigDistanceLegStrikesLanded:
+                    type: integer
+                  SigDistanceStrikesAttempted:
+                    type: integer
+                  SigDistanceStrikesLanded:
+                    type: integer
+                  SigGroundBodyStrikesAttempted:
+                    type: integer
+                  SigGroundBodyStrikesLanded:
+                    type: integer
+                  SigGroundHeadStrikesAttempted:
+                    type: integer
+                  SigGroundHeadStrikesLanded:
+                    type: integer
+                  SigGroundLegStrikesAttempted:
+                    type: integer
+                  SigGroundLegStrikesLanded:
+                    type: integer
+                  SigGroundStrikesAttempted:
+                    type: integer
+                  SigGroundStrikesLanded:
+                    type: integer
+                  SigHeadStrikesAttempted:
+                    type: integer
+                  SigHeadStrikesLanded:
+                    type: integer
+                  SigLegStrikesAttempted:
+                    type: integer
+                  SigLegStrikesLanded:
+                    type: integer
+                  SigStrikesAccuracy:
+                    type: number
+                  SigStrikesAttempted:
+                    type: integer
+                  SigStrikesLanded:
+                    type: integer
+                  StandingTime:
+                    type: string
+                  SubmissionsAttempted:
+                    type: integer
+                  TakedownsAccuracy:
+                    type:
+                    - number
+                    - 'null'
+                  TakedownsAttempted:
+                    type: integer
+                  TakedownsLanded:
+                    type: integer
+                  TotalBodyStrikesAttempted:
+                    type: integer
+                  TotalBodyStrikesLanded:
+                    type: integer
+                  TotalClinchStrikesAttempted:
+                    type: integer
+                  TotalClinchStrikesLanded:
+                    type: integer
+                  TotalGroundStrikesAttempted:
+                    type: integer
+                  TotalGroundStrikesLanded:
+                    type: integer
+                  TotalHeadStrikesAttempted:
+                    type: integer
+                  TotalHeadStrikesLanded:
+                    type: integer
+                  TotalLegStrikesAttempted:
+                    type: integer
+                  TotalLegStrikesLanded:
+                    type: integer
+                  TotalStrikesAttempted:
+                    type: integer
+                  TotalStrikesLanded:
+                    type: integer
+                type: object
+              type: array
+            Fighters:
+              items:
+                properties:
+                  Age:
+                    type: integer
+                  Born:
+                    properties:
+                      City:
+                        type: string
+                      Country:
+                        type: string
+                      State:
+                        type: string
+                      TriCode:
+                        type: string
+                    type: object
+                  Corner:
+                    type: string
+                  DOB:
+                    type: string
+                  FighterId:
+                    type: integer
+                  FightingOutOf:
+                    properties:
+                      City:
+                        type: string
+                      Country:
+                        type: string
+                      State:
+                        type: string
+                      TriCode:
+                        type: string
+                    type: object
+                  Height:
+                    type: number
+                  KOOfTheNight:
+                    type: boolean
+                  MMAId:
+                    type: integer
+                  Name:
+                    properties:
+                      FirstName:
+                        type: string
+                      LastName:
+                        type: string
+                      NickName:
+                        type:
+                        - string
+                        - 'null'
+                    type: object
+                  Outcome:
+                    properties:
+                      Outcome:
+                        type: string
+                      OutcomeId:
+                        type: integer
+                    type: object
+                  PerformanceOfTheNight:
+                    type: boolean
+                  Reach:
+                    type: number
+                  Record:
+                    properties:
+                      Draws:
+                        type: integer
+                      Losses:
+                        type: integer
+                      NoContests:
+                        type: integer
+                      Wins:
+                        type: integer
+                    type: object
+                  Stance:
+                    type: string
+                  SubmissionOfTheNight:
+                    type: boolean
+                  UFCLink:
+                    type: string
+                  WeighIn:
+                    type: number
+                  Weight:
+                    type: number
+                  WeightClasses:
+                    items:
+                      properties:
+                        Abbreviation:
+                          type: string
+                        Description:
+                          type: string
+                        WeightClassId:
+                          type: integer
+                        WeightClassOrder:
+                          type: integer
+                      type: object
+                    type: array
+                type: object
+              type: array
+            OfficialStats:
+              type: boolean
+            Referee:
+              properties:
+                FirstName:
+                  type: string
+                LastName:
+                  type: string
+                RefereeId:
+                  type: integer
+              type: object
+            Result:
+              properties:
+                EndingNotes:
+                  x-observed: null in every capture
+                EndingPosition:
+                  type: string
+                EndingRound:
+                  type: integer
+                EndingStrike:
+                  type: string
+                EndingSubmission:
+                  x-observed: null in every capture
+                EndingTarget:
+                  type: string
+                EndingTime:
+                  type: string
+                FightOfTheNight:
+                  type: boolean
+                FightScores:
+                  items: {}
+                  type: array
+                Method:
+                  type: string
+                RoundScores:
+                  items: {}
+                  type: array
+              type: object
+            RoundStats:
+              items:
+                properties:
+                  FighterId:
+                    type: integer
+                  Rounds:
+                    items:
+                      properties:
+                        BackControlTime:
+                          type: string
+                        ClinchControlTime:
+                          type: string
+                        ClinchTime:
+                          type: string
+                        ControlTime:
+                          type: string
+                        DistanceTime:
+                          type: string
+                        GroundControlTime:
+                          type: string
+                        GroundTime:
+                          type: string
+                        GuardControlTime:
+                          type: string
+                        HalfGuardControlTime:
+                          type: string
+                        Knockdowns:
+                          type: integer
+                        MiscGroundControlTime:
+                          type: string
+                        MountControlTime:
+                          type: string
+                        NeutralTime:
+                          type: string
+                        Reversals:
+                          type: integer
+                        RoundNumber:
+                          type: integer
+                        SideControlTime:
+                          type: string
+                        SigBodyStrikesAttempted:
+                          type: integer
+                        SigBodyStrikesLanded:
+                          type: integer
+                        SigClinchBodyStrikesAttempted:
+                          type: integer
+                        SigClinchBodyStrikesLanded:
+                          type: integer
+                        SigClinchHeadStrikesAttempted:
+                          type: integer
+                        SigClinchHeadStrikesLanded:
+                          type: integer
+                        SigClinchLegStrikesAttempted:
+                          type: integer
+                        SigClinchLegStrikesLanded:
+                          type: integer
+                        SigClinchStrikesAttempted:
+                          type: integer
+                        SigClinchStrikesLanded:
+                          type: integer
+                        SigDistanceBodyStrikesAttempted:
+                          type: integer
+                        SigDistanceBodyStrikesLanded:
+                          type: integer
+                        SigDistanceHeadStrikesAttempted:
+                          type: integer
+                        SigDistanceHeadStrikesLanded:
+                          type: integer
+                        SigDistanceLegStrikesAttempted:
+                          type: integer
+                        SigDistanceLegStrikesLanded:
+                          type: integer
+                        SigDistanceStrikesAttempted:
+                          type: integer
+                        SigDistanceStrikesLanded:
+                          type: integer
+                        SigGroundBodyStrikesAttempted:
+                          type: integer
+                        SigGroundBodyStrikesLanded:
+                          type: integer
+                        SigGroundHeadStrikesAttempted:
+                          type: integer
+                        SigGroundHeadStrikesLanded:
+                          type: integer
+                        SigGroundLegStrikesAttempted:
+                          type: integer
+                        SigGroundLegStrikesLanded:
+                          type: integer
+                        SigGroundStrikesAttempted:
+                          type: integer
+                        SigGroundStrikesLanded:
+                          type: integer
+                        SigHeadStrikesAttempted:
+                          type: integer
+                        SigHeadStrikesLanded:
+                          type: integer
+                        SigLegStrikesAttempted:
+                          type: integer
+                        SigLegStrikesLanded:
+                          type: integer
+                        SigStrikesAccuracy:
+                          type: number
+                        SigStrikesAttempted:
+                          type: integer
+                        SigStrikesLanded:
+                          type: integer
+                        StandingTime:
+                          type: string
+                        SubmissionsAttempted:
+                          type: integer
+                        TakedownsAccuracy:
+                          type:
+                          - number
+                          - 'null'
+                        TakedownsAttempted:
+                          type: integer
+                        TakedownsLanded:
+                          type: integer
+                        TotalBodyStrikesAttempted:
+                          type: integer
+                        TotalBodyStrikesLanded:
+                          type: integer
+                        TotalClinchStrikesAttempted:
+                          type: integer
+                        TotalClinchStrikesLanded:
+                          type: integer
+                        TotalGroundStrikesAttempted:
+                          type: integer
+                        TotalGroundStrikesLanded:
+                          type: integer
+                        TotalHeadStrikesAttempted:
+                          type: integer
+                        TotalHeadStrikesLanded:
+                          type: integer
+                        TotalLegStrikesAttempted:
+                          type: integer
+                        TotalLegStrikesLanded:
+                          type: integer
+                        TotalStrikesAttempted:
+                          type: integer
+                        TotalStrikesLanded:
+                          type: integer
+                      type: object
+                    type: array
+                type: object
+              type: array
+            RuleSet:
+              properties:
+                Description:
+                  type: string
+                PossibleRounds:
+                  type: integer
+              type: object
+            Status:
+              type: string
+            WeightClass:
+              properties:
+                Abbreviation:
+                  type: string
+                CatchWeight:
+                  x-observed: null in every capture
+                Description:
+                  type: string
+                Weight:
+                  type: string
+                WeightClassId:
+                  type: integer
+              type: object
+          type: object
+      type: object
+info:
+  description: 'The two JSON files ufc.com''s event pages poll: one per event (the fight card with fighters
+    and results) and one per fight (round-by-round and total strikes, takedowns, control time, judges''
+    scores, knockdowns). No key. Event and fight ids are UFC''s own. Shapes from the short excerpts in
+    ufc/captures/. Not official or supported.'
+  title: UFC live event statistics (ufc.com's stats CDN)
+  version: '2026-12-22'
+openapi: 3.1.0
+paths:
+  /event/live/{event_id}.json:
+    get:
+      description: 'One event; venue, start time and the fight card with both fighters, the referee and
+        the result. sdv-py: `ufc_event`.'
+      operationId: Event
+      parameters:
+      - description: UFC event id.
+        example: 1300
+        in: path
+        name: event_id
+        required: true
+        schema:
+          type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Event'
+          description: OK
+      summary: One event; venue, start time and the fight card with both fighters, the referee and the
+        result.
+      x-rows: LiveEventDetail.FightCard
+  /fight/live/{fight_id}.json:
+    get:
+      description: 'One fight; fighters, result, judges'' scores and the statistics by round. sdv-py:
+        `ufc_fight_stats`.'
+      operationId: Fight
+      parameters:
+      - description: UFC fight id, FightId on the event's card.
+        example: 12617
+        in: path
+        name: fight_id
+        required: true
+        schema:
+          type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Fight'
+          description: OK
+      summary: One fight; fighters, result, judges' scores and the statistics by round.
+      x-rows: LiveFightDetail.Fighters
+servers:
+- url: https://d29dxerjsp82wz.cloudfront.net/api/v3

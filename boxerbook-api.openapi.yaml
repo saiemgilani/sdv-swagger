@@ -1,0 +1,545 @@
+components:
+  schemas:
+    BoxerSearch:
+      properties:
+        as_of:
+          type: string
+        attribution:
+          properties:
+            license:
+              type: string
+            source:
+              type: string
+            terms:
+              type: string
+            url:
+              type: string
+          type: object
+        query:
+          type: string
+        results:
+          items:
+            properties:
+              country:
+                type: string
+              division:
+                type: string
+              id:
+                type: integer
+              name:
+                type: string
+              record:
+                type: string
+              slug:
+                type: string
+              url:
+                type: string
+            type: object
+          type: array
+        url:
+          type: string
+      type: object
+    Rankings:
+      properties:
+        as_of:
+          type: string
+        attribution:
+          properties:
+            license:
+              type: string
+            source:
+              type: string
+            terms:
+              type: string
+            url:
+              type: string
+          type: object
+        division:
+          properties:
+            code:
+              type: string
+            limit_lbs:
+              x-observed: null in every capture
+            name:
+              type: string
+            sex:
+              type: string
+          type: object
+        items:
+          items:
+            properties:
+              id:
+                type: integer
+              mu:
+                type: number
+              name:
+                type: string
+              position:
+                type: integer
+              rd:
+                type: number
+              record:
+                type: string
+              slug:
+                type: string
+            type: object
+          type: array
+        list_date:
+          type: string
+        publisher:
+          type: string
+        url:
+          type: string
+      type: object
+    Results:
+      properties:
+        as_of:
+          type: string
+        attribution:
+          properties:
+            license:
+              type: string
+            source:
+              type: string
+            terms:
+              type: string
+            url:
+              type: string
+          type: object
+        bouts:
+          items:
+            properties:
+              a:
+                properties:
+                  country:
+                    type: string
+                  id:
+                    type: integer
+                  name:
+                    type: string
+                  record:
+                    type:
+                    - string
+                    - 'null'
+                  slug:
+                    type: string
+                type: object
+              b:
+                properties:
+                  country:
+                    type: string
+                  id:
+                    type: integer
+                  name:
+                    type: string
+                  record:
+                    type:
+                    - string
+                    - 'null'
+                  slug:
+                    type: string
+                type: object
+              confirmation:
+                type: string
+              date:
+                type: string
+              display:
+                items:
+                  type: string
+                type: array
+              division:
+                type: string
+              event_id:
+                type: integer
+              id:
+                type: integer
+              method:
+                type: string
+              round:
+                type:
+                - integer
+                - 'null'
+              sources:
+                items:
+                  properties:
+                    name:
+                      type: string
+                    url:
+                      type: string
+                  type: object
+                type: array
+              time:
+                type:
+                - string
+                - 'null'
+              title_text:
+                type:
+                - string
+                - 'null'
+              url:
+                type: string
+              winner:
+                type: string
+            type: object
+          type: array
+        country:
+          x-observed: null in every capture
+        days:
+          type: integer
+        division:
+          x-observed: null in every capture
+        from:
+          type: string
+        to:
+          type: string
+        truncated:
+          type: boolean
+        url:
+          type: string
+      type: object
+    Schedule:
+      properties:
+        as_of:
+          type: string
+        attribution:
+          properties:
+            license:
+              type: string
+            source:
+              type: string
+            terms:
+              type: string
+            url:
+              type: string
+          type: object
+        country:
+          x-observed: null in every capture
+        division:
+          x-observed: null in every capture
+        events:
+          items:
+            properties:
+              bouts:
+                items:
+                  properties:
+                    a:
+                      properties:
+                        country:
+                          type: string
+                        id:
+                          type: integer
+                        name:
+                          type: string
+                        record:
+                          type:
+                          - string
+                          - 'null'
+                        slug:
+                          type: string
+                      type: object
+                    b:
+                      properties:
+                        country:
+                          type: string
+                        id:
+                          type: integer
+                        name:
+                          type: string
+                        record:
+                          type:
+                          - string
+                          - 'null'
+                        slug:
+                          type: string
+                      type: object
+                    date:
+                      type: string
+                    display:
+                      items:
+                        type: string
+                      type: array
+                    division:
+                      type: string
+                    forecast:
+                      properties:
+                        as_of:
+                          type: string
+                        p_a:
+                          type: number
+                        run_id:
+                          type:
+                          - integer
+                          - 'null'
+                      type: object
+                    id:
+                      type: integer
+                    market:
+                      properties:
+                        books:
+                          type: integer
+                        favourite:
+                          type: string
+                        p_a:
+                          type: number
+                        snapshot_at:
+                          type: string
+                        via:
+                          type: string
+                      type: object
+                    scheduled_rounds:
+                      type:
+                      - integer
+                      - 'null'
+                    start_utc:
+                      type: string
+                    status:
+                      type: string
+                    title_text:
+                      type:
+                      - string
+                      - 'null'
+                    url:
+                      type: string
+                  type: object
+                type: array
+              broadcasts:
+                items:
+                  properties:
+                    partner:
+                      type: boolean
+                    platform:
+                      type: string
+                    region:
+                      type:
+                      - string
+                      - 'null'
+                    url:
+                      type:
+                      - string
+                      - 'null'
+                  type: object
+                type: array
+              city:
+                type:
+                - string
+                - 'null'
+              country:
+                type:
+                - string
+                - 'null'
+              date:
+                type: string
+              id:
+                type: integer
+              promoter:
+                type:
+                - string
+                - 'null'
+              start_utc:
+                type: string
+              url:
+                type: string
+              venue:
+                type:
+                - string
+                - 'null'
+            type: object
+          type: array
+        from:
+          type: string
+        to:
+          type: string
+        truncated:
+          type: boolean
+        url:
+          type: string
+        when:
+          type: string
+      type: object
+    Status:
+      properties:
+        api_version:
+          type: string
+        as_of:
+          type: string
+        attribution:
+          properties:
+            license:
+              type: string
+            source:
+              type: string
+            terms:
+              type: string
+            url:
+              type: string
+          type: object
+        bouts:
+          type: integer
+        boxers:
+          type: integer
+        rating_run:
+          properties:
+            as_of:
+              type: string
+            id:
+              type: integer
+          type: object
+        url:
+          type: string
+        version:
+          type: string
+      type: object
+info:
+  description: 'Boxerbook''s documented API for professional boxing: the schedule, results, boxer search
+    and division rankings. The five routes here answer without a key (60 requests a minute and 50 a day
+    per address); the boxer, bout and event routes need a free key and are only named in the README. The
+    provider''s own OpenAPI file is the authority. Shapes from the short excerpts in boxerbook/captures/.
+    Not official or supported.'
+  title: Boxerbook API (boxerbook.com/v1)
+  version: '2026-12-22'
+openapi: 3.1.0
+paths:
+  /boxers/search:
+    get:
+      description: 'Boxers by name. sdv-py: `boxerbook_boxer_search`.'
+      operationId: BoxerSearch
+      parameters:
+      - description: Name or part of one.
+        example: canelo
+        in: query
+        name: q
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BoxerSearch'
+          description: OK
+      summary: Boxers by name.
+      x-rows: results
+  /rankings/{division}:
+    get:
+      description: 'A division''s rankings by publisher. sdv-py: `boxerbook_rankings`.'
+      operationId: Rankings
+      parameters:
+      - description: Division code, e.g. hea, w_fea; p4p and w_p4p are pound for pound.
+        example: hea
+        in: path
+        name: division
+        required: true
+        schema:
+          type: string
+      - description: Whose ranking; boxerbook by default.
+        in: query
+        name: publisher
+        required: false
+        schema:
+          enum:
+          - boxerbook
+          - wbc
+          - wba
+          - ibf
+          - wbo
+          - ring
+          - tbrb
+          - wban
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Rankings'
+          description: OK
+      summary: A division's rankings by publisher.
+      x-rows: ''
+  /results:
+    get:
+      description: 'Recent results. sdv-py: `boxerbook_results`.'
+      operationId: Results
+      parameters:
+      - description: UTC days ending today, 1 to 14.
+        example: 7
+        in: query
+        name: days
+        required: false
+        schema:
+          type: integer
+      - description: Two-letter country code of the bout, e.g. GB.
+        in: query
+        name: country
+        required: false
+        schema:
+          type: string
+      - description: Division code, e.g. hea, wel, w_fea.
+        in: query
+        name: division
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Results'
+          description: OK
+      summary: Recent results.
+      x-rows: bouts
+  /schedule:
+    get:
+      description: 'Events to come with their bouts. sdv-py: `boxerbook_schedule`.'
+      operationId: Schedule
+      parameters:
+      - description: Window; the provider's default is today.
+        example: 30d
+        in: query
+        name: when
+        required: false
+        schema:
+          enum:
+          - today
+          - tonight
+          - weekend
+          - 30d
+          type: string
+      - description: Two-letter country code of the bout, e.g. GB.
+        in: query
+        name: country
+        required: false
+        schema:
+          type: string
+      - description: Division code, e.g. hea, wel, w_fea.
+        in: query
+        name: division
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Schedule'
+          description: OK
+      summary: Events to come with their bouts.
+      x-rows: events
+  /status:
+    get:
+      description: API version and how many bouts and boxers it holds.
+      operationId: Status
+      parameters: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Status'
+          description: OK
+      summary: API version and how many bouts and boxers it holds.
+      x-rows: ''
+servers:
+- url: https://boxerbook.com/v1
