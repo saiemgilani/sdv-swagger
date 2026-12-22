@@ -1,0 +1,553 @@
+components:
+  schemas:
+    Downloads:
+      properties:
+        tables:
+          items:
+            properties:
+              columns:
+                items:
+                  type: string
+                type: array
+              rows:
+                items:
+                  properties:
+                    cells:
+                      items:
+                        type: string
+                      type: array
+                    href:
+                      type:
+                      - string
+                      - 'null'
+                    image:
+                      x-observed: null in every capture
+                  type: object
+                type: array
+              title:
+                type: string
+            type: object
+          type: array
+      type: object
+    Matches:
+      items:
+        properties:
+          file:
+            type: string
+          info:
+            properties:
+              balls_per_over:
+                type: integer
+              city:
+                type: string
+              dates:
+                items:
+                  type: string
+                type: array
+              event:
+                properties:
+                  group:
+                    type:
+                    - integer
+                    - string
+                  match_number:
+                    type: integer
+                  name:
+                    type: string
+                  stage:
+                    type: string
+                  sub_name:
+                    type: string
+                type: object
+              gender:
+                type: string
+              match_type:
+                type: string
+              match_type_number:
+                type: integer
+              missing:
+                type: array
+              officials:
+                properties:
+                  match_referees:
+                    items:
+                      type: string
+                    type: array
+                  reserve_umpires:
+                    items:
+                      type: string
+                    type: array
+                  tv_umpires:
+                    items:
+                      type: string
+                    type: array
+                  umpires:
+                    items:
+                      type: string
+                    type: array
+                type: object
+              outcome:
+                properties:
+                  bowl_out:
+                    type: string
+                  by:
+                    properties:
+                      innings:
+                        type: integer
+                      runs:
+                        type: integer
+                      wickets:
+                        type: integer
+                    type: object
+                  eliminator:
+                    type: string
+                  method:
+                    type: string
+                  result:
+                    type: string
+                  winner:
+                    type: string
+                type: object
+              overs:
+                type: integer
+              player_of_match:
+                items:
+                  type: string
+                type: array
+              players:
+                additionalProperties:
+                  items:
+                    type: string
+                  type: array
+                type: object
+              registry:
+                properties:
+                  people:
+                    additionalProperties:
+                      type: string
+                    type: object
+                  venues:
+                    additionalProperties:
+                      type: string
+                    type: object
+                type: object
+              season:
+                type:
+                - integer
+                - string
+              supersubs:
+                type: object
+              team_type:
+                type: string
+              teams:
+                items:
+                  type: string
+                type: array
+              toss:
+                properties:
+                  decision:
+                    type: string
+                  winner:
+                    type: string
+                type: object
+              venue:
+                type: string
+            required:
+            - balls_per_over
+            - dates
+            - gender
+            - match_type
+            - outcome
+            - players
+            - registry
+            - season
+            - team_type
+            - teams
+            - toss
+            - venue
+            type: object
+          innings:
+            items:
+              properties:
+                absent_hurt:
+                  type: array
+                declared:
+                  type: boolean
+                miscounted_overs:
+                  type: object
+                overs:
+                  items:
+                    properties:
+                      deliveries:
+                        items:
+                          properties:
+                            actual_delivery:
+                              type: string
+                            batter:
+                              type: string
+                            bowler:
+                              type: string
+                            extras:
+                              properties:
+                                byes:
+                                  type: integer
+                                legbyes:
+                                  type: integer
+                                noballs:
+                                  type: integer
+                                penalty:
+                                  type: integer
+                                wides:
+                                  type: integer
+                              type: object
+                            non_striker:
+                              type: string
+                            replacements:
+                              type: object
+                            review:
+                              properties:
+                                batter:
+                                  type: string
+                                by:
+                                  type: string
+                                decision:
+                                  type: string
+                                type:
+                                  type: string
+                                umpire:
+                                  type: string
+                                umpires_call:
+                                  type: boolean
+                              type: object
+                            runs:
+                              properties:
+                                batter:
+                                  type: integer
+                                extras:
+                                  type: integer
+                                non_boundary:
+                                  type: boolean
+                                total:
+                                  type: integer
+                              required:
+                              - batter
+                              - extras
+                              - total
+                              type: object
+                            wickets:
+                              items:
+                                properties:
+                                  fielders:
+                                    items:
+                                      properties:
+                                        name:
+                                          type: string
+                                        substitute:
+                                          type: boolean
+                                      type: object
+                                    type: array
+                                  kind:
+                                    type: string
+                                  player_out:
+                                    type: string
+                                required:
+                                - kind
+                                - player_out
+                                type: object
+                              type: array
+                          required:
+                          - actual_delivery
+                          - batter
+                          - bowler
+                          - non_striker
+                          - runs
+                          type: object
+                        type: array
+                      over:
+                        type: integer
+                    required:
+                    - deliveries
+                    - over
+                    type: object
+                  type: array
+                penalty_runs:
+                  type: object
+                powerplays:
+                  items:
+                    properties:
+                      from:
+                        type: number
+                      to:
+                        type: number
+                      type:
+                        type: string
+                    type: object
+                  type: array
+                super_over:
+                  type: boolean
+                target:
+                  properties:
+                    overs:
+                      type: number
+                    runs:
+                      type: integer
+                  required:
+                  - overs
+                  - runs
+                  type: object
+                team:
+                  type: string
+              required:
+              - overs
+              - team
+              type: object
+            type: array
+          meta:
+            properties:
+              created:
+                type: string
+              data_version:
+                type: string
+              revision:
+                type: integer
+            type: object
+        required:
+        - info
+        - innings
+        - meta
+        type: object
+      type: array
+    People:
+      items:
+        properties:
+          identifier:
+            type: string
+          key_bcci:
+            type: string
+          key_bcci_2:
+            type: string
+          key_bigbash:
+            type: string
+          key_cricbuzz:
+            type: string
+          key_cricheroes:
+            type: string
+          key_crichq:
+            type: string
+          key_cricinfo:
+            type: string
+          key_cricinfo_2:
+            type: string
+          key_cricinfo_3:
+            type: string
+          key_cricingif:
+            type: string
+          key_cricketarchive:
+            type: string
+          key_cricketarchive_2:
+            type: string
+          key_cricketworld:
+            type: string
+          key_nvplay:
+            type: string
+          key_nvplay_2:
+            type: string
+          key_opta:
+            type: string
+          key_opta_2:
+            type: string
+          key_pulse:
+            type: string
+          key_pulse_2:
+            type: string
+          name:
+            type: string
+          unique_name:
+            type: string
+        required:
+        - identifier
+        - key_bcci
+        - key_bcci_2
+        - key_bigbash
+        - key_cricbuzz
+        - key_cricheroes
+        - key_crichq
+        - key_cricinfo
+        - key_cricinfo_2
+        - key_cricinfo_3
+        - key_cricingif
+        - key_cricketarchive
+        - key_cricketarchive_2
+        - key_cricketworld
+        - key_nvplay
+        - key_nvplay_2
+        - key_opta
+        - key_opta_2
+        - key_pulse
+        - key_pulse_2
+        - name
+        - unique_name
+        type: object
+      type: array
+    PeopleNames:
+      items:
+        properties:
+          identifier:
+            type: string
+          name:
+            type: string
+        required:
+        - identifier
+        - name
+        type: object
+      type: array
+    VenueNames:
+      items:
+        properties:
+          identifier:
+            type: string
+          name:
+            type: string
+        required:
+        - identifier
+        - name
+        type: object
+      type: array
+    Venues:
+      items:
+        properties:
+          identifier:
+            type: string
+          key_cricinfo:
+            type: string
+          key_cricinfo_2:
+            type: string
+          name:
+            type: string
+          unique_name:
+            type: string
+        required:
+        - identifier
+        - key_cricinfo
+        - key_cricinfo_2
+        - name
+        - unique_name
+        type: object
+      type: array
+info:
+  description: 'Ball-by-ball files for about 23,700 cricket matches (Tests, one-day and T20 internationals,
+    and more than 40 leagues and cups), and registers that map people and venues to the ids other sites
+    use, Cricinfo''s among them. Files, not a query API: one zip of JSON files per competition. No key.
+    Open Data Commons Attribution License 1.0: use and republish with credit to Cricsheet. Shapes from
+    the short excerpts in cricsheet/captures/. Not official or supported.'
+  title: Cricsheet downloads and registers (cricsheet.org)
+  version: '2026-12-22'
+openapi: 3.1.0
+paths:
+  /downloads/:
+    get:
+      description: 'Every downloadable dataset (competitions, match types, years, countries, clubs) with
+        its number of matches, women and men. sdv-py: `cricsheet_datasets`.'
+      operationId: Downloads
+      parameters: []
+      responses:
+        '200':
+          content:
+            text/html:
+              schema:
+                $ref: '#/components/schemas/Downloads'
+          description: OK
+      summary: Every downloadable dataset (competitions, match types, years, countries, clubs) with its
+        number of matches, women and men.
+      x-page-data: tables
+      x-rows: tables.rows
+  /downloads/{file}_json.zip:
+    get:
+      description: 'One dataset''s matches, one JSON file each; teams, players, officials, toss, result
+        and every delivery. sdv-py: `cricsheet_matches`.'
+      operationId: Matches
+      parameters:
+      - description: 'Dataset code from the downloads page, with `_female` or `_male` after it for one
+          gender: a competition (`ipl`), match type (`t20s_female`), year (`2025`), country (`australia`),
+          club (`yorkshire`), `recently_added_7` or `recently_played_7` (2, 7 or 30 days), or `all`.'
+        example: mlc
+        in: path
+        name: file
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          content:
+            application/zip:
+              schema:
+                $ref: '#/components/schemas/Matches'
+          description: OK
+      summary: One dataset's matches, one JSON file each; teams, players, officials, toss, result and
+        every delivery.
+      x-file-data: zip
+      x-rows: ''
+  /register/names.csv:
+    get:
+      description: 'Other names the people in the register appear under. sdv-py: `cricsheet_people_names`.'
+      operationId: PeopleNames
+      parameters: []
+      responses:
+        '200':
+          content:
+            text/csv:
+              schema:
+                $ref: '#/components/schemas/PeopleNames'
+          description: OK
+      summary: Other names the people in the register appear under.
+      x-file-data: csv
+      x-rows: ''
+  /register/people.csv:
+    get:
+      description: 'The people register; one row per player or official with their id on Cricinfo and
+        eleven other sites. sdv-py: `cricsheet_people`.'
+      operationId: People
+      parameters: []
+      responses:
+        '200':
+          content:
+            text/csv:
+              schema:
+                $ref: '#/components/schemas/People'
+          description: OK
+      summary: The people register; one row per player or official with their id on Cricinfo and eleven
+        other sites.
+      x-file-data: csv
+      x-rows: ''
+  /register/venue_names.csv:
+    get:
+      description: 'Other names the grounds in the register have gone by. sdv-py: `cricsheet_venue_names`.'
+      operationId: VenueNames
+      parameters: []
+      responses:
+        '200':
+          content:
+            text/csv:
+              schema:
+                $ref: '#/components/schemas/VenueNames'
+          description: OK
+      summary: Other names the grounds in the register have gone by.
+      x-file-data: csv
+      x-rows: ''
+  /register/venues.csv:
+    get:
+      description: 'The venue register; one row per ground with its id on other sites. sdv-py: `cricsheet_venues`.'
+      operationId: Venues
+      parameters: []
+      responses:
+        '200':
+          content:
+            text/csv:
+              schema:
+                $ref: '#/components/schemas/Venues'
+          description: OK
+      summary: The venue register; one row per ground with its id on other sites.
+      x-file-data: csv
+      x-rows: ''
+servers:
+- url: https://cricsheet.org

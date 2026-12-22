@@ -160,6 +160,14 @@ ESPN's golf surface (`pga`, `lpga`, `liv`, `eur`, `champions-tour`, `ntw`, `tgl`
 
 ESPN's tennis surface (`atp`, `wta`) is in the ESPN specs above.
 
+## Cricket
+
+ESPN's cricket coverage rides the ESPN specs above. This is the open ball-by-ball source.
+
+| Spec | API | Source |
+|---|---|---|
+| `cricsheet.openapi.yaml` | **Cricsheet** (`cricsheet.org`). Zip and CSV downloads, not a query API: one archive of JSON match files per competition with every delivery (about 23,700 matches), and registers mapping people and venues to Cricinfo and other ids. Match ids are Cricinfo's and ESPN's. A response schema is the rows read out of the file (`x-file-data`). 6 operations, no key. ODC Attribution License 1.0: republishing allowed with credit. | sdv-internal-refs `cricsheet/` (`_intake/rest_catalog.py`, captures 2026-12-22) |
+
 ## Lacrosse
 
 | Spec | API | Source |
