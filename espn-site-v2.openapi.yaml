@@ -310,7 +310,15 @@ paths:
         required: false
         schema:
           type: string
-        description: Date filter YYYYMMDD or YYYYMMDD-YYYYMMDD (compact, no dashes).
+        description: Date filter YYYYMMDD or YYYYMMDD-YYYYMMDD (compact, no dashes); golf and tennis also
+          take YYYY for a whole season.
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+        description: 'Most events to return. The default is 100 and a cut list does not say so (tennis:
+          WTA 2026 is 100 events by default, all 125 with limit=1000).'
       responses:
         '200':
           description: Successful response.
@@ -994,7 +1002,7 @@ paths:
   /apis/site/v2/sports/{sport}/{league}/injuries:
     get:
       operationId: get_site_v2_apis_site_v2_sports_sport_league_injuries
-      summary: League-wide injuries (HTTP 500 for MMA/tennis/golf)
+      summary: League-wide injuries (HTTP 500 for MMA/golf; an empty league stub for tennis)
       parameters:
       - *id001
       - *id002
@@ -1156,7 +1164,8 @@ paths:
   /apis/site/v2/sports/{sport}/{league}/rankings:
     get:
       operationId: get_site_v2_apis_site_v2_sports_sport_league_rankings
-      summary: Poll rankings (NCAA leagues only)
+      summary: 'Poll rankings (NCAA leagues) and the current ATP / WTA ranking list (tennis: always the
+        latest 150, dates and limit are ignored)'
       parameters:
       - *id001
       - *id002
@@ -1177,6 +1186,56 @@ paths:
                           type: string
                         name:
                           type: string
+                        $ref:
+                          type: string
+                        guid:
+                          type: string
+                        uid:
+                          type: string
+                        displayName:
+                          type: string
+                        slug:
+                          type: string
+                        logos:
+                          type: array
+                          items:
+                            type: object
+                            properties:
+                              href:
+                                type: string
+                              width:
+                                type: integer
+                              height:
+                                type: integer
+                              alt:
+                                type: string
+                              rel:
+                                type: array
+                                items:
+                                  type: string
+                              lastUpdated:
+                                type: string
+                        links:
+                          type: array
+                          items:
+                            type: object
+                            properties:
+                              language:
+                                type: string
+                              rel:
+                                type: array
+                                items:
+                                  type: string
+                              href:
+                                type: string
+                              text:
+                                type: string
+                              shortText:
+                                type: string
+                              isExternal:
+                                type: boolean
+                              isPremium:
+                                type: boolean
                   leagues:
                     type: array
                     items:
@@ -1185,6 +1244,16 @@ paths:
                         id:
                           type: string
                         name:
+                          type: string
+                        $ref:
+                          type: string
+                        uid:
+                          type: string
+                        abbreviation:
+                          type: string
+                        shortName:
+                          type: string
+                        midsizeName:
                           type: string
                   rankings:
                     type: array
@@ -1216,7 +1285,7 @@ paths:
                               previous:
                                 type: integer
                               points:
-                                type: integer
+                                type: number
                               firstPlaceVotes:
                                 type: integer
                               team:
@@ -1233,6 +1302,67 @@ paths:
                                     properties:
                                       summary:
                                         type: string
+                              trend:
+                                type: string
+                              athlete:
+                                type: object
+                                properties:
+                                  id:
+                                    type: string
+                                  uid:
+                                    type: string
+                                  guid:
+                                    type: string
+                                  firstName:
+                                    type: string
+                                  lastName:
+                                    type: string
+                                  displayName:
+                                    type: string
+                                  shortname:
+                                    type: string
+                                  links:
+                                    type: array
+                                    items:
+                                      type: object
+                                      properties:
+                                        language:
+                                          type: string
+                                        rel:
+                                          type: array
+                                          items:
+                                            type: string
+                                        href:
+                                          type: string
+                                        text:
+                                          type: string
+                                        shortText:
+                                          type: string
+                                        isExternal:
+                                          type: boolean
+                                        isPremium:
+                                          type: boolean
+                                  flag:
+                                    type: string
+                                  flagAltText:
+                                    type: string
+                                  headshot:
+                                    type: string
+                                  age:
+                                    type: integer
+                                  active:
+                                    type: boolean
+                                  birthPlace:
+                                    type: object
+                                    properties:
+                                      summary:
+                                        type: string
+                                  citizenshipCountry:
+                                    type: string
+                        id:
+                          type: string
+                        update:
+                          type: string
                   latestWeek:
                     type: object
                     properties:
@@ -1240,6 +1370,17 @@ paths:
                         type: integer
                       startDate:
                         type: string
+                  availableRankings:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: string
+                        name:
+                          type: string
+                        shortName:
+                          type: string
   /apis/v2/sports/{sport}/{league}/standings:
     get:
       operationId: get_site_v2_apis_v2_sports_sport_league_standings
@@ -1724,10 +1865,17 @@ paths:
   /apis/site/v2/sports/{sport}/{league}/tourschedule:
     get:
       operationId: get_site_v2_apis_site_v2_sports_sport_league_tourschedule
-      summary: 'Golf tour schedule: seasons[] with their events (golf only)'
+      summary: 'Tour schedule: seasons[], with events filled for one season (golf and tennis)'
       parameters:
       - *id001
       - *id002
+      - name: season
+        in: query
+        required: false
+        schema:
+          type: integer
+        description: 'Season whose events to fill; omit for the default season. Proven honored: tennis/atp
+          2025 and golf/pga 2024 return that season''s events.'
       responses:
         '200':
           description: Successful response.

@@ -8,12 +8,13 @@ info:
     bodies (nba/wnba/mens-college-basketball/womens-college-basketball) and apply cross-sport because
     the shapes are sport-agnostic. Five paths the basketball crawl never reached (league season pointer,
     league team, competition competitors, competition leaders, competitor status) come from the 2026-11-25
-    lacrosse (pll) and golf (pga) surface captures; per-sport shapes and the full working/dead matrix
-    are in catalogs/espn_lacrosse_returns.md and catalogs/espn_golf_returns.md.
+    lacrosse (pll) and golf (pga) surface captures; three more (athlete eventlog, event competitions,
+    season player ranks) come from the 2026-12-22 tennis (atp) capture. Per-sport shapes and the full
+    working/dead matrix are in catalogs/espn_lacrosse_returns.md, catalogs/espn_golf_returns.md and catalogs/espn_tennis_returns.md.
 
     '
   summary: Reverse-engineered OpenAPI spec for ESPN's Core v2 host.
-  x-espn-schema-source: captured-bodies (basketball; lacrosse + golf for five paths)
+  x-espn-schema-source: captured-bodies (basketball; lacrosse + golf for five paths; tennis for three)
 servers:
 - url: https://sports.core.api.espn.com
   description: ESPN Core v2 (reference data)
@@ -998,6 +999,55 @@ paths:
         statuses:
           '200': 33
         n_fetches: 33
+  /v2/sports/{sport}/leagues/{league}/athletes/{athleteId}/eventlog:
+    get:
+      operationId: getCoreV2_athletes_athleteId_eventlog
+      summary: 'Core v2: athletes/eventlog'
+      parameters:
+      - *id001
+      - *id002
+      - name: athleteId
+        in: path
+        required: true
+        description: athleteId path segment.
+        schema:
+          type: string
+      - *id003
+      - *id004
+      responses:
+        '200':
+          description: Successful response.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  $ref:
+                    type: string
+                  events:
+                    type: object
+                    properties:
+                      count:
+                        type: integer
+                      pageIndex:
+                        type: integer
+                      pageSize:
+                        type: integer
+                      pageCount:
+                        type: integer
+                      items:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            event:
+                              $ref: '#/components/schemas/Reference'
+                            competition:
+                              $ref: '#/components/schemas/Reference'
+                            competitor:
+                              $ref: '#/components/schemas/Reference'
+                            played:
+                              type: boolean
   /v2/sports/{sport}/leagues/{league}/athletes/{athleteId}/seasons:
     get:
       operationId: getCoreV2_athletes_athleteId_seasons
@@ -1874,6 +1924,221 @@ paths:
           '200': 298
           '404': 32
         n_fetches: 330
+  /v2/sports/{sport}/leagues/{league}/events/{eventId}/competitions:
+    get:
+      operationId: getCoreV2_events_eventId_competitions
+      summary: 'Core v2: events/competitions'
+      parameters:
+      - *id001
+      - *id002
+      - name: eventId
+        in: path
+        required: true
+        description: eventId path segment.
+        schema:
+          type: string
+      - *id003
+      - *id004
+      responses:
+        '200':
+          description: Successful response.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  count:
+                    type: integer
+                  pageIndex:
+                    type: integer
+                  pageSize:
+                    type: integer
+                  pageCount:
+                    type: integer
+                  items:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        $ref:
+                          type: string
+                        id:
+                          type: string
+                        guid:
+                          type: string
+                        uid:
+                          type: string
+                        date:
+                          type: string
+                        type:
+                          type: object
+                          properties:
+                            id:
+                              type: string
+                            text:
+                              type: string
+                            slug:
+                              type: string
+                            type:
+                              type: string
+                        timeValid:
+                          type: boolean
+                        neutralSite:
+                          type: boolean
+                        previewAvailable:
+                          type: boolean
+                        recapAvailable:
+                          type: boolean
+                        conversationAvailable:
+                          type: boolean
+                        commentaryAvailable:
+                          type: boolean
+                        pickcenterAvailable:
+                          type: boolean
+                        summaryAvailable:
+                          type: boolean
+                        liveAvailable:
+                          type: boolean
+                        ticketsAvailable:
+                          type: boolean
+                        onWatchESPN:
+                          type: boolean
+                        recent:
+                          type: boolean
+                        bracketAvailable:
+                          type: boolean
+                        highlightsAvailable:
+                          type: boolean
+                        marquee:
+                          type: boolean
+                        gameSource:
+                          type: object
+                          properties:
+                            id:
+                              type: string
+                            description:
+                              type: string
+                            state:
+                              type: string
+                        linescoreSource:
+                          type: object
+                          properties:
+                            id:
+                              type: string
+                            description:
+                              type: string
+                            state:
+                              type: string
+                        statsSource:
+                          type: object
+                          properties:
+                            id:
+                              type: string
+                            description:
+                              type: string
+                            state:
+                              type: string
+                        venue:
+                          type: object
+                          properties:
+                            address:
+                              type: object
+                              properties:
+                                summary:
+                                  type: string
+                            indoor:
+                              type: boolean
+                        competitors:
+                          type: array
+                          items:
+                            type: object
+                            properties:
+                              $ref:
+                                type: string
+                              id:
+                                type: string
+                              uid:
+                                type: string
+                              type:
+                                type: string
+                              order:
+                                type: integer
+                              name:
+                                type: string
+                              winner:
+                                type: boolean
+                              athlete:
+                                $ref: '#/components/schemas/Reference'
+                              linescores:
+                                $ref: '#/components/schemas/Reference'
+                              roster:
+                                $ref: '#/components/schemas/Reference'
+                              tournamentSeed:
+                                type: integer
+                        notes:
+                          type: array
+                          items:
+                            type: object
+                            properties:
+                              type:
+                                type: string
+                              text:
+                                type: string
+                        status:
+                          $ref: '#/components/schemas/Reference'
+                        odds:
+                          $ref: '#/components/schemas/Reference'
+                        broadcasts:
+                          $ref: '#/components/schemas/Reference'
+                        links:
+                          type: array
+                          items:
+                            type: object
+                            properties:
+                              language:
+                                type: string
+                              rel:
+                                type: array
+                                items:
+                                  type: string
+                              href:
+                                type: string
+                              text:
+                                type: string
+                              shortText:
+                                type: string
+                              isExternal:
+                                type: boolean
+                              isPremium:
+                                type: boolean
+                        tournamentId:
+                          type: integer
+                        format:
+                          type: object
+                          properties:
+                            regulation:
+                              type: object
+                              properties:
+                                periods:
+                                  type: integer
+                                displayName:
+                                  type: string
+                                slug:
+                                  type: string
+                        round:
+                          type: object
+                          properties:
+                            roundType:
+                              type: integer
+                            description:
+                              type: string
+                            abbreviation:
+                              type: string
+                        court:
+                          type: object
+                          properties:
+                            description:
+                              type: string
   /v2/sports/{sport}/leagues/{league}/events/{eventId}/competitions/{competitionId}:
     get:
       operationId: getCoreV2_events_eventId_competitions_competitionId
@@ -5222,9 +5487,9 @@ paths:
         - womens-college-basketball
         seasons_with_data: []
         statuses:
+          '400': 7
           '200': 16
           '404': 3
-          '400': 7
         n_fetches: 26
   /v2/sports/{sport}/leagues/{league}/leaders/{leaderId}:
     get:
@@ -6025,6 +6290,8 @@ paths:
         description: athleteId path segment.
         schema:
           type: string
+      - *id003
+      - *id004
       responses:
         '200':
           description: Successful response.
@@ -7280,6 +7547,47 @@ paths:
         statuses:
           '200': 63
         n_fetches: 63
+  /v2/sports/{sport}/leagues/{league}/seasons/{season}/players/{athleteId}/ranks:
+    get:
+      operationId: getCoreV2_seasons_season_players_athleteId_ranks
+      summary: 'Core v2: seasons/players/ranks'
+      parameters:
+      - *id001
+      - *id002
+      - name: season
+        in: path
+        required: true
+        description: Season year (4-digit). Meaning varies by league; see the response `season` field.
+        schema:
+          type: integer
+      - name: athleteId
+        in: path
+        required: true
+        description: athleteId path segment.
+        schema:
+          type: string
+      - *id003
+      - *id004
+      responses:
+        '200':
+          description: Successful response.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  count:
+                    type: integer
+                  pageIndex:
+                    type: integer
+                  pageSize:
+                    type: integer
+                  pageCount:
+                    type: integer
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Reference'
   /v2/sports/{sport}/leagues/{league}/seasons/{season}/powerindex:
     get:
       operationId: getCoreV2_seasons_season_powerindex
@@ -10842,8 +11150,8 @@ paths:
         - womens-college-basketball
         seasons_with_data: []
         statuses:
-          '200': 11
           '400': 8
+          '200': 11
         n_fetches: 19
   /v2/sports/{sport}/leagues/{league}/tournaments/{tournamentId}:
     get:
