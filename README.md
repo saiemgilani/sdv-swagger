@@ -47,7 +47,7 @@ cookies + crumb) and documented-but-unusable headless. NOT official APIs.
 
 | Spec | API host | Source |
 |---|---|---|
-| `yahoo-sports-editorial.openapi.yaml` | `api-secure.sports.yahoo.com` — editorial scoreboard + boxscore (game/event feed) | sdv-internal-refs `yahoo/` |
+| `yahoo-sports-editorial.openapi.yaml` | `api-secure.sports.yahoo.com` — editorial scoreboard + boxscore. **Retired:** Yahoo switched the feed off on 2026-11-20 and every league answers 404. Kept as a record | sdv-internal-refs `yahoo/` |
 | `yahoo-sports-shangrila.openapi.yaml` | `graphite-secure.sports.yahoo.com` — stats graph: modern generic queries + 90+ registry resources + legacy football queries (105 paths) | sdv-internal-refs `yahoo/` |
 | `yahoo-sports-ncp.openapi.yaml` | `sports.yahoo.com` — NCP matrix-param resource layer (session-gated; documented, unusable headless) | sdv-internal-refs `yahoo/` |
 
