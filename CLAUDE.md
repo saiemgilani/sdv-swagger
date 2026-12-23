@@ -18,7 +18,7 @@ Coverage by provider:
   `espn-cdn`, `espn-now`. `{sport}`/`{league}` are path params, so each spec covers all
   sports; `x-espn-schema-source` marks data-backed vs. documented schemas.
 - **Fox** — `foxsports-api-openapi.yaml` (Bifrost `api.foxsports.com/bifrost/v1`).
-- **Yahoo** — `yahoo-sports-editorial`, `yahoo-sports-shangrila`, `yahoo-sports-ncp`.
+- **Yahoo** — `yahoo-sports-editorial` (retired 2026-11-20, answers 404), `yahoo-sports-shangrila`, `yahoo-sports-ncp`.
 - **NHL** — `nhl_api_web_openapi`, `nhl_stats_rest_openapi`, `nhl_records_openapi`,
   `nhl_api.yaml` (deprecated statsapi, retired Sep 2023).
 - **MLB** — `mlb-stats-api`, `mlb-statcast-api` (Baseball Savant, 43 paths),

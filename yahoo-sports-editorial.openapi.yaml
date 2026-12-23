@@ -1,11 +1,12 @@
 openapi: 3.1.0
 info:
   title: Yahoo Sports Editorial API (unofficial)
-  version: 0.1.0-rev2026.06
-  summary: Reverse-engineered spec for Yahoo's editorial scoreboard/boxscore feed.
-  description: 'api-secure.sports.yahoo.com/v1/editorial/s is a game/event feed. No auth; send Origin:
-    https://sports.yahoo.com + Referer. Schemas inferred from captured NCAAF bodies (yahoo/discovery/responses/).
-    Shapes are league-agnostic. NOT an official API.
+  version: 0.1.0-rev2026.12
+  summary: Retired. Reverse-engineered spec for Yahoo's editorial scoreboard/boxscore feed.
+  description: 'RETIRED: Yahoo switched this feed off on 2026-11-20 and every league answers 404. api-secure.sports.yahoo.com/v1/editorial/s
+    was a game/event feed. It took no auth, only Origin: https://sports.yahoo.com + Referer. Schemas inferred
+    from captured NCAAF bodies (yahoo/discovery/responses/). Shapes are league-agnostic. NOT an official
+    API.
 
     '
   x-yahoo-schema-source: captured-2026-06
@@ -49,7 +50,10 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/BoxscoreResponse'
-      description: 'service.boxscore: player_stats[playerId][variation][stat_type]=value, decode via stat_types/stat_categories;
+      deprecated: true
+      description: 'RETIRED: Yahoo switched this feed off on 2026-11-20 and every league answers 404.
+        Shangrila `playbookBoxscore` has up to 12 headline stats a player; nothing replaces the full box.
+        service.boxscore: player_stats[playerId][variation][stat_type]=value, decode via stat_types/stat_categories;
         gameplay_by_play[gameId][period].'
   /v1/editorial/s/scoreboard:
     get:
@@ -100,8 +104,11 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ScoreboardResponse'
-      description: 'service.scoreboard maps keyed by entity id: games (ncaaf.g.*), teams (ncaaf.t.*, full
-        metadata), leagues, divisions, gameodds, teamrankings (ncaaf.poll.*), gametv_details.'
+      deprecated: true
+      description: 'RETIRED: Yahoo switched this feed off on 2026-11-20 and every league answers 404.
+        Use shangrila `scoreboardGame` with `leagueGameIdsByDate`. service.scoreboard maps keyed by entity
+        id: games (ncaaf.g.*), teams (ncaaf.t.*, full metadata), leagues, divisions, gameodds, teamrankings
+        (ncaaf.poll.*), gametv_details.'
 components:
   parameters:
     lang:
