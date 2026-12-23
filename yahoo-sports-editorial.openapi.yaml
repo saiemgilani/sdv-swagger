@@ -50,6 +50,8 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/BoxscoreResponse'
+        '404':
+          description: 'Every request since 2026-11-20: the feed is switched off.'
       deprecated: true
       description: 'RETIRED: Yahoo switched this feed off on 2026-11-20 and every league answers 404.
         Shangrila `playbookBoxscore` has up to 12 headline stats a player; nothing replaces the full box.
@@ -104,6 +106,8 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ScoreboardResponse'
+        '404':
+          description: 'Every request since 2026-11-20: the feed is switched off.'
       deprecated: true
       description: 'RETIRED: Yahoo switched this feed off on 2026-11-20 and every league answers 404.
         Use shangrila `scoreboardGame` with `leagueGameIdsByDate`. service.scoreboard maps keyed by entity
