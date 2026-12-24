@@ -73,13 +73,13 @@ Coverage by provider:
 ## Gotchas
 
 - These describe **third-party/undocumented** APIs; auth and access vary and are noted in
-  the README (Fox public `apikey`+`api-version`; Yahoo editorial/shangrila need
-  `Origin`/`Referer` headers; Yahoo NCP is session-gated and unusable headless; several are
-  community-sourced and may drift). Treat each spec's accuracy as best-effort.
+  the README (Fox public `apikey`+`api-version`; Yahoo shangrila needs `Origin`/`Referer`
+  headers; Yahoo editorial is retired and answers 404; Yahoo NCP is session-gated and
+  unusable headless; several are community-sourced and may drift). Treat each spec's
+  accuracy as best-effort.
 - Mixed OpenAPI versions (3.1 / 3.0.x / and one Swagger 2.0 `espn_fantasy_v3.json`) — a
   validator/tool run against the whole tree must handle all of them.
-- `.pytest_cache/` is present but there is no in-repo `pytest.ini`/`conftest.py`,
-  `package.json`, CI workflow, or hosting config — validation/serving is done with external
+- There is no in-repo `pytest.ini`/`conftest.py`, `package.json`, CI workflow, or hosting config — validation/serving is done with external
   tooling, not committed here. Don't invent an in-repo build/serve command.
 - Never add AI co-author trailers to commits or PRs.
 
