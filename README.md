@@ -40,9 +40,9 @@ covers all sports. Auth is a public `apikey` + `api-version` query pair (no acco
 
 Reverse-engineered OpenAPI 3.1 specs for the JSON APIs behind `sports.yahoo.com`,
 organized **by host**. Endpoint shapes are uniform across sports — sport/league are
-path or query parameters — so each spec covers all sports. No auth for the editorial
-and shangrila hosts (send `Origin: https://sports.yahoo.com` + `Referer:
-https://sports.yahoo.com/`); the NCP resource layer is session-gated (page consent
+path or query parameters — so each spec covers all sports. No auth for the shangrila
+host (send `Origin: https://sports.yahoo.com` + `Referer:
+https://sports.yahoo.com/`); the editorial host is retired and answers 404; the NCP resource layer is session-gated (page consent
 cookies + crumb) and documented-but-unusable headless. NOT official APIs.
 
 | Spec | API host | Source |

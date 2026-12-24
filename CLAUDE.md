@@ -79,8 +79,9 @@ Coverage by provider:
   accuracy as best-effort.
 - Mixed OpenAPI versions (3.1 / 3.0.x / and one Swagger 2.0 `espn_fantasy_v3.json`) — a
   validator/tool run against the whole tree must handle all of them.
-- There is no in-repo `pytest.ini`/`conftest.py`, `package.json`, CI workflow, or hosting config — validation/serving is done with external
-  tooling, not committed here. Don't invent an in-repo build/serve command.
+- There is no in-repo `pytest.ini`/`conftest.py`, `package.json`, CI workflow, or hosting
+  config — validation/serving is done with external tooling, not committed here. Don't
+  invent an in-repo build/serve command.
 - Never add AI co-author trailers to commits or PRs.
 
 ## Reference
