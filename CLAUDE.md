@@ -22,7 +22,7 @@ Coverage by provider:
 - **NHL** — `nhl_api_web_openapi`, `nhl_stats_rest_openapi`, `nhl_records_openapi`,
   `nhl_api.yaml` (deprecated statsapi, retired Sep 2023).
 - **MLB** — `mlb-stats-api`, `mlb-statcast-api` (Baseball Savant, 43 paths),
-  `mlb_game_api.yml` (legacy community spec, 103 paths).
+  `mlb_game_api.yml` (legacy community spec, 103 paths). **WPBL** — `wpbl-stats` (Women's Pro Baseball League, no key).
 - **Basketball** — `nba-stats.openapi.yaml` (unified `stats.nba.com`/`stats.wnba.com`, 4 league
   projections: `nba-stats-nba`, `nba-stats-wnba`, `nba-stats-gleague`, `nba-stats-summer`);
   `nba-live-cdn.openapi.yaml` (concrete CDN file-level URLs, `cdn.nba.com`/`cdn.wnba.com`);

@@ -81,13 +81,14 @@ varies per league (USHL ships goals/penalties only, no coordinates).
 |---|---|---|
 | `hockeytech.openapi.yaml` | `lscluster.hockeytech.com/feed/index.php` (serves all 20 leagues; `cluster.leaguestat.com` mirrors QMJHL) — seasons, scorebar, teams, roster, player stats, standings, leaders, brackets, transactions, game centre (summary / clock / preview / pxpverbose PBP), statviewfeed PBP + player profile, gameshifts | sdv-internal-refs `hockeytech/` — 21-view PWHL sweep + 16-league proof captures + 20-league key probe, live 2026-07-12; sdv-py 2026-06-09 design spec |
 
-## Baseball (MLB)
+## Baseball (MLB and WPBL)
 
 | Spec | API host | Source |
 |---|---|---|
 | `mlb-stats-api.openapi.yaml` | `statsapi.mlb.com` — MLB Stats API | toddrob99/pseudo-r consolidated |
 | `mlb-statcast-api.openapi.yaml` | `baseballsavant.mlb.com` — Statcast / Baseball Savant (43 paths: search/leaderboard/gamefeed/player) | reverse-engineered from live capture |
 | `mlb_game_api.yml` | `statsapi.mlb.com` — MLB Stats API (legacy community-sourced comprehensive spec, 103 paths; predates the sdv-built `mlb-stats-api.openapi.yaml`) | community / legacy |
+| `wpbl-stats.openapi.yaml` | **Women's Pro Baseball League** (`stats.womensprobaseballleague.com/v1`). The feed behind womensprobaseballleague.com: schedule, standings, leaders, teams, players, season statistics, and box scores with every play and pitch; 2026 is the league's first season. 10 operations, no key. No terms found for the feed: live calls only, no bulk pulls, no published files. | sdv-internal-refs `wpbl/` (`_intake/rest_catalog.py`, captures 2026-12-25) |
 
 ## Basketball
 
@@ -168,6 +169,17 @@ ESPN's cricket coverage rides the ESPN specs above. This is the open ball-by-bal
 | Spec | API | Source |
 |---|---|---|
 | `cricsheet.openapi.yaml` | **Cricsheet** (`cricsheet.org`). Zip and CSV downloads, not a query API: one archive of JSON match files per competition with every delivery (about 23,700 matches), and registers mapping people and venues to Cricinfo and other ids. Match ids are Cricinfo's and ESPN's. A response schema is the rows read out of the file (`x-file-data`). 6 operations, no key. ODC Attribution License 1.0: republishing allowed with credit. | sdv-internal-refs `cricsheet/` (`_intake/rest_catalog.py`, captures 2026-12-22) |
+
+## Soccer
+
+| Spec | API | Source |
+|---|---|---|
+| `mls-mlssoccer.openapi.yaml` | **MLS** (`stats-api`, `sportapi` and `dapi.mlssoccer.com`): competitions, seasons, standings, matches, clubs, rosters, and per match every shot with its location and xG, fouls, cards, corners and substitutions. No key. The MLS terms allow personal, noncommercial use: live calls only, no published files. 13 paths. | sdv-internal-refs `mls/` |
+| `nwsl-statsperform-sdp.openapi.yaml` | **NWSL** (`api-sdp.nwslsoccer.com`, StatsPerform): competitions, seasons, matches, standings, team and player statistics, lineups. No key. 9 paths. | sdv-internal-refs `nwsl/` |
+| `asa-american-soccer-analysis.openapi.yaml` | **American Soccer Analysis** (`app.americansocceranalysis.com`): xG, goals added, xPass and salaries for seven U.S. leagues. No key. 16 paths. | sdv-internal-refs `asa/` |
+| `fifa-api-v3.openapi.yaml` | **FIFA** front-end API v3 (`api.fifa.com`): competitions, seasons, match calendar, live matches, teams, players, stadiums. No key. 9 paths. | sdv-internal-refs `fifa/` |
+| `uefa-frontend.openapi.yaml` | **UEFA** front-end APIs (`comp`, `match`, `standings` and `matchstats.uefa.com`): competitions, teams, players, matches, standings, match statistics. No key. 7 paths. | sdv-internal-refs `uefa/` |
+| `fotmob.openapi.yaml` | **FotMob** (`www.fotmob.com`): the JSON behind its league, match, team and player pages. No key. 14 paths. | sdv-internal-refs `fotmob/` |
 
 ## Lacrosse
 
