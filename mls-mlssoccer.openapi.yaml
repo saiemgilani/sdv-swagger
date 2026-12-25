@@ -308,6 +308,28 @@ components:
             type: object
           type: array
       type: object
+    MatchEvent:
+      properties:
+        event:
+          properties:
+            breaking_off:
+              type: boolean
+            event_id:
+              type: integer
+            event_time:
+              type: string
+            final_result:
+              type: string
+            game_section:
+              type: string
+            minute_of_play:
+              type: string
+          type: object
+        sub_type:
+          type: string
+        type:
+          type: string
+      type: object
     MatchListRow:
       properties:
         away_team_goals:
@@ -1344,6 +1366,42 @@ paths:
                 $ref: '#/components/schemas/Match'
           description: Single match detail incl. lineups + referees (stats-api).
       summary: Single match detail incl. lineups + referees (stats-api).
+      tags:
+      - stats-api
+  /matches/{matchId}/key_events:
+    get:
+      description: Response envelope `{events:[{type,sub_type,event}],match_info,next_page_token}`, newest
+        event first. Positions are meters on a 105 x 68 pitch, not turned to one attacking direction.
+        `xG` was only seen for the MLS regular season. 404 for an unknown match.
+      parameters:
+      - description: Sportec match id (MLS-MAT-*)
+        example: MLS-MAT-0009HM
+        in: path
+        name: matchId
+        required: true
+        schema:
+          type: string
+      - description: Events per page; 1000 returns a whole match
+        in: query
+        name: per_page
+        required: false
+        schema:
+          type: integer
+      - description: '`next_page_token` of the previous page'
+        in: query
+        name: page_token
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MatchEvent'
+          description: 'Key events of one match: shots with location and xG, fouls, cards, substitutions
+            (stats-api).'
+      summary: 'Key events of one match: shots with location and xG, fouls, cards, substitutions (stats-api).'
       tags:
       - stats-api
   /v2/content/en-us/seasons:

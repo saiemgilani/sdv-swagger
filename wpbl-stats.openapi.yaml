@@ -1,0 +1,1934 @@
+components:
+  schemas:
+    Boxscore:
+      properties:
+        boxscore:
+          properties:
+            fetched_at:
+              type: string
+            game_id:
+              type: string
+            game_status:
+              type: string
+            plays:
+              items:
+                properties:
+                  balls:
+                    type: integer
+                  bases_loaded:
+                    type: boolean
+                  bases_occupied:
+                    items:
+                      type: integer
+                    type: array
+                  batter_name:
+                    type: string
+                  event_type:
+                    type: string
+                  first_base:
+                    type: string
+                  fouls:
+                    type: integer
+                  half:
+                    type: string
+                  inning:
+                    type: integer
+                  is_hit:
+                    type: boolean
+                  is_scoring_play:
+                    type: boolean
+                  narrative:
+                    type: string
+                  outs:
+                    type: integer
+                  pitch_events:
+                    items:
+                      properties:
+                        code:
+                          type: string
+                        description:
+                          type: string
+                        sequence:
+                          type: integer
+                        type:
+                          type: string
+                      type: object
+                    type: array
+                  pitch_sequence:
+                    type: string
+                  pitcher_name:
+                    type: string
+                  runs_scored:
+                    type: integer
+                  second_base:
+                    type: string
+                  sequence:
+                    type: integer
+                  strikes:
+                    type: integer
+                  team_id:
+                    type: string
+                  third_base:
+                    type: string
+                type: object
+              type: array
+            provider:
+              type: string
+            source_updated_at:
+              type: string
+            status:
+              properties:
+                away_runs:
+                  type: integer
+                balls:
+                  type: integer
+                bases_loaded:
+                  type: boolean
+                bases_occupied:
+                  items: {}
+                  type: array
+                batter_name:
+                  type: string
+                batting_team_id:
+                  type: string
+                complete:
+                  type: boolean
+                first_base:
+                  type: string
+                half:
+                  type: string
+                home_runs:
+                  type: integer
+                inning:
+                  type: integer
+                outs:
+                  type: integer
+                pitcher_name:
+                  type: string
+                second_base:
+                  type: string
+                strikes:
+                  type: integer
+                third_base:
+                  type: string
+              type: object
+            teams:
+              items:
+                properties:
+                  code:
+                    type: string
+                  id:
+                    type: string
+                  line:
+                    items:
+                      properties:
+                        inning:
+                          type: integer
+                        runs:
+                          type: integer
+                      type: object
+                    type: array
+                  name:
+                    type: string
+                  players:
+                    items:
+                      properties:
+                        bats:
+                          type: string
+                        fielding:
+                          properties:
+                            a:
+                              type: string
+                            e:
+                              type: string
+                            indp:
+                              type: string
+                            po:
+                              type: string
+                            sba:
+                              type: string
+                          type: object
+                        hitting:
+                          properties:
+                            ab:
+                              type: string
+                            bb:
+                              type: string
+                            double:
+                              type: string
+                            fly:
+                              type: string
+                            ground:
+                              type: string
+                            h:
+                              type: string
+                            hitdp:
+                              type: string
+                            hr:
+                              type: string
+                            kl:
+                              type: string
+                            obp:
+                              type: string
+                            ops:
+                              type: string
+                            r:
+                              type: string
+                            rbi:
+                              type: string
+                            sb:
+                              type: string
+                            sf:
+                              type: string
+                            slg:
+                              type: string
+                            so:
+                              type: string
+                          type: object
+                        id:
+                          type: string
+                        name:
+                          type: string
+                        pitching:
+                          properties:
+                            ab:
+                              type: string
+                            appear:
+                              type: string
+                            bb:
+                              type: string
+                            bf:
+                              type: string
+                            bk:
+                              type: string
+                            double:
+                              type: string
+                            er:
+                              type: string
+                            fly:
+                              type: string
+                            ground:
+                              type: string
+                            gs:
+                              type: string
+                            h:
+                              type: string
+                            hr:
+                              type: string
+                            ip:
+                              type: string
+                            kl:
+                              type: string
+                            loss:
+                              type: string
+                            pitches:
+                              type: string
+                            r:
+                              type: string
+                            sfa:
+                              type: string
+                            so:
+                              type: string
+                            strikes:
+                              type: string
+                            whip:
+                              type: string
+                            win:
+                              type: string
+                            wp:
+                              type: string
+                          type: object
+                        position:
+                          type: string
+                        profile_url:
+                          type: string
+                        short_name:
+                          type: string
+                        spot:
+                          type: string
+                        throws:
+                          type: string
+                        uniform:
+                          type: string
+                      type: object
+                    type: array
+                  record:
+                    type: string
+                  side:
+                    type: string
+                  starters:
+                    items:
+                      properties:
+                        name:
+                          type: string
+                        position:
+                          type: string
+                        spot:
+                          type: string
+                        uniform:
+                          type: string
+                      type: object
+                    type: array
+                  team_url:
+                    type: string
+                  totals:
+                    properties:
+                      batting:
+                        properties:
+                          ab:
+                            type: string
+                          bb:
+                            type: string
+                          cs:
+                            type: string
+                          double:
+                            type: string
+                          fly:
+                            type: string
+                          gdp:
+                            type: string
+                          ground:
+                            type: string
+                          h:
+                            type: string
+                          hbp:
+                            type: string
+                          hitdp:
+                            type: string
+                          hittp:
+                            type: string
+                          hr:
+                            type: string
+                          ibb:
+                            type: string
+                          kl:
+                            type: string
+                          picked:
+                            type: string
+                          r:
+                            type: string
+                          rbi:
+                            type: string
+                          sb:
+                            type: string
+                          sf:
+                            type: string
+                          sh:
+                            type: string
+                          so:
+                            type: string
+                          triple:
+                            type: string
+                        type: object
+                      errors:
+                        type: integer
+                      fielding:
+                        properties:
+                          a:
+                            type: string
+                          ci:
+                            type: string
+                          e:
+                            type: string
+                          indp:
+                            type: string
+                          pb:
+                            type: string
+                          po:
+                            type: string
+                          sba:
+                            type: string
+                        type: object
+                      hits:
+                        type: integer
+                      left_on_base:
+                        type: integer
+                      pitching:
+                        properties:
+                          ab:
+                            type: string
+                          bb:
+                            type: string
+                          bf:
+                            type: string
+                          bk:
+                            type: string
+                          double:
+                            type: string
+                          er:
+                            type: string
+                          fly:
+                            type: string
+                          gdp:
+                            type: string
+                          ground:
+                            type: string
+                          h:
+                            type: string
+                          hbp:
+                            type: string
+                          hr:
+                            type: string
+                          ibb:
+                            type: string
+                          ip:
+                            type: string
+                          kl:
+                            type: string
+                          picked:
+                            type: string
+                          pitches:
+                            type: string
+                          r:
+                            type: string
+                          sfa:
+                            type: string
+                          sha:
+                            type: string
+                          so:
+                            type: string
+                          strikes:
+                            type: string
+                          triple:
+                            type: string
+                          wp:
+                            type: string
+                        type: object
+                      runs:
+                        type: integer
+                    type: object
+                type: object
+              type: array
+          type: object
+      type: object
+    Games:
+      properties:
+        count:
+          type: integer
+        games:
+          items:
+            properties:
+              away_team_id:
+                type: string
+              away_team_name:
+                type: string
+              away_team_url:
+                type: string
+              completed_at:
+                type: string
+              counts_in_standings:
+                type: boolean
+              game_id:
+                type: string
+              game_type:
+                type: string
+              home_team_id:
+                type: string
+              home_team_name:
+                type: string
+              home_team_url:
+                type: string
+              presto_data:
+                properties:
+                  address:
+                    type: string
+                  city:
+                    type: string
+                  eventId:
+                    type: string
+                  eventType:
+                    properties:
+                      isConference:
+                        type: boolean
+                      isDivision:
+                        type: boolean
+                      isNational:
+                        type: boolean
+                      isNeutral:
+                        type: boolean
+                      isOverall:
+                        type: boolean
+                      isPostSeason:
+                        type: boolean
+                      isRegional:
+                        type: boolean
+                      isSuspended:
+                        type: boolean
+                      isWeatherDelay:
+                        type: boolean
+                      noContest:
+                        type: boolean
+                      statsCount:
+                        type: boolean
+                    type: object
+                  eventTypeCode:
+                    type: string
+                  eventTypeDescription:
+                    type: string
+                  lastUpdatedDateTime:
+                    type: string
+                  links:
+                    x-observed: null in every capture
+                  notes:
+                    type: string
+                  ranks:
+                    properties:
+                      conferenceAway:
+                        x-observed: null in every capture
+                      conferenceHome:
+                        x-observed: null in every capture
+                      divisionAway:
+                        x-observed: null in every capture
+                      divisionHome:
+                        x-observed: null in every capture
+                      nationalAway:
+                        x-observed: null in every capture
+                      nationalHome:
+                        x-observed: null in every capture
+                      regionalAway:
+                        x-observed: null in every capture
+                      regionalHome:
+                        x-observed: null in every capture
+                    type: object
+                  score:
+                    properties:
+                      away:
+                        type: string
+                      home:
+                        type: string
+                    type: object
+                  seasonId:
+                    type: string
+                  sportId:
+                    type: string
+                  startDateTime:
+                    type: string
+                  stateCountry:
+                    type: string
+                  status:
+                    type: string
+                  statusCode:
+                    type: integer
+                  tba:
+                    type: boolean
+                  teams:
+                    properties:
+                      awayTeam:
+                        properties:
+                          apiAccess:
+                            items:
+                              type: string
+                            type: array
+                          logo:
+                            type: string
+                          season:
+                            properties:
+                              endDate:
+                                type: string
+                              organization:
+                                properties:
+                                  id:
+                                    type: string
+                                  name:
+                                    type: string
+                                  shortName:
+                                    type: string
+                                type: object
+                              previousSeasonId:
+                                type: string
+                              seasonId:
+                                type: string
+                              seasonName:
+                                type: string
+                              sport:
+                                properties:
+                                  rpiSport:
+                                    properties:
+                                      id:
+                                        type: string
+                                      name:
+                                        type: string
+                                      seasonSportId:
+                                        type: string
+                                    type: object
+                                  sportId:
+                                    type: string
+                                  sportName:
+                                    type: string
+                                  statcode:
+                                    type: integer
+                                type: object
+                              startDate:
+                                type: string
+                            type: object
+                          seasonId:
+                            type: string
+                          teamId:
+                            type: string
+                          teamName:
+                            type: string
+                        type:
+                        - object
+                        - 'null'
+                      homeTeam:
+                        properties:
+                          apiAccess:
+                            items:
+                              type: string
+                            type: array
+                          logo:
+                            type: string
+                          season:
+                            properties:
+                              endDate:
+                                type: string
+                              organization:
+                                properties:
+                                  id:
+                                    type: string
+                                  name:
+                                    type: string
+                                  shortName:
+                                    type: string
+                                type: object
+                              previousSeasonId:
+                                type: string
+                              seasonId:
+                                type: string
+                              seasonName:
+                                type: string
+                              sport:
+                                properties:
+                                  rpiSport:
+                                    properties:
+                                      id:
+                                        type: string
+                                      name:
+                                        type: string
+                                      seasonSportId:
+                                        type: string
+                                    type: object
+                                  sportId:
+                                    type: string
+                                  sportName:
+                                    type: string
+                                  statcode:
+                                    type: integer
+                                type: object
+                              startDate:
+                                type: string
+                            type: object
+                          seasonId:
+                            type: string
+                          teamId:
+                            type: string
+                          teamName:
+                            type: string
+                        type:
+                        - object
+                        - 'null'
+                    type: object
+                  timeZone:
+                    type: string
+                  timeZoneDisplay:
+                    type: string
+                  venue:
+                    type: string
+                  zipCode:
+                    type: string
+                type: object
+              provider:
+                type: string
+              scheduled_start:
+                type: string
+              season_id:
+                type: string
+              state:
+                properties:
+                  away_score:
+                    type: integer
+                  batter_id:
+                    type: string
+                  game_id:
+                    type: string
+                  half:
+                    type: string
+                  home_score:
+                    type: integer
+                  inning:
+                    type: integer
+                  outs:
+                    type: integer
+                  status:
+                    type: string
+                  updated_at:
+                    type: string
+                type: object
+              status:
+                type: string
+              updated_at:
+                type: string
+              venue:
+                type: string
+            type: object
+          type: array
+      type: object
+    Leaders:
+      properties:
+        calculation_version:
+          type: string
+        count:
+          type: integer
+        direction:
+          type: string
+        leaders:
+          items:
+            properties:
+              games_played:
+                type: integer
+              outs_pitched:
+                type: integer
+              player_id:
+                type: string
+              player_name:
+                type: string
+              profile_url:
+                type: string
+              provider_player_id:
+                type: string
+              rank:
+                type: integer
+              team_ids:
+                items:
+                  type: string
+                type: array
+              tied:
+                type: boolean
+              value:
+                type: number
+            type: object
+          type: array
+        qualification:
+          type: string
+        season_id:
+          type: string
+        source_through:
+          type: string
+        stat:
+          type: string
+      type: object
+    Player:
+      properties:
+        career_id:
+          type: string
+        dob:
+          type: string
+        first_name:
+          type: string
+        has_stats:
+          type: boolean
+        headshot_url:
+          type: string
+        height:
+          type: string
+        hometown:
+          type: string
+        is_active:
+          type: boolean
+        is_starter:
+          type: boolean
+        last_name:
+          type: string
+        player_id:
+          type: string
+        player_status:
+          type: string
+        position:
+          type: string
+        presto_data:
+          properties:
+            active:
+              type: boolean
+            apiAccess:
+              items:
+                type: string
+              type: array
+            attributes:
+              x-observed: null in every capture
+            careerId:
+              x-observed: null in every capture
+            data:
+              properties:
+                bats:
+                  type: string
+                born:
+                  type: string
+                height:
+                  type: string
+                hometown:
+                  type: string
+                throws:
+                  type: string
+                weight:
+                  type: string
+              type: object
+            dateCreated:
+              type: string
+            dob:
+              type: string
+            firstName:
+              type: string
+            hasStats:
+              type: boolean
+            headshot:
+              x-observed: null in every capture
+            height:
+              x-observed: null in every capture
+            hometown:
+              x-observed: null in every capture
+            lastName:
+              type: string
+            playerId:
+              type: string
+            playerStatus:
+              type: string
+            position:
+              type: string
+            show:
+              type: boolean
+            sportCode:
+              type: integer
+            starter:
+              type: boolean
+            statsURL:
+              x-observed: null in every capture
+            summary:
+              x-observed: null in every capture
+            teamId:
+              type: string
+            uniform:
+              type: string
+            url:
+              x-observed: null in every capture
+            weight:
+              x-observed: null in every capture
+            year:
+              type: string
+          type: object
+        profile_url:
+          type: string
+        stats_url:
+          type: string
+        summary:
+          type: string
+        team_id:
+          type: string
+        uniform:
+          type: string
+        updated_at:
+          type: string
+        weight:
+          type: string
+        year:
+          type: string
+      type: object
+    PlayerStats:
+      properties:
+        aggregation:
+          type: string
+        batting:
+          properties:
+            at_bats:
+              type: integer
+            batter_lob:
+              type: integer
+            batting_average:
+              type: integer
+            caught_stealing:
+              type: integer
+            doubles:
+              type: integer
+            games_played:
+              type: integer
+            games_started:
+              type: integer
+            hit_by_pitch:
+              type: integer
+            hits:
+              type: integer
+            hits_per_game:
+              type: integer
+            home_runs:
+              type: integer
+            on_base_percentage:
+              type: integer
+            ops:
+              type: integer
+            plate_appearances:
+              type: integer
+            rbi:
+              type: integer
+            runs:
+              type: integer
+            runs_per_game:
+              type: integer
+            sacrifice_flies:
+              type: integer
+            sacrifice_hits:
+              type: integer
+            slugging_percentage:
+              type: integer
+            stolen_bases:
+              type: integer
+            strikeouts:
+              type: integer
+            total_bases:
+              type: integer
+            triples:
+              type: integer
+            walks:
+              type: integer
+          type: object
+        calculation_version:
+          type: string
+        fielding:
+          properties:
+            assists:
+              type: integer
+            caught_stealing:
+              type: integer
+            double_plays:
+              type: integer
+            errors:
+              type: integer
+            fielding_percentage:
+              type: integer
+            games_played:
+              type: integer
+            games_started:
+              type: integer
+            passed_balls:
+              type: integer
+            putouts:
+              type: integer
+            stolen_bases_allowed:
+              type: integer
+            total_chances:
+              type: integer
+          type: object
+        pitching:
+          properties:
+            batters_faced:
+              type: integer
+            earned_runs:
+              type: integer
+            era:
+              type: number
+            games_played:
+              type: integer
+            games_started:
+              type: integer
+            hits_allowed:
+              type: integer
+            home_runs_allowed:
+              type: integer
+            innings_pitched:
+              type: string
+            losses:
+              type: integer
+            outs_pitched:
+              type: integer
+            pitch_count:
+              type: integer
+            pitcher_lob:
+              type: integer
+            runs_allowed:
+              type: integer
+            saves:
+              type: integer
+            strikeouts:
+              type: integer
+            walks:
+              type: integer
+            wins:
+              type: integer
+          type: object
+        player_id:
+          type: string
+        player_name:
+          type: string
+        profile_url:
+          type: string
+        provider_player_id:
+          type: string
+        season_id:
+          type: string
+        source_through:
+          type: string
+        team_splits:
+          items:
+            properties:
+              batting:
+                properties:
+                  at_bats:
+                    type: integer
+                  batter_lob:
+                    type: integer
+                  batting_average:
+                    type: integer
+                  caught_stealing:
+                    type: integer
+                  doubles:
+                    type: integer
+                  games_played:
+                    type: integer
+                  games_started:
+                    type: integer
+                  hit_by_pitch:
+                    type: integer
+                  hits:
+                    type: integer
+                  hits_per_game:
+                    type: integer
+                  home_runs:
+                    type: integer
+                  on_base_percentage:
+                    type: integer
+                  ops:
+                    type: integer
+                  plate_appearances:
+                    type: integer
+                  rbi:
+                    type: integer
+                  runs:
+                    type: integer
+                  runs_per_game:
+                    type: integer
+                  sacrifice_flies:
+                    type: integer
+                  sacrifice_hits:
+                    type: integer
+                  slugging_percentage:
+                    type: integer
+                  stolen_bases:
+                    type: integer
+                  strikeouts:
+                    type: integer
+                  total_bases:
+                    type: integer
+                  triples:
+                    type: integer
+                  walks:
+                    type: integer
+                type: object
+              fielding:
+                properties:
+                  assists:
+                    type: integer
+                  caught_stealing:
+                    type: integer
+                  double_plays:
+                    type: integer
+                  errors:
+                    type: integer
+                  fielding_percentage:
+                    type: integer
+                  games_played:
+                    type: integer
+                  games_started:
+                    type: integer
+                  passed_balls:
+                    type: integer
+                  putouts:
+                    type: integer
+                  stolen_bases_allowed:
+                    type: integer
+                  total_chances:
+                    type: integer
+                type: object
+              pitching:
+                properties:
+                  batters_faced:
+                    type: integer
+                  earned_runs:
+                    type: integer
+                  era:
+                    type: number
+                  games_played:
+                    type: integer
+                  games_started:
+                    type: integer
+                  hits_allowed:
+                    type: integer
+                  home_runs_allowed:
+                    type: integer
+                  innings_pitched:
+                    type: string
+                  losses:
+                    type: integer
+                  outs_pitched:
+                    type: integer
+                  pitch_count:
+                    type: integer
+                  pitcher_lob:
+                    type: integer
+                  runs_allowed:
+                    type: integer
+                  saves:
+                    type: integer
+                  strikeouts:
+                    type: integer
+                  walks:
+                    type: integer
+                  wins:
+                    type: integer
+                type: object
+              team_id:
+                type: string
+              team_url:
+                type: string
+            type: object
+          type: array
+      type: object
+    Seasons:
+      properties:
+        default_season_id:
+          type: string
+        seasons:
+          items:
+            properties:
+              name:
+                type: string
+              season_id:
+                type: string
+            type: object
+          type: array
+      type: object
+    Standings:
+      properties:
+        calculation_version:
+          type: string
+        count:
+          type: integer
+        provisional:
+          type: boolean
+        scope:
+          type: string
+        season_id:
+          type: string
+        source_through:
+          type: string
+        standings:
+          items:
+            properties:
+              away:
+                properties:
+                  losses:
+                    type: integer
+                  ties:
+                    type: integer
+                  wins:
+                    type: integer
+                type: object
+              errors:
+                type: integer
+              games_behind:
+                type: integer
+              games_played:
+                type: integer
+              hits_for:
+                type: integer
+              home:
+                properties:
+                  losses:
+                    type: integer
+                  ties:
+                    type: integer
+                  wins:
+                    type: integer
+                type: object
+              last_ten:
+                properties:
+                  losses:
+                    type: integer
+                  ties:
+                    type: integer
+                  wins:
+                    type: integer
+                type: object
+              logo_url:
+                type: string
+              losses:
+                type: integer
+              rank:
+                type: integer
+              run_differential:
+                type: integer
+              runs_against:
+                type: integer
+              runs_for:
+                type: integer
+              streak:
+                properties:
+                  length:
+                    type: integer
+                  type:
+                    type: string
+                type: object
+              team_id:
+                type: string
+              team_lob:
+                type: integer
+              team_name:
+                type: string
+              team_url:
+                type: string
+              tied:
+                type: boolean
+              ties:
+                type: integer
+              winning_percentage:
+                type: number
+              wins:
+                type: integer
+            type: object
+          type: array
+        tie_policy:
+          type: string
+        tiebreak_policy:
+          type: string
+      type: object
+    TeamPlayers:
+      properties:
+        count:
+          type: integer
+        players:
+          items:
+            properties:
+              career_id:
+                type: string
+              dob:
+                type: string
+              first_name:
+                type: string
+              has_stats:
+                type: boolean
+              headshot_url:
+                type: string
+              height:
+                type: string
+              hometown:
+                type: string
+              is_active:
+                type: boolean
+              is_starter:
+                type: boolean
+              last_name:
+                type: string
+              player_id:
+                type: string
+              player_status:
+                type: string
+              position:
+                type: string
+              presto_data:
+                properties:
+                  active:
+                    type: boolean
+                  apiAccess:
+                    items:
+                      type: string
+                    type: array
+                  attributes:
+                    x-observed: null in every capture
+                  careerId:
+                    type:
+                    - string
+                    - 'null'
+                  data:
+                    properties:
+                      bats:
+                        type: string
+                      born:
+                        type: string
+                      height:
+                        type: string
+                      hometown:
+                        type: string
+                      throws:
+                        type: string
+                      weight:
+                        type: string
+                    type: object
+                  dateCreated:
+                    type: string
+                  dob:
+                    type: string
+                  firstName:
+                    type: string
+                  hasStats:
+                    type: boolean
+                  headshot:
+                    x-observed: null in every capture
+                  height:
+                    x-observed: null in every capture
+                  hometown:
+                    x-observed: null in every capture
+                  lastName:
+                    type: string
+                  playerId:
+                    type: string
+                  playerStatus:
+                    type: string
+                  position:
+                    type: string
+                  show:
+                    type: boolean
+                  sportCode:
+                    type: integer
+                  starter:
+                    type: boolean
+                  statsURL:
+                    x-observed: null in every capture
+                  summary:
+                    x-observed: null in every capture
+                  teamId:
+                    type: string
+                  uniform:
+                    type: string
+                  url:
+                    x-observed: null in every capture
+                  weight:
+                    x-observed: null in every capture
+                  year:
+                    type: string
+                type: object
+              profile_url:
+                type: string
+              stats_url:
+                type: string
+              summary:
+                type: string
+              team_id:
+                type: string
+              uniform:
+                type: string
+              updated_at:
+                type: string
+              weight:
+                type: string
+              year:
+                type: string
+            type: object
+          type: array
+      type: object
+    TeamStats:
+      properties:
+        aggregation:
+          type: string
+        batting:
+          properties:
+            at_bats:
+              type: integer
+            batter_lob:
+              type: integer
+            batting_average:
+              type: number
+            caught_stealing:
+              type: integer
+            doubles:
+              type: integer
+            games_played:
+              type: integer
+            games_started:
+              type: integer
+            hit_by_pitch:
+              type: integer
+            hits:
+              type: integer
+            hits_per_game:
+              type: number
+            home_runs:
+              type: integer
+            on_base_percentage:
+              type: number
+            ops:
+              type: number
+            plate_appearances:
+              type: integer
+            rbi:
+              type: integer
+            runs:
+              type: integer
+            runs_per_game:
+              type: number
+            sacrifice_flies:
+              type: integer
+            sacrifice_hits:
+              type: integer
+            slugging_percentage:
+              type: integer
+            stolen_bases:
+              type: integer
+            strikeouts:
+              type: integer
+            total_bases:
+              type: integer
+            triples:
+              type: integer
+            walks:
+              type: integer
+          type: object
+        calculation_version:
+          type: string
+        fielding:
+          properties:
+            assists:
+              type: integer
+            caught_stealing:
+              type: integer
+            double_plays:
+              type: integer
+            errors:
+              type: integer
+            fielding_percentage:
+              type: number
+            games_played:
+              type: integer
+            games_started:
+              type: integer
+            passed_balls:
+              type: integer
+            putouts:
+              type: integer
+            stolen_bases_allowed:
+              type: integer
+            total_chances:
+              type: integer
+          type: object
+        pitching:
+          properties:
+            batters_faced:
+              type: integer
+            earned_runs:
+              type: integer
+            era:
+              type: number
+            games_played:
+              type: integer
+            games_started:
+              type: integer
+            hits_allowed:
+              type: integer
+            home_runs_allowed:
+              type: integer
+            innings_pitched:
+              type: string
+            losses:
+              type: integer
+            outs_pitched:
+              type: integer
+            pitch_count:
+              type: integer
+            pitcher_lob:
+              type: integer
+            runs_allowed:
+              type: integer
+            saves:
+              type: integer
+            strikeouts:
+              type: integer
+            walks:
+              type: integer
+            wins:
+              type: integer
+          type: object
+        season_id:
+          type: string
+        source_through:
+          type: string
+        standing:
+          properties:
+            away:
+              properties:
+                losses:
+                  type: integer
+                ties:
+                  type: integer
+                wins:
+                  type: integer
+              type: object
+            errors:
+              type: integer
+            games_behind:
+              type: integer
+            games_played:
+              type: integer
+            hits_for:
+              type: integer
+            home:
+              properties:
+                losses:
+                  type: integer
+                ties:
+                  type: integer
+                wins:
+                  type: integer
+              type: object
+            last_ten:
+              properties:
+                losses:
+                  type: integer
+                ties:
+                  type: integer
+                wins:
+                  type: integer
+              type: object
+            logo_url:
+              type: string
+            losses:
+              type: integer
+            rank:
+              type: integer
+            run_differential:
+              type: integer
+            runs_against:
+              type: integer
+            runs_for:
+              type: integer
+            streak:
+              properties:
+                length:
+                  type: integer
+                type:
+                  type: string
+              type: object
+            team_id:
+              type: string
+            team_lob:
+              type: integer
+            team_name:
+              type: string
+            team_url:
+              type: string
+            tied:
+              type: boolean
+            ties:
+              type: integer
+            winning_percentage:
+              type: number
+            wins:
+              type: integer
+          type: object
+        team_id:
+          type: string
+        team_url:
+          type: string
+      type: object
+    Teams:
+      properties:
+        count:
+          type: integer
+        teams:
+          items:
+            properties:
+              color:
+                type: string
+              conference:
+                type: string
+              conference_record:
+                type: string
+              division:
+                type: string
+              logo_url:
+                type: string
+              losses:
+                type: integer
+              presto_data:
+                properties:
+                  apiAccess:
+                    items:
+                      type: string
+                    type: array
+                  color:
+                    x-observed: null in every capture
+                  conference:
+                    x-observed: null in every capture
+                  dateCreated:
+                    type: string
+                  division:
+                    x-observed: null in every capture
+                  logo:
+                    type: string
+                  naiaConference:
+                    x-observed: null in every capture
+                  naiaDivision:
+                    x-observed: null in every capture
+                  njcaaConference:
+                    x-observed: null in every capture
+                  njcaaDivision:
+                    x-observed: null in every capture
+                  players:
+                    x-observed: null in every capture
+                  region:
+                    x-observed: null in every capture
+                  rpi:
+                    properties:
+                      institutionId:
+                        x-observed: null in every capture
+                      rpiId:
+                        type: string
+                      teamName:
+                        type: string
+                      value:
+                        type: string
+                    type: object
+                  season:
+                    properties:
+                      endDate:
+                        type: string
+                      organization:
+                        properties:
+                          id:
+                            type: string
+                          name:
+                            type: string
+                          shortName:
+                            type: string
+                        type: object
+                      previousSeasonId:
+                        type: string
+                      seasonId:
+                        type: string
+                      seasonName:
+                        type: string
+                      sport:
+                        properties:
+                          rpiSport:
+                            properties:
+                              id:
+                                type: string
+                              name:
+                                type: string
+                              seasonSportId:
+                                type: string
+                            type: object
+                          sportId:
+                            type: string
+                          sportName:
+                            type: string
+                          statcode:
+                            type: integer
+                        type: object
+                      startDate:
+                        type: string
+                    type: object
+                  seasonId:
+                    type: string
+                  sportId:
+                    type: string
+                  teamId:
+                    type: string
+                  teamName:
+                    type: string
+                type: object
+              record:
+                type: string
+              region:
+                type: string
+              rpi_id:
+                type: string
+              rpi_value:
+                type: string
+              season_id:
+                type: string
+              sport_id:
+                type: string
+              streak:
+                type: string
+              team_id:
+                type: string
+              team_name:
+                type: string
+              team_url:
+                type: string
+              ties:
+                type: integer
+              updated_at:
+                type: string
+              wins:
+                type: integer
+            type: object
+          type: array
+      type: object
+info:
+  description: 'The feed the Women''s Pro Baseball League''s own site draws its schedule, standings, leaders,
+    teams, players, season statistics and box scores from: every play and pitch of the 2026 season, the
+    league''s first. No key. The league''s stats provider is Presto Sports, whose own record is nested
+    in many answers (`presto_data`). Shapes from the short excerpts in wpbl/captures/. Not official or
+    supported.'
+  title: Women's Pro Baseball League stats (stats.womensprobaseballleague.com)
+  version: '2026-12-25'
+openapi: 3.1.0
+paths:
+  /games:
+    get:
+      description: 'The games; start time, venue, teams, status and score. sdv-py: `wpbl_schedule`.'
+      operationId: Games
+      parameters:
+      - description: Season id, from Seasons. Without it the feed answers for every season.
+        example: c9sgab9f9yx00z75
+        in: query
+        name: season_id
+        required: false
+        schema:
+          type: string
+      - description: Most games to answer with. 50 when left out, and nothing in the answer says that
+          the list was cut.
+        example: 200
+        in: query
+        name: limit
+        required: false
+        schema:
+          type: integer
+      - description: Games to skip.
+        in: query
+        name: offset
+        required: false
+        schema:
+          type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Games'
+          description: OK
+      summary: The games; start time, venue, teams, status and score.
+      x-rows: games
+  /games/{game_id}/boxscore:
+    get:
+      description: 'One game; line score, batting, pitching and fielding lines, every play and every pitch.
+        sdv-py: `wpbl_play_by_play`.'
+      operationId: Boxscore
+      parameters:
+      - description: Game id, from Games.
+        example: 8alsgvzc90ypwphl
+        in: path
+        name: game_id
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Boxscore'
+          description: OK
+      summary: One game; line score, batting, pitching and fielding lines, every play and every pitch.
+      x-rows: boxscore.plays
+  /players/{player_id}:
+    get:
+      description: 'One player; team, position, uniform, batting and throwing hand. sdv-py: `wpbl_player`.'
+      operationId: Player
+      parameters:
+      - description: Player id, from TeamPlayers. A player has another id in the playoffs.
+        example: ow19tkcctx9fd643
+        in: path
+        name: player_id
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Player'
+          description: OK
+      summary: One player; team, position, uniform, batting and throwing hand.
+      x-rows: ''
+  /players/{player_id}/stats:
+    get:
+      description: 'A player''s season totals; batting, pitching and fielding. sdv-py: `wpbl_player_stats`.'
+      operationId: PlayerStats
+      parameters:
+      - description: Player id, from TeamPlayers. A player has another id in the playoffs.
+        example: ow19tkcctx9fd643
+        in: path
+        name: player_id
+        required: true
+        schema:
+          type: string
+      - description: Season id, from Seasons. The playoffs are a season of their own.
+        example: c9sgab9f9yx00z75
+        in: query
+        name: season_id
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PlayerStats'
+          description: OK
+      summary: A player's season totals; batting, pitching and fielding.
+      x-rows: ''
+  /seasons:
+    get:
+      description: 'The league''s seasons and the default one. sdv-py: `wpbl_seasons`.'
+      operationId: Seasons
+      parameters: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Seasons'
+          description: OK
+      summary: The league's seasons and the default one.
+      x-rows: seasons
+  /seasons/{season_id}/leaders:
+    get:
+      description: 'A season''s leaders in one statistic. sdv-py: `wpbl_leaders`.'
+      operationId: Leaders
+      parameters:
+      - description: Season id, from Seasons. The playoffs are a season of their own.
+        example: c9sgab9f9yx00z75
+        in: path
+        name: season_id
+        required: true
+        schema:
+          type: string
+      - description: Statistic to rank by. strikeouts are the pitcher's.
+        example: era
+        in: query
+        name: stat
+        required: false
+        schema:
+          enum:
+          - home_runs
+          - runs
+          - hits
+          - rbi
+          - stolen_bases
+          - era
+          - strikeouts
+          - wins
+          - saves
+          - fielding_percentage
+          - errors
+          type: string
+      - description: Most players to answer with.
+        example: 25
+        in: query
+        name: limit
+        required: false
+        schema:
+          type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Leaders'
+          description: OK
+      summary: A season's leaders in one statistic.
+      x-rows: leaders
+  /seasons/{season_id}/standings:
+    get:
+      description: 'A season''s table; record, runs for and against, home and away splits and streak.
+        sdv-py: `wpbl_standings`.'
+      operationId: Standings
+      parameters:
+      - description: Season id, from Seasons. The playoffs are a season of their own.
+        example: c9sgab9f9yx00z75
+        in: path
+        name: season_id
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Standings'
+          description: OK
+      summary: A season's table; record, runs for and against, home and away splits and streak.
+      x-rows: standings
+  /teams:
+    get:
+      description: 'The teams of a season, with ids and logos. sdv-py: `wpbl_teams`.'
+      operationId: Teams
+      parameters:
+      - description: Season id, from Seasons. Without it the feed answers for every season.
+        example: c9sgab9f9yx00z75
+        in: query
+        name: season_id
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Teams'
+          description: OK
+      summary: The teams of a season, with ids and logos.
+      x-rows: teams
+  /teams/{team_id}/players:
+    get:
+      description: 'A team''s players; position, uniform, batting and throwing hand. sdv-py: `wpbl_roster`.'
+      operationId: TeamPlayers
+      parameters:
+      - description: Team id, from Teams. A team has another id in the playoffs.
+        example: 9f08or2mffx81409
+        in: path
+        name: team_id
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TeamPlayers'
+          description: OK
+      summary: A team's players; position, uniform, batting and throwing hand.
+      x-rows: players
+  /teams/{team_id}/stats:
+    get:
+      description: 'A team''s record and season totals; batting, pitching and fielding. sdv-py: `wpbl_team_stats`.'
+      operationId: TeamStats
+      parameters:
+      - description: Team id, from Teams. A team has another id in the playoffs.
+        example: 9f08or2mffx81409
+        in: path
+        name: team_id
+        required: true
+        schema:
+          type: string
+      - description: Season id, from Seasons. The playoffs are a season of their own.
+        example: c9sgab9f9yx00z75
+        in: query
+        name: season_id
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TeamStats'
+          description: OK
+      summary: A team's record and season totals; batting, pitching and fielding.
+      x-rows: ''
+servers:
+- url: https://stats.womensprobaseballleague.com/v1
