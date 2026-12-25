@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: NFL.com API (api.nfl.com) — unofficial
-  version: 0.2.0-rev2026.09
+  version: 0.3.0-rev2026.12
   summary: Reverse-engineered spec for the modern NFL.com data API (NFL "Shield").
   description: |
     Unofficial OpenAPI description of the modern **`api.nfl.com`** ("Shield") data
@@ -26,7 +26,7 @@ info:
     **Live.** The `/football/v2/stats/live/*` game routes and both game-detail
     routes answered during an in-progress game (2026-09-15, DEN@KC) with the
     anonymous token; sample bodies are in `captures/shield/2026-09-14/`.
-  x-nfl-schema-source: code+captured-2026-06+captured-2026-09-14
+  x-nfl-schema-source: code+captured-2026-06+captured-2026-09-14+captured-2026-12-25
   contact:
     name: sdv-internal-refs
   license:
@@ -43,6 +43,8 @@ tags:
     description: /experience game-detail resources.
   - name: live
     description: /live/v1 streaming listings.
+  - name: ngs-trends
+    description: /ngs-trends/trends Next Gen Stats team trends (www.nfl.com/stats/ngs/trends), 2018 on. Live calls only, nothing published.
 security:
   - bearerAuth: []
 paths:
@@ -566,6 +568,113 @@ paths:
       parameters: []
       responses:
         "200": {$ref: "#/components/responses/Object"}
+  /ngs-trends/trends/league/averages/history:
+    get:
+      operationId: getTrendsLeagueAverages
+      summary: "How often the league used each formation, coverage and play type, by season, and the change over one, three and five years (tendencies[], summary[])."
+      tags: [ngs-trends]
+      parameters:
+        - {$ref: "#/components/parameters/trendsSeason"}
+      responses:
+        "200": {$ref: "#/components/responses/Trends"}
+        "400": {description: A required parameter is missing or a value is not one the route has.}
+  /ngs-trends/trends/team/scatter/season:
+    get:
+      operationId: getTrendsMetricTeams
+      summary: "Every team on one tendency for a season, with its results and the league averages (teams[], leagueAverages)."
+      tags: [ngs-trends]
+      parameters:
+        - {$ref: "#/components/parameters/trendsMetric"}
+        - {$ref: "#/components/parameters/trendsSeason"}
+      responses:
+        "200": {$ref: "#/components/responses/Trends"}
+        "400": {description: A required parameter is missing or a value is not one the route has.}
+  /ngs-trends/trends/team/scatter/history:
+    get:
+      operationId: getTrendsTeamMetricHistory
+      summary: "One team on one tendency, a row per season since 2018 (seasons[])."
+      tags: [ngs-trends]
+      parameters:
+        - {$ref: "#/components/parameters/trendsMetric"}
+        - {$ref: "#/components/parameters/trendsTeamId"}
+      responses:
+        "200": {$ref: "#/components/responses/Trends"}
+        "400": {description: A required parameter is missing or a value is not one the route has.}
+  /ngs-trends/trends/teams/performance/week:
+    get:
+      operationId: getTrendsWeeklyPerformance
+      summary: "Expected points by team and week, byes included, with season-to-date ranks (teams[].weeks[])."
+      tags: [ngs-trends]
+      parameters:
+        - {$ref: "#/components/parameters/trendsSeason"}
+        - {$ref: "#/components/parameters/trendsConference"}
+      responses:
+        "200": {$ref: "#/components/responses/Trends"}
+        "400": {description: A required parameter is missing or a value is not one the route has.}
+  /ngs-trends/trends/playoff/season:
+    get:
+      operationId: getTrendsPlayoff
+      summary: "Projected wins and playoff, division, first-seed and first-pick odds (teams[]). No odds for 2018 or 2020."
+      tags: [ngs-trends]
+      parameters:
+        - {$ref: "#/components/parameters/trendsSeason"}
+        - {$ref: "#/components/parameters/trendsConference"}
+      responses:
+        "200": {$ref: "#/components/responses/Trends"}
+        "400": {description: A required parameter is missing or a value is not one the route has.}
+  /ngs-trends/trends/team/summary/season:
+    get:
+      operationId: getTrendsTeamSeason
+      summary: "One team's season: stats, tendencies.{offense,defense} and similarTeamsCurrent.{offense,defense}."
+      tags: [ngs-trends]
+      parameters:
+        - {$ref: "#/components/parameters/trendsTeamId"}
+        - {$ref: "#/components/parameters/trendsSeason"}
+      responses:
+        "200": {$ref: "#/components/responses/Trends"}
+        "400": {description: A required parameter is missing or a value is not one the route has.}
+  /ngs-trends/trends/team/summary/week:
+    get:
+      operationId: getTrendsTeamWeeks
+      summary: "One team's season by week: result, expected points and success rates (weeks[])."
+      tags: [ngs-trends]
+      parameters:
+        - {$ref: "#/components/parameters/trendsTeamId"}
+        - {$ref: "#/components/parameters/trendsSeason"}
+      responses:
+        "200": {$ref: "#/components/responses/Trends"}
+        "400": {description: A required parameter is missing or a value is not one the route has.}
+  /ngs-trends/trends/team/timeline/history:
+    get:
+      operationId: getTrendsTeamTimeline
+      summary: "Dated notes on one team since 2022: signings, trades, coaching and scheme changes (seasons[].{offense,defense}[])."
+      tags: [ngs-trends]
+      parameters:
+        - {$ref: "#/components/parameters/trendsTeamId"}
+      responses:
+        "200": {$ref: "#/components/responses/Trends"}
+        "400": {description: A required parameter is missing or a value is not one the route has.}
+  /ngs-trends/trends/coaches:
+    get:
+      operationId: getTrendsCoaches
+      summary: "Head coaches, coordinators and play callers of the season in progress (coaches[]). Arizona is AZ here, ARI elsewhere."
+      tags: [ngs-trends]
+      parameters:
+        - {$ref: "#/components/parameters/trendsTeamIdOptional"}
+      responses:
+        "200": {$ref: "#/components/responses/Trends"}
+        "400": {description: A required parameter is missing or a value is not one the route has.}
+  /ngs-trends/trends/insights:
+    get:
+      operationId: getTrendsInsights
+      summary: "The newest written insights of a season, at most four (blurbs[]). createdBy / updatedBy can hold staff names or e-mail addresses: drop them."
+      tags: [ngs-trends]
+      parameters:
+        - {$ref: "#/components/parameters/trendsSeason"}
+        - {$ref: "#/components/parameters/trendsTeamIdOptional"}
+      responses:
+        "200": {$ref: "#/components/responses/Trends"}
+        "400": {description: A required parameter is missing or a value is not one the route has.}
 components:
   securitySchemes:
     bearerAuth:
@@ -610,6 +719,42 @@ components:
       in: query
       schema: {type: integer, default: 40}
       description: Page size (max items per page).
+    trendsSeason:
+      name: season
+      in: query
+      schema: {type: integer, minimum: 2018}
+      example: 2025
+      description: Season, named by the year it starts in; omitted, the one in progress.
+    trendsTeamId:
+      name: teamId
+      in: query
+      required: true
+      schema: {type: string, pattern: "^[0-9]{4}$"}
+      example: "0610"
+      description: Four-digit team id with its leading zero (0610 is Buffalo), not the Shield uuid, which the answers carry as `smartId`.
+    trendsTeamIdOptional:
+      name: teamId
+      in: query
+      schema: {type: string, pattern: "^[0-9]{4}$"}
+      example: "0610"
+      description: Four-digit team id with its leading zero; omitted, the whole league.
+    trendsConference:
+      name: conference
+      in: query
+      schema: {type: string, enum: [AFC, NFC]}
+      description: Omitted, both.
+    trendsMetric:
+      name: metric
+      in: query
+      required: true
+      schema:
+        type: string
+        enum: [11Personnel, 12Personnel, 21Personnel, 13Personnel, motion, earlyDownPlayAction, calledPassRate,
+          quickPassing, inBreakingTargets, outBreakingTargets, downfieldPassing, manBlocking, gapBlocking,
+          insideZoneBlocking, outsideZoneBlocking, base, nickel, dime, manCoverage, zoneCoverage, pressCoverage,
+          singleHigh, splitSafety, cover0, blitzRate, pressureRateBlitz, pressureRateNoBlitz]
+      example: motion
+      description: Tendency. `tempo` is in the league and team answers but is a 400 here.
   schemas:
     SeasonTypeStr:
       type: string
@@ -652,6 +797,11 @@ components:
               replays: {type: array, items: {$ref: "#/components/schemas/Item"}}
               homeTeamStandings: {$ref: "#/components/schemas/Item"}
               awayTeamStandings: {$ref: "#/components/schemas/Item"}
+    Trends:
+      description: One object. A season before 2018 or a team it does not have is HTTP 200 with an empty object.
+      content:
+        application/json:
+          schema: {$ref: "#/components/schemas/Item"}
     WeeksWrapper:
       description: Records nested under weeks[] (each week carrying its own list).
       content:
