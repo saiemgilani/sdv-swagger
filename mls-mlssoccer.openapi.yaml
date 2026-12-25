@@ -311,23 +311,293 @@ components:
     MatchEvent:
       properties:
         event:
+          description: Each event type sends its own part of these fields. A penalty nests its shot under
+            `shot_at_goal`.
           properties:
+            assist_player_alias:
+              type: string
+            assist_player_first_name:
+              type: string
+            assist_player_id:
+              type: string
+            assist_player_last_name:
+              type: string
+            assist_type_shot_at_goal:
+              type: string
             breaking_off:
               type: boolean
+            card_color:
+              type: string
+            card_rating:
+              type: string
+            causing_player_first_name:
+              type: string
+            causing_player_id:
+              type: string
+            causing_player_last_name:
+              type: string
+            chance_evaluation:
+              type: string
+            decision_timestamp:
+              type: string
+            distance_to_goal:
+              type: number
             event_id:
               type: integer
             event_time:
               type: string
             final_result:
               type: string
+            foul_type:
+              type: string
+            fouled_alias:
+              type: string
+            fouled_first_name:
+              type: string
+            fouled_id:
+              type: string
+            fouled_last_name:
+              type: string
+            fouler_first_name:
+              type: string
+            fouler_id:
+              type: string
+            fouler_last_name:
+              type: string
             game_section:
+              type: string
+            inside_box:
               type: string
             minute_of_play:
               type: string
+            origin:
+              type: string
+            player_alias:
+              type: string
+            player_first_name:
+              type: string
+            player_id:
+              type: string
+            player_in_first_name:
+              type: string
+            player_in_id:
+              type: string
+            player_in_last_name:
+              type: string
+            player_last_name:
+              type: string
+            player_out_first_name:
+              type: string
+            player_out_id:
+              type: string
+            player_out_last_name:
+              type: string
+            position_x:
+              type: number
+            position_y:
+              type: number
+            prospective_taker_first_name:
+              type: string
+            prospective_taker_id:
+              type: string
+            prospective_taker_last_name:
+              type: string
+            result:
+              type: string
+            second_assist_player_alias:
+              type: string
+            second_assist_player_first_name:
+              type: string
+            second_assist_player_id:
+              type: string
+            second_assist_player_last_name:
+              type: string
+            shot_at_goal:
+              properties:
+                assist_player_alias:
+                  type: string
+                assist_player_first_name:
+                  type: string
+                assist_player_id:
+                  type: string
+                assist_player_last_name:
+                  type: string
+                assist_type_shot_at_goal:
+                  type: string
+                chance_evaluation:
+                  type: string
+                distance_to_goal:
+                  type: integer
+                event_id:
+                  type: integer
+                event_time:
+                  type: string
+                game_section:
+                  type: string
+                inside_box:
+                  type: string
+                minute_of_play:
+                  type: string
+                origin:
+                  type: string
+                player_alias:
+                  type: string
+                player_first_name:
+                  type: string
+                player_id:
+                  type: string
+                player_last_name:
+                  type: string
+                result:
+                  type: string
+                second_assist_player_alias:
+                  type: string
+                second_assist_player_first_name:
+                  type: string
+                second_assist_player_id:
+                  type: string
+                second_assist_player_last_name:
+                  type: string
+                shot_result:
+                  type: string
+                shot_speed:
+                  type: number
+                team_id:
+                  type: string
+                team_name:
+                  type: string
+                team_role:
+                  type: string
+                team_short_name:
+                  type: string
+                team_three_letter_code:
+                  type: string
+                three_letter_code:
+                  type: string
+                type_of_shot:
+                  type: string
+                woodwork_location:
+                  type: string
+                xG:
+                  type: number
+              type: object
+            shot_result:
+              type: string
+            side:
+              type: string
+            target_position_y:
+              type: number
+            target_position_z:
+              type: number
+            team_fouled_id:
+              type: string
+            team_fouled_name:
+              type: string
+            team_fouled_role:
+              type: string
+            team_fouled_short_name:
+              type: string
+            team_fouled_three_letter_code:
+              type: string
+            team_fouler_id:
+              type: string
+            team_fouler_name:
+              type: string
+            team_fouler_role:
+              type: string
+            team_fouler_short_name:
+              type: string
+            team_fouler_three_letter_code:
+              type: string
+            team_id:
+              type: string
+            team_name:
+              type: string
+            team_role:
+              type: string
+            team_short_name:
+              type: string
+            team_three_letter_code:
+              type: string
+            three_letter_code:
+              type: string
+            type_of_shot:
+              type: string
+            woodwork_location:
+              type: string
+            xG:
+              type: number
           type: object
         sub_type:
           type: string
         type:
+          type: string
+      type: object
+    MatchEventList:
+      properties:
+        events:
+          items:
+            $ref: '#/components/schemas/MatchEvent'
+          type: array
+        match_info:
+          properties:
+            away_team_goals:
+              type: integer
+            away_team_id:
+              type: string
+            away_team_name:
+              type: string
+            competition:
+              type: string
+            competition_id:
+              type: string
+            creation_date:
+              type: string
+            data_status:
+              type: string
+            game_section:
+              items:
+                properties:
+                  final_whistle_time:
+                    type: string
+                  kick_off_time:
+                    type: string
+                  name:
+                    type: string
+                  result:
+                    type: string
+                type: object
+              type: array
+            game_title:
+              type: string
+            home_team_goals:
+              type: integer
+            home_team_id:
+              type: string
+            home_team_name:
+              type: string
+            kick_off:
+              type: string
+            match_day:
+              type: integer
+            match_day_id:
+              type: string
+            match_id:
+              type: string
+            match_status:
+              type: string
+            minute_of_play:
+              type: string
+            planned_kick_off:
+              type: string
+            result:
+              type: string
+            season:
+              type: integer
+            season_id:
+              type: string
+          type: object
+        next_page_token:
           type: string
       type: object
     MatchListRow:
@@ -1372,7 +1642,7 @@ paths:
     get:
       description: Response envelope `{events:[{type,sub_type,event}],match_info,next_page_token}`, newest
         event first. Positions are meters on a 105 x 68 pitch, not turned to one attacking direction.
-        `xG` was only seen for the MLS regular season. 404 for an unknown match.
+        `xG` was only seen for the MLS regular season.
       parameters:
       - description: Sportec match id (MLS-MAT-*)
         example: MLS-MAT-0009HM
@@ -1398,9 +1668,11 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/MatchEvent'
+                $ref: '#/components/schemas/MatchEventList'
           description: 'Key events of one match: shots with location and xG, fouls, cards, substitutions
             (stats-api).'
+        '404':
+          description: Unknown match
       summary: 'Key events of one match: shots with location and xG, fouls, cards, substitutions (stats-api).'
       tags:
       - stats-api

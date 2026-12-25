@@ -843,7 +843,7 @@ components:
             batter_lob:
               type: integer
             batting_average:
-              type: integer
+              type: number
             caught_stealing:
               type: integer
             doubles:
@@ -857,13 +857,13 @@ components:
             hits:
               type: integer
             hits_per_game:
-              type: integer
+              type: number
             home_runs:
               type: integer
             on_base_percentage:
-              type: integer
+              type: number
             ops:
-              type: integer
+              type: number
             plate_appearances:
               type: integer
             rbi:
@@ -871,13 +871,13 @@ components:
             runs:
               type: integer
             runs_per_game:
-              type: integer
+              type: number
             sacrifice_flies:
               type: integer
             sacrifice_hits:
               type: integer
             slugging_percentage:
-              type: integer
+              type: number
             stolen_bases:
               type: integer
             strikeouts:
@@ -902,7 +902,7 @@ components:
             errors:
               type: integer
             fielding_percentage:
-              type: integer
+              type: number
             games_played:
               type: integer
             games_started:
@@ -975,7 +975,7 @@ components:
                   batter_lob:
                     type: integer
                   batting_average:
-                    type: integer
+                    type: number
                   caught_stealing:
                     type: integer
                   doubles:
@@ -989,13 +989,13 @@ components:
                   hits:
                     type: integer
                   hits_per_game:
-                    type: integer
+                    type: number
                   home_runs:
                     type: integer
                   on_base_percentage:
-                    type: integer
+                    type: number
                   ops:
-                    type: integer
+                    type: number
                   plate_appearances:
                     type: integer
                   rbi:
@@ -1003,13 +1003,13 @@ components:
                   runs:
                     type: integer
                   runs_per_game:
-                    type: integer
+                    type: number
                   sacrifice_flies:
                     type: integer
                   sacrifice_hits:
                     type: integer
                   slugging_percentage:
-                    type: integer
+                    type: number
                   stolen_bases:
                     type: integer
                   strikeouts:
@@ -1032,7 +1032,7 @@ components:
                   errors:
                     type: integer
                   fielding_percentage:
-                    type: integer
+                    type: number
                   games_played:
                     type: integer
                   games_started:
@@ -1367,7 +1367,7 @@ components:
             sacrifice_hits:
               type: integer
             slugging_percentage:
-              type: integer
+              type: number
             stolen_bases:
               type: integer
             strikeouts:
@@ -1709,7 +1709,11 @@ paths:
   /games/{game_id}/boxscore:
     get:
       description: 'One game; line score, batting, pitching and fielding lines, every play and every pitch.
-        sdv-py: `wpbl_play_by_play`.'
+        sdv-py: `wpbl_play_by_play`. pitch_sequence has a letter per pitch. The feed''s own labels are
+        wrong for two: P is a ball in play and K is a called strike. runs_scored leaves the batter out
+        of a home run, so a solo home run has 0 and is_scoring_play false. sdv-py reads this one answer
+        with six functions: wpbl_line_score, wpbl_batting, wpbl_pitching, wpbl_fielding, wpbl_play_by_play
+        and wpbl_pitches.'
       operationId: Boxscore
       parameters:
       - description: Game id, from Games.
@@ -1751,7 +1755,9 @@ paths:
       x-rows: ''
   /players/{player_id}/stats:
     get:
-      description: 'A player''s season totals; batting, pitching and fielding. sdv-py: `wpbl_player_stats`.'
+      description: 'A player''s season totals; batting, pitching and fielding. sdv-py: `wpbl_player_stats`.
+        The season totals send 0 for plate appearances, total bases and slugging, and the on-base percentage
+        as the OPS. Earned run average is per seven innings, the length of a game.'
       operationId: PlayerStats
       parameters:
       - description: Player id, from TeamPlayers. A player has another id in the playoffs.
@@ -1904,7 +1910,9 @@ paths:
       x-rows: players
   /teams/{team_id}/stats:
     get:
-      description: 'A team''s record and season totals; batting, pitching and fielding. sdv-py: `wpbl_team_stats`.'
+      description: 'A team''s record and season totals; batting, pitching and fielding. sdv-py: `wpbl_team_stats`.
+        The season totals send 0 for plate appearances, total bases and slugging, and the on-base percentage
+        as the OPS. Earned run average is per seven innings, the length of a game.'
       operationId: TeamStats
       parameters:
       - description: Team id, from Teams. A team has another id in the playoffs.
