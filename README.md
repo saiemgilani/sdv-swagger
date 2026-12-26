@@ -174,7 +174,7 @@ ESPN's cricket coverage rides the ESPN specs above. This is the open ball-by-bal
 
 | Spec | API | Source |
 |---|---|---|
-| `mls-mlssoccer.openapi.yaml` | **MLS** (`stats-api`, `sportapi` and `dapi.mlssoccer.com`): competitions, seasons, standings, matches, clubs, rosters, and per match every shot with its location and xG, fouls, cards, corners and substitutions. No key. The MLS terms allow personal, noncommercial use: live calls only, no published files. 13 paths. | sdv-internal-refs `mls/` |
+| `mls-mlssoccer.openapi.yaml` | **MLS** (`stats-api`, `sportapi` and `dapi.mlssoccer.com`): competitions, seasons, standings, matches, clubs, rosters, and per match every shot with its location and xG, fouls, cards, corners and substitutions, and its text commentary. No key. The MLS terms allow personal, noncommercial use: live calls only, no published files. 14 paths. | sdv-internal-refs `mls/` |
 | `nwsl-statsperform-sdp.openapi.yaml` | **NWSL** (`api-sdp.nwslsoccer.com`, StatsPerform): competitions, seasons, matches, standings, team and player statistics, lineups. No key. 9 paths. | sdv-internal-refs `nwsl/` |
 | `asa-american-soccer-analysis.openapi.yaml` | **American Soccer Analysis** (`app.americansocceranalysis.com`): xG, goals added, xPass and salaries for seven U.S. leagues. No key. 16 paths. | sdv-internal-refs `asa/` |
 | `fifa-api-v3.openapi.yaml` | **FIFA** front-end API v3 (`api.fifa.com`): competitions, seasons, match calendar, live matches, teams, players, stadiums. No key. 9 paths. | sdv-internal-refs `fifa/` |
