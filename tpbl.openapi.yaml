@@ -286,6 +286,445 @@ components:
             name has a leading space; free text, not a venue id.'
           type: string
       type: object
+    TpblGamePlays:
+      description: 'Body of /games/{game_id}/broadcasts: the play-by-play of one game, as the plays of
+        each quarter (rounds) and the list of its shots with their court positions (score_events).'
+      properties:
+        rounds:
+          description: The quarters, in order, each with its plays. Empty for a game that has not been
+            played.
+          items:
+            properties:
+              events:
+                description: The plays of the quarter, in playing order.
+                items:
+                  properties:
+                    created_at:
+                      description: 'Time the play was recorded, ''YYYY-MM-DD HH:MM:SS'' in UTC (not Taiwan
+                        time, unlike gamed_at): the same second as `order` on 2,898 of 2,950 plays, different
+                        on the others.'
+                      type: string
+                    current_points:
+                      description: 'The score BEFORE the play: a made shot is not yet counted in its own
+                        row, only from the next play on.'
+                      properties:
+                        away_team:
+                          description: The away team and its points before the play.
+                          properties:
+                            gohoops_id:
+                              description: 'GoHoops team id (key space: GoHoops franchises, 940-946; stable
+                                across seasons; = the TPBL team id + 938 for all seven). Not the squad
+                                id.'
+                              type: integer
+                            gohoops_squad_id:
+                              description: 'GoHoops squad id (key space: GoHoops squads = one team in
+                                one season: 8209-8215 in 2024-25, 11931-11937 in 2025-26, 15536-15542
+                                in 2026-27; it changes every season).'
+                              type: integer
+                            id:
+                              description: 'Team id (key space: TPBL teams = franchises, 2-8 so far; stable
+                                across seasons): the {team_id} of /divisions/{division_id}/teams/{team_id}/*.
+                                Not the GoHoops franchise id and not the squad id.'
+                              type: integer
+                            name:
+                              description: 'Team name (Traditional Chinese, sponsor included: 高雄全家海神 =
+                                Kaohsiung Aquas, 福爾摩沙夢想家 = Formosa Dreamers, 新竹御嵿攻城獅 = Hsinchu Lioneers,
+                                桃園台啤永豐雲豹 = Taoyuan Leopards, 新北中信特攻 = New Taipei CTBC DEA, 新北國王 = New
+                                Taipei Kings, 臺北台新戰神 = Taipei Mars).'
+                              type: string
+                            points:
+                              description: Points of the away team before the play.
+                              type: integer
+                          type: object
+                        home_team:
+                          description: The home team and its points before the play.
+                          properties:
+                            gohoops_id:
+                              description: 'GoHoops team id (key space: GoHoops franchises, 940-946; stable
+                                across seasons; = the TPBL team id + 938 for all seven). Not the squad
+                                id.'
+                              type: integer
+                            gohoops_squad_id:
+                              description: 'GoHoops squad id (key space: GoHoops squads = one team in
+                                one season: 8209-8215 in 2024-25, 11931-11937 in 2025-26, 15536-15542
+                                in 2026-27; it changes every season).'
+                              type: integer
+                            id:
+                              description: 'Team id (key space: TPBL teams = franchises, 2-8 so far; stable
+                                across seasons): the {team_id} of /divisions/{division_id}/teams/{team_id}/*.
+                                Not the GoHoops franchise id and not the squad id.'
+                              type: integer
+                            name:
+                              description: 'Team name (Traditional Chinese, sponsor included: 高雄全家海神 =
+                                Kaohsiung Aquas, 福爾摩沙夢想家 = Formosa Dreamers, 新竹御嵿攻城獅 = Hsinchu Lioneers,
+                                桃園台啤永豐雲豹 = Taoyuan Leopards, 新北中信特攻 = New Taipei CTBC DEA, 新北國王 = New
+                                Taipei Kings, 臺北台新戰神 = Taipei Mars).'
+                              type: string
+                            points:
+                              description: Points of the home team before the play.
+                              type: integer
+                          type: object
+                      type: object
+                    event_outcome:
+                      description: 'Result or kind of the play inside its event_type; null for Assist,
+                        Steal and Block. Observed: Shots: Made = made, Missed = missed, AndOne = made,
+                        with a foul on the shot: a made shot, count its points; Rebound: Offensive = offensive,
+                        Defensive = defensive; Rotation: Entering = the player comes on, Leaving = the
+                        player goes off; Turnover: BadPass = bad pass, BallHandling = ball-handling error,
+                        OutOfBounds = out of bounds, Travel = traveling, BackCourt = back-court violation,
+                        ThreeSeconds = three seconds in the lane, OffensiveFoul = offensive foul, SquadEightSeconds
+                        = team eight-second violation, SquadTwentyFourSeconds = team 24-second violation;
+                        RosterFoul: DefensivePersonal = personal foul on defense, OffensivePersonal =
+                        personal foul on offense, DefensiveUnsportsmanlike = unsportsmanlike foul on defense,
+                        DefensiveTechnical = technical foul on defense; Timeout: Regular = regular timeout,
+                        Short = short timeout.'
+                      type:
+                      - string
+                      - 'null'
+                    event_outcome_translation:
+                      description: 'The event_outcome in Traditional Chinese; null where that is null.
+                        Shots: 出手得分 = made, 出手失手 = missed, 進算加一 = made, with a foul on the shot: a made
+                        shot, count its points; Rebound: 進攻籃板 = offensive, 防守籃板 = defensive; Rotation:
+                        出場 = the player comes on, 離場 = the player goes off; Turnover: 傳球失誤 = bad pass,
+                        控球失誤 = ball-handling error, 出界失誤 = out of bounds, 走步違例 = traveling, 回場違例 = back-court
+                        violation, 籃下3秒違例 = three seconds in the lane, 進攻犯規 = offensive foul, 團隊8秒違例 =
+                        team eight-second violation, 團隊24秒違例 = team 24-second violation; RosterFoul: 球員防守個人犯規
+                        = personal foul on defense, 球員進攻個人犯規 = personal foul on offense, 球員防守違反運動精神犯規
+                        = unsportsmanlike foul on defense, 球員防守技術犯規 = technical foul on defense; Timeout:
+                        一般暫停 = regular timeout, 短暫停 = short timeout.'
+                      type:
+                      - string
+                      - 'null'
+                    event_quarter_time:
+                      description: 'Game clock: MILLISECONDS left in the quarter, 720000 (12 minutes)
+                        at the start of a regulation quarter, 300000 (5 minutes) at the start of an overtime,
+                        0 at the end. It does not always fall from play to play (plays are entered late
+                        or corrected). Null on one play of 2,950 (an assist in game 6).'
+                      type:
+                      - integer
+                      - 'null'
+                    event_type:
+                      description: 'Kind of play, as a PascalCase code. Observed: TwoPointer = 2-point
+                        field-goal attempt, ThreePointer = 3-point field-goal attempt, FreeThrow = free
+                        throw, Rebound = rebound, Assist = assist, Steal = steal, Block = blocked shot,
+                        Turnover = turnover, RosterFoul = foul by a player, Rotation = substitution, one
+                        row per player, Timeout = timeout. Steals, blocks and assists are plays of their
+                        own and name no other play.'
+                      type: string
+                    event_type_translation:
+                      description: 'The kind of play in Traditional Chinese: 兩分球 = 2-point field-goal
+                        attempt, 三分球 = 3-point field-goal attempt, 罰球 = free throw, 籃板 = rebound, 助攻 =
+                        assist, 抄截 = steal, 阻攻 = blocked shot, 失誤 = turnover, 犯規 = foul by a player, 輪轉
+                        = substitution, one row per player, 暫停 = timeout.'
+                      type: string
+                    is_overtime:
+                      description: 'Overtime flag; NOT reliable: false on all 130 plays of the two overtimes
+                        of game 69, and true on one play of quarter 4 in game 27535 (right on that game''s
+                        quarter 5). Use quarter > 4.'
+                      type: boolean
+                    is_player_event:
+                      description: True when the play belongs to a player; false for a team play (a timeout,
+                        a team rebound, a team turnover), which has no player.
+                      type: boolean
+                    is_score_event:
+                      description: 'True for a shot (TwoPointer, ThreePointer or FreeThrow), made or missed:
+                        the same shots are the rows of score_events. False for every other play. It does
+                        not mean that points were scored.'
+                      type: boolean
+                    offense_basket:
+                      description: 'Basket that the team of the play attacks in the quarter: 0 = the hoop
+                        at x = 1575, 1 = the hoop at x = 26425. It is the attacking end of the play''s
+                        own team, on defensive plays (rebound, steal, block, foul) too. Null for rotations
+                        and timeouts and for all but 6 of the 192 free throws. One play of 2,950 (a shot
+                        in game 6) names the other basket.'
+                      type:
+                      - integer
+                      - 'null'
+                    order:
+                      description: 'Time stamp of the play in MILLISECONDS since 1970-01-01 UTC. Plays
+                        rise by it inside a quarter. It is no key: several plays can share one value (25
+                        repeats in 2,950 plays), and in game 6 one value falls from one quarter to the
+                        next. Keep the order of the list itself: in that order the running score is right
+                        on every play.'
+                      type: integer
+                    player:
+                      description: The player of the play; null for a team play (is_player_event false).
+                        For a Rotation, the one player who comes on or goes off.
+                      properties:
+                        gohoops_id:
+                          description: 'GoHoops person id (key space: GoHoops persons; one per human,
+                            e.g. 70829). Not the TPBL player id and not the roster id.'
+                          type: integer
+                        gohoops_roster_id:
+                          description: 'GoHoops roster id (key space: GoHoops rosters = one player registered
+                            with one squad in one season; it changes when the player changes season or
+                            team). Not the TPBL player id and not the person id.'
+                          type: integer
+                        gohoops_squad_id:
+                          description: 'GoHoops squad id (key space: GoHoops squads = one team in one
+                            season: 8209-8215 in 2024-25, 11931-11937 in 2025-26, 15536-15542 in 2026-27;
+                            it changes every season).'
+                          type: integer
+                        id:
+                          description: 'Player id (key space: TPBL players on api.tpbl.basketball; one
+                            per person across seasons and teams): the {player_id} of /players/{player_id}/*
+                            and /divisions/{division_id}/players/{player_id}/*. Not the GoHoops person
+                            id and not the roster id.'
+                          type: integer
+                        name:
+                          description: Player name (Traditional Chinese, or a transliteration for foreign
+                            players).
+                          type: string
+                        number:
+                          description: Jersey number as text.
+                          type: string
+                      type:
+                      - object
+                      - 'null'
+                    quarter:
+                      description: Quarter number of the play, equal to the round it is listed under (1-4
+                        regulation, 5 = first overtime, 6 = second).
+                      type: integer
+                    shoot_action:
+                      description: 'Shot type of a field-goal attempt; null for free throws and for every
+                        play that is not a shot. Observed: JumpShot = jump shot, Layup = layup, DrivingLayup
+                        = driving layup, ReverseLayup = reverse layup, EuroStep = Euro step, Dunk = dunk,
+                        PutbackDunk = putback dunk, PutbackTipIn = putback tip-in, AlleyOop = alley-oop,
+                        AlleyOopLayup = alley-oop layup, HookShot = hook shot, FloatingJumpShot = floating
+                        jump shot (floater), FadeawayJumpShot = fadeaway jump shot, TurnaroundJumpShot
+                        = turnaround jump shot, StepBackJumpShot = step-back jump shot, PullUpJumpShot
+                        = pull-up jump shot.'
+                      type:
+                      - string
+                      - 'null'
+                    shoot_action_translation:
+                      description: The shot type in Traditional Chinese, or the code itself where the
+                        source has no translation; null where shoot_action is null. 跳投 = jump shot, 上籃
+                        = layup, 運球上籃 = driving layup, ReverseLayup = reverse layup, EuroStep = Euro step,
+                        灌籃 = dunk, 補灌 = putback dunk, 補籃 = putback tip-in, 空中接力 = alley-oop, AlleyOopLayup
+                        = alley-oop layup, 勾射 = hook shot, 拋投 = floating jump shot (floater), 後仰跳投 = fadeaway
+                        jump shot, 轉身跳投 = turnaround jump shot, 後撤步跳投 = step-back jump shot, 急停跳投 = pull-up
+                        jump shot.
+                      type:
+                      - string
+                      - 'null'
+                    team:
+                      description: The team of the play (full team object); for a foul, the team that
+                        committed it.
+                      properties:
+                        gohoops_event_id:
+                          description: 'GoHoops event id (key space: GoHoops events, one per TPBL season;
+                            319 = 2024-25, 490 = 2025-26, 613 = 2026-27). Not the TPBL season id and not
+                            the GoHoops season id.'
+                          type: integer
+                        gohoops_id:
+                          description: 'GoHoops team id (key space: GoHoops franchises, 940-946; stable
+                            across seasons; = the TPBL team id + 938 for all seven). Not the squad id.'
+                          type: integer
+                        gohoops_season_id:
+                          description: 'GoHoops season id (key space: GoHoops seasons, the id system the
+                            API echoes beside its own; 101 = 2024-25, 213 = 2025-26, 275 = 2026-27): the
+                            gohoops_id of the /seasons row. Not the TPBL season id.'
+                          type: integer
+                        gohoops_squad_id:
+                          description: 'GoHoops squad id (key space: GoHoops squads = one team in one
+                            season: 8209-8215 in 2024-25, 11931-11937 in 2025-26, 15536-15542 in 2026-27;
+                            it changes every season).'
+                          type: integer
+                        id:
+                          description: 'Team id (key space: TPBL teams = franchises, 2-8 so far; stable
+                            across seasons): the {team_id} of /divisions/{division_id}/teams/{team_id}/*.
+                            Not the GoHoops franchise id and not the squad id.'
+                          type: integer
+                        is_league:
+                          description: True for the league's own pseudo-team, false for every real team
+                            (false in all samples).
+                          type: boolean
+                        meta:
+                          description: Team presentation fields.
+                          properties:
+                            alt_name:
+                              description: 'Lowercase English slug of the team: aquas, dreamers, lioneers,
+                                leopards, dea, kings, mars.'
+                              type: string
+                            logo:
+                              description: URL of the team logo (webp) on assets.tpbl.basketball.
+                              type: string
+                            ticket_url:
+                              description: URL of the team's ticket page as of the request, not of this
+                                game (the same URL on games of different seasons).
+                              type: string
+                          type: object
+                        name:
+                          description: 'Team name (Traditional Chinese, sponsor included: 高雄全家海神 = Kaohsiung
+                            Aquas, 福爾摩沙夢想家 = Formosa Dreamers, 新竹御嵿攻城獅 = Hsinchu Lioneers, 桃園台啤永豐雲豹 =
+                            Taoyuan Leopards, 新北中信特攻 = New Taipei CTBC DEA, 新北國王 = New Taipei Kings, 臺北台新戰神
+                            = Taipei Mars).'
+                          type: string
+                        status:
+                          description: Team status. 'ACTIVE' is the only value in the full bodies of every
+                            sampled route (the lists and rosters of all three seasons, standings, game
+                            details and game logs, placeholder teams included); no other value was seen,
+                            so the set of statuses is unknown.
+                          type: string
+                      type: object
+                  type: object
+                type: array
+              round:
+                description: 'Quarter number: 1-4 regulation, 5 = first overtime, 6 = second.'
+                type: integer
+            type: object
+          type: array
+        score_events:
+          description: 'Every shot of the game (field goals and free throws, made and missed) with its
+            court position: the plays with is_score_event true. In most games they stand in the same order;
+            in 5 of the 346 finished games up to 2026-12-26 a shot that was entered late stands elsewhere,
+            so don''t join the lists by position. Empty for a game that has not been played.'
+          items:
+            properties:
+              event_outcome:
+                description: 'Result of the shot: Made = made, Missed = missed, AndOne = made, with a
+                  foul on the shot: a made shot, count its points.'
+                type: string
+              event_outcome_translation:
+                description: 'The result in Traditional Chinese: 出手得分 = made, 出手失手 = missed, 進算加一 = made,
+                  with a foul on the shot: a made shot, count its points.'
+                type: string
+              event_point_X:
+                description: 'Shot position along the court length in MILLIMETERS, 0-28000 (a 28 m court),
+                  in the frame of the shooting-spots routes: the hoops sit at x = 1575 (offense_basket
+                  0) and 26425 (offense_basket 1). Null for free throws. In the four sampled games every
+                  2-point attempt is within 6.7 m of the attacked hoop and every 3-point attempt is 6.6
+                  m or more away. Which baseline is x = 0 is unverified.'
+                type:
+                - integer
+                - 'null'
+              event_point_Y:
+                description: Shot position across the court in MILLIMETERS, 0-15000 (a 15 m court); the
+                  hoops are at y = 7500. Null for free throws. The direction of y is unverified.
+                type:
+                - integer
+                - 'null'
+              event_type:
+                description: 'Kind of shot: TwoPointer = 2-point field-goal attempt, ThreePointer = 3-point
+                  field-goal attempt, FreeThrow = free throw.'
+                type: string
+              event_type_translation:
+                description: 'The kind of shot in Traditional Chinese: 兩分球 = 2-point field-goal attempt,
+                  三分球 = 3-point field-goal attempt, 罰球 = free throw.'
+                type: string
+              is_made:
+                description: True when the shot went in (event_outcome Made or AndOne).
+                type: boolean
+              offense_basket:
+                description: 'Basket that the team of the shot attacks in the quarter: 0 = the hoop at
+                  x = 1575, 1 = the hoop at x = 26425. Null for all but 6 of the 192 free throws.'
+                type:
+                - integer
+                - 'null'
+              order:
+                description: 'Time stamp of the shot in MILLISECONDS since 1970-01-01 UTC. Plays rise
+                  by it inside a quarter. It is no key: several plays can share one value (25 repeats
+                  in 2,950 plays), and in game 6 one value falls from one quarter to the next. Equal to
+                  the `order` of the same shot in rounds. The value can repeat and the two lists can differ
+                  in order, so join by order, round (the quarter), event_type, team.id, player.id and
+                  is_made together. Two shots can still share all of these, mostly two free throws of
+                  one trip; nothing tells them apart but their order in each list.'
+                type: integer
+              player:
+                description: The shooter.
+                properties:
+                  gohoops_id:
+                    description: 'GoHoops person id (key space: GoHoops persons; one per human, e.g. 70829).
+                      Not the TPBL player id and not the roster id.'
+                    type: integer
+                  gohoops_roster_id:
+                    description: 'GoHoops roster id (key space: GoHoops rosters = one player registered
+                      with one squad in one season; it changes when the player changes season or team).
+                      Not the TPBL player id and not the person id.'
+                    type: integer
+                  gohoops_squad_id:
+                    description: 'GoHoops squad id (key space: GoHoops squads = one team in one season:
+                      8209-8215 in 2024-25, 11931-11937 in 2025-26, 15536-15542 in 2026-27; it changes
+                      every season).'
+                    type: integer
+                  id:
+                    description: 'Player id (key space: TPBL players on api.tpbl.basketball; one per person
+                      across seasons and teams): the {player_id} of /players/{player_id}/* and /divisions/{division_id}/players/{player_id}/*.
+                      Not the GoHoops person id and not the roster id.'
+                    type: integer
+                  name:
+                    description: Player name (Traditional Chinese, or a transliteration for foreign players).
+                    type: string
+                  number:
+                    description: Jersey number as text.
+                    type: string
+                type: object
+              round:
+                description: Quarter number of the shot (1-4 regulation, 5 = first overtime, 6 = second).
+                type: integer
+              team:
+                description: The team that took the shot (full team object).
+                properties:
+                  gohoops_event_id:
+                    description: 'GoHoops event id (key space: GoHoops events, one per TPBL season; 319
+                      = 2024-25, 490 = 2025-26, 613 = 2026-27). Not the TPBL season id and not the GoHoops
+                      season id.'
+                    type: integer
+                  gohoops_id:
+                    description: 'GoHoops team id (key space: GoHoops franchises, 940-946; stable across
+                      seasons; = the TPBL team id + 938 for all seven). Not the squad id.'
+                    type: integer
+                  gohoops_season_id:
+                    description: 'GoHoops season id (key space: GoHoops seasons, the id system the API
+                      echoes beside its own; 101 = 2024-25, 213 = 2025-26, 275 = 2026-27): the gohoops_id
+                      of the /seasons row. Not the TPBL season id.'
+                    type: integer
+                  gohoops_squad_id:
+                    description: 'GoHoops squad id (key space: GoHoops squads = one team in one season:
+                      8209-8215 in 2024-25, 11931-11937 in 2025-26, 15536-15542 in 2026-27; it changes
+                      every season).'
+                    type: integer
+                  id:
+                    description: 'Team id (key space: TPBL teams = franchises, 2-8 so far; stable across
+                      seasons): the {team_id} of /divisions/{division_id}/teams/{team_id}/*. Not the GoHoops
+                      franchise id and not the squad id.'
+                    type: integer
+                  is_league:
+                    description: True for the league's own pseudo-team, false for every real team (false
+                      in all samples).
+                    type: boolean
+                  meta:
+                    description: Team presentation fields.
+                    properties:
+                      alt_name:
+                        description: 'Lowercase English slug of the team: aquas, dreamers, lioneers, leopards,
+                          dea, kings, mars.'
+                        type: string
+                      logo:
+                        description: URL of the team logo (webp) on assets.tpbl.basketball.
+                        type: string
+                      ticket_url:
+                        description: URL of the team's ticket page as of the request, not of this game
+                          (the same URL on games of different seasons).
+                        type: string
+                    type: object
+                  name:
+                    description: 'Team name (Traditional Chinese, sponsor included: 高雄全家海神 = Kaohsiung
+                      Aquas, 福爾摩沙夢想家 = Formosa Dreamers, 新竹御嵿攻城獅 = Hsinchu Lioneers, 桃園台啤永豐雲豹 = Taoyuan
+                      Leopards, 新北中信特攻 = New Taipei CTBC DEA, 新北國王 = New Taipei Kings, 臺北台新戰神 = Taipei
+                      Mars).'
+                    type: string
+                  status:
+                    description: Team status. 'ACTIVE' is the only value in the full bodies of every sampled
+                      route (the lists and rosters of all three seasons, standings, game details and game
+                      logs, placeholder teams included); no other value was seen, so the set of statuses
+                      is unknown.
+                    type: string
+                type: object
+            type: object
+          type: array
+      type: object
     TpblGameStats:
       description: 'Body of /games/{game_id}/stats: for each side, team stats per quarter and in total,
         and player stats per quarter and in total keyed by GoHoops roster id.'
@@ -5628,14 +6067,14 @@ components:
 info:
   description: 'Keyless JSON behind tpbl.basketball (the Laravel API its Nuxt app calls): seasons, divisions,
     teams, the season game list, game detail (referees, venue), the per-quarter box score of every game
-    (players keyed by GoHoops roster id), standings, rosters, shot locations and a player game log. There
-    is no play-by-play route. Ids are TPBL''s own plus GoHoops (the data vendor) ids named gohoops_*.
-    A season is named ''2024-2025 賽季'' and keyed by an opaque id 1/2/3; the sdv season is the END year.
-    Text is Traditional Chinese (glossed in the descriptions). The host''s robots.txt is 404 and tpbl.basketball/robots.txt
-    is 200 with an empty body. Shapes from captures of 2026-10-12; x-unobserved = null in every sample.
-    Not official or supported.'
+    (players keyed by GoHoops roster id), standings, rosters, shot locations, a player game log and the
+    play-by-play (/games/{game_id}/broadcasts). Ids are TPBL''s own plus GoHoops (the data vendor) ids
+    named gohoops_*. A season is named ''2024-2025 賽季'' and keyed by an opaque id 1/2/3; the sdv season
+    is the END year. Text is Traditional Chinese (glossed in the descriptions). The host''s robots.txt
+    is 404 and tpbl.basketball/robots.txt is 200 with an empty body. Shapes from captures of 2026-10-12
+    (play-by-play: 2026-12-26); x-unobserved = null in every sample. Not official or supported.'
   title: TPBL (Taiwan Professional Basketball League) site API, api.tpbl.basketball
-  version: '2026-10-12'
+  version: '2026-12-26'
 openapi: 3.1.0
 paths:
   /divisions/{division_id}/games/standings:
@@ -5857,6 +6296,32 @@ paths:
           description: 'Unknown id: the Laravel HTML 404 page (text/html), not JSON.'
       security: []
       summary: 'One game: teams with scores, referees, venue, status, links'
+  /games/{game_id}/broadcasts:
+    get:
+      description: 'Play-by-play of one game: every play per quarter, and every shot with its court position.
+        The play-by-play, in spite of the name `broadcasts`: every play of the game per quarter (630 to
+        845 plays in the sampled games), and a second list of the shots with their court positions. (scope-checked
+        by capture.py.)'
+      operationId: get_tpbl_game_plays
+      parameters:
+      - description: 'TPBL game id (key space: games). Unknown ids answer HTTP 404 text/html.'
+        example: 69
+        in: path
+        name: game_id
+        required: true
+        schema:
+          type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TpblGamePlays'
+          description: JSON body
+        '404':
+          description: 'Unknown id: the Laravel HTML 404 page (text/html), not JSON.'
+      security: []
+      summary: 'Play-by-play of one game: every play per quarter, and every shot with its court position'
   /games/{game_id}/stats:
     get:
       description: 'Box score of one game: team and player stats per quarter and in total. Quarter keys
