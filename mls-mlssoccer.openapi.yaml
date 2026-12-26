@@ -1430,9 +1430,10 @@ components:
       type: object
 info:
   description: 'Reverse-engineered reference for the current official MLS web API (re-platformed onto
-    Sportec Solutions). Three no-auth hosts; send header `Referer: https://www.mlssoccer.com/`. Deep match
-    stats / play-by-play are NOT served here (StatsPerform Touchline widget renders those). Derived from
-    real captures 2026-07-18; changes without notice.'
+    Sportec Solutions). Three no-auth hosts; send header `Referer: https://www.mlssoccer.com/`. Match
+    events are served as `key_events` and as text `commentary`; full event-by-event play-by-play and deep
+    match stats are NOT (StatsPerform Touchline widget renders those). Derived from real captures 2026-07-18;
+    changes without notice.'
   title: MLS (Sportec Solutions) web API
   version: 2026.07.18
 openapi: 3.1.0
@@ -1726,9 +1727,10 @@ paths:
   /matches/{matchId}/commentary:
     get:
       description: Response envelope `{commentary:[...],match_info,next_page_token}`, newest item first,
-        20 items a page unless `per_page` says more. `event_id` is the id of the same event in `key_events`;
-        the line-ups, disallowed goals and the end of the match are only here. `minute` and `second` are
-        the running clock.
+        20 items a page unless `per_page` says more. `event_id` is the id of the same event in `key_events`,
+        sent as text here and as a number there. Disallowed goals, the end of the match and the text that
+        announces the line-ups are not in `key_events`; the line-ups themselves are also in `/matches/{matchId}`.
+        `minute` and `second` are the running clock.
       parameters:
       - description: Sportec match id (MLS-MAT-*)
         example: MLS-MAT-0009HM
