@@ -308,6 +308,91 @@ components:
             type: object
           type: array
       type: object
+    MatchCommentary:
+      properties:
+        commentary:
+          items:
+            $ref: '#/components/schemas/MatchCommentaryItem'
+          type: array
+        match_info:
+          properties:
+            competition_id:
+              type: string
+            competition_name:
+              type: string
+            created:
+              type: string
+            data_status:
+              type: string
+            kickoff_time:
+              type: string
+            match_day:
+              type: integer
+            match_day_id:
+              type: string
+            match_id:
+              type: string
+            match_status:
+              type: string
+            match_title:
+              type: string
+            minute_of_play:
+              type: string
+            planned_kickoff_time:
+              type: string
+            result:
+              type: string
+            season:
+              type: integer
+            season_id:
+              type: string
+          type: object
+        next_page_token:
+          type: string
+      type: object
+    MatchCommentaryItem:
+      properties:
+        commentary:
+          type: string
+        created:
+          type: string
+        event_id:
+          type: string
+        event_time:
+          type: string
+        game_section:
+          type: string
+        minute:
+          type: integer
+        minute_of_play:
+          type: string
+        player_id:
+          type: string
+        second:
+          type: integer
+        second_player_id:
+          type: string
+        second_team_id:
+          type: string
+        second_team_short_name:
+          type: string
+        second_team_three_letter_code:
+          type: string
+        sub_type:
+          type: string
+        team_id:
+          type: string
+        team_short_name:
+          type: string
+        team_three_letter_code:
+          type: string
+        type:
+          type: string
+        updated:
+          type: string
+        version:
+          type: integer
+      type: object
     MatchEvent:
       properties:
         event:
@@ -1636,6 +1721,44 @@ paths:
                 $ref: '#/components/schemas/Match'
           description: Single match detail incl. lineups + referees (stats-api).
       summary: Single match detail incl. lineups + referees (stats-api).
+      tags:
+      - stats-api
+  /matches/{matchId}/commentary:
+    get:
+      description: Response envelope `{commentary:[...],match_info,next_page_token}`, newest item first,
+        20 items a page unless `per_page` says more. `event_id` is the id of the same event in `key_events`;
+        the line-ups, disallowed goals and the end of the match are only here. `minute` and `second` are
+        the running clock.
+      parameters:
+      - description: Sportec match id (MLS-MAT-*)
+        example: MLS-MAT-0009HM
+        in: path
+        name: matchId
+        required: true
+        schema:
+          type: string
+      - description: Items per page; 1000 returns a whole match
+        in: query
+        name: per_page
+        required: false
+        schema:
+          type: integer
+      - description: '`next_page_token` of the previous page'
+        in: query
+        name: page_token
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MatchCommentary'
+          description: Text commentary of one match, one item per event (stats-api).
+        '404':
+          description: Unknown match
+      summary: Text commentary of one match, one item per event (stats-api).
       tags:
       - stats-api
   /matches/{matchId}/key_events:
