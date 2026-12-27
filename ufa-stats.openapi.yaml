@@ -1,0 +1,556 @@
+components:
+  schemas:
+    GameEvents:
+      properties:
+        data:
+          properties:
+            awayEvents:
+              items:
+                properties:
+                  defender:
+                    type: string
+                  line:
+                    items:
+                      type: string
+                    type: array
+                  pullMs:
+                    type: integer
+                  pullX:
+                    type: number
+                  pullY:
+                    type: number
+                  puller:
+                    type: string
+                  receiver:
+                    type: string
+                  receiverX:
+                    type: number
+                  receiverY:
+                    type: number
+                  thrower:
+                    type: string
+                  throwerX:
+                    type: number
+                  throwerY:
+                    type: number
+                  time:
+                    type: integer
+                  timestamp:
+                    type: integer
+                  turnoverX:
+                    type: number
+                  turnoverY:
+                    type: number
+                  type:
+                    type: integer
+                type: object
+              type: array
+            homeEvents:
+              items:
+                properties:
+                  defender:
+                    type: string
+                  line:
+                    items:
+                      type: string
+                    type: array
+                  pullMs:
+                    type: integer
+                  pullX:
+                    type: number
+                  pullY:
+                    type: number
+                  puller:
+                    type: string
+                  receiver:
+                    type: string
+                  receiverX:
+                    type: number
+                  receiverY:
+                    type: number
+                  thrower:
+                    type: string
+                  throwerX:
+                    type: number
+                  throwerY:
+                    type: number
+                  time:
+                    type: integer
+                  timestamp:
+                    type: integer
+                  turnoverX:
+                    type: number
+                  turnoverY:
+                    type: number
+                  type:
+                    type: integer
+                type: object
+              type: array
+          type: object
+        object:
+          type: string
+      type: object
+    Games:
+      properties:
+        data:
+          items:
+            properties:
+              awayScore:
+                type: integer
+              awayTeamID:
+                type: string
+              gameID:
+                type: string
+              homeScore:
+                type: integer
+              homeTeamID:
+                type: string
+              location:
+                type:
+                - string
+                - 'null'
+              startTimestamp:
+                type: string
+              startTimezone:
+                type: string
+              status:
+                type: string
+              streamingURL:
+                type: string
+              updateTimestamp:
+                type: string
+              week:
+                type: string
+            type: object
+          type: array
+        object:
+          type: string
+      type: object
+    PlayerGameStats:
+      properties:
+        data:
+          items:
+            properties:
+              assists:
+                type: integer
+              blocks:
+                type: integer
+              callahans:
+                type: integer
+              callahansThrown:
+                type: integer
+              catches:
+                type: integer
+              completions:
+                type: integer
+              dOpportunities:
+                type: integer
+              dOpportunityStops:
+                type: integer
+              dPointsPlayed:
+                type: integer
+              dPointsScored:
+                type: integer
+              drops:
+                type: integer
+              goals:
+                type: integer
+              hockeyAssists:
+                type: integer
+              hucksAttempted:
+                type: integer
+              hucksCompleted:
+                type: integer
+              jerseyNumber:
+                type: string
+              oOpportunities:
+                type: integer
+              oOpportunityScores:
+                type: integer
+              oPointsPlayed:
+                type: integer
+              oPointsScored:
+                type: integer
+              obPulls:
+                type: integer
+              player:
+                properties:
+                  firstName:
+                    type: string
+                  lastName:
+                    type: string
+                  playerID:
+                    type: string
+                type: object
+              pulls:
+                type: integer
+              recordedPulls:
+                type: integer
+              recordedPullsHangtime:
+                type: integer
+              secondsPlayed:
+                type: integer
+              stalls:
+                type: integer
+              teamID:
+                type: string
+              throwAttempts:
+                type: integer
+              throwaways:
+                type: integer
+              yardsReceived:
+                type: integer
+              yardsThrown:
+                type: integer
+            type: object
+          type: array
+        object:
+          type: string
+      type: object
+    PlayerStats:
+      properties:
+        data:
+          items:
+            properties:
+              assists:
+                type: integer
+              blocks:
+                type: integer
+              callahans:
+                type: integer
+              callahansThrown:
+                type: integer
+              catches:
+                type: integer
+              completions:
+                type: integer
+              dOpportunities:
+                type: integer
+              dOpportunityStops:
+                type: integer
+              dPointsPlayed:
+                type: integer
+              dPointsScored:
+                type: integer
+              drops:
+                type: integer
+              goals:
+                type: integer
+              hockeyAssists:
+                type: integer
+              hucksAttempted:
+                type: integer
+              hucksCompleted:
+                type: integer
+              oOpportunities:
+                type: integer
+              oOpportunityScores:
+                type: integer
+              oPointsPlayed:
+                type: integer
+              oPointsScored:
+                type: integer
+              obPulls:
+                type: integer
+              player:
+                properties:
+                  firstName:
+                    type: string
+                  lastName:
+                    type: string
+                  playerID:
+                    type: string
+                type: object
+              pulls:
+                type: integer
+              recordedPulls:
+                type: integer
+              recordedPullsHangtime:
+                type: integer
+              secondsPlayed:
+                type: integer
+              stalls:
+                type: integer
+              throwAttempts:
+                type: integer
+              throwaways:
+                type: integer
+              yardsReceived:
+                type: integer
+              yardsThrown:
+                type: integer
+              year:
+                type: integer
+            type: object
+          type: array
+        object:
+          type: string
+      type: object
+    Players:
+      properties:
+        data:
+          items:
+            properties:
+              firstName:
+                type: string
+              lastName:
+                type: string
+              playerID:
+                type: string
+              teams:
+                items:
+                  properties:
+                    active:
+                      type: boolean
+                    jerseyNumber:
+                      type: string
+                    teamID:
+                      type: string
+                    year:
+                      type: integer
+                  type: object
+                type: array
+            type: object
+          type: array
+        object:
+          type: string
+      type: object
+    Teams:
+      properties:
+        data:
+          items:
+            properties:
+              abbrev:
+                type: string
+              city:
+                type: string
+              division:
+                properties:
+                  divisionID:
+                    type: string
+                  name:
+                    type: string
+                type: object
+              fullName:
+                type: string
+              losses:
+                type: integer
+              name:
+                type: string
+              standing:
+                type: integer
+              teamID:
+                type: string
+              ties:
+                type: integer
+              wins:
+                type: integer
+              year:
+                type: integer
+            type: object
+          type: array
+        object:
+          type: string
+      type: object
+info:
+  description: 'The Ultimate Frisbee Association''s (the AUDL until 2024) documented stats API: teams
+    with their records, players, games, every event of a game with throw coordinates, and player statistics
+    per game and per season, back to 2012. No key ("That may change in the future as interest in UFA grows").
+    Shapes from the short excerpts in ufa-stats/captures/. Not official or supported.'
+  title: UFA stats API (backend.ufastats.com)
+  version: '2026-12-26'
+openapi: 3.1.0
+paths:
+  /gameEvents:
+    get:
+      description: 'Every event of a game, as each team''s statistician recorded it; passes, goals, blocks
+        and turnovers with field coordinates. sdv-py: `ufa_game_events`.'
+      operationId: GameEvents
+      parameters:
+      - description: Game id, from Games.
+        example: 2026-08-28-MIN-OAK
+        in: query
+        name: gameID
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GameEvents'
+          description: OK
+      summary: Every event of a game, as each team's statistician recorded it; passes, goals, blocks and
+        turnovers with field coordinates.
+      x-rows:
+      - data.homeEvents
+      - data.awayEvents
+  /games:
+    get:
+      description: 'Games; teams, score, status, week, start time and venue. sdv-py: `ufa_games`.'
+      operationId: Games
+      parameters:
+      - description: A date, month or year (2026-08), or a range (2026-06:2026-07). Give this or gameIDs.
+        example: 2026-08
+        in: query
+        name: date
+        required: false
+        schema:
+          type: string
+      - description: Game ids, separated by commas.
+        in: query
+        name: gameIDs
+        required: false
+        schema:
+          type: string
+      - description: Upcoming, Live or Final, separated by commas.
+        in: query
+        name: statuses
+        required: false
+        schema:
+          type: string
+      - description: Team ids, separated by commas; home or away.
+        in: query
+        name: teamIDs
+        required: false
+        schema:
+          type: string
+      - description: Weeks (week-16), separated by commas.
+        in: query
+        name: weeks
+        required: false
+        schema:
+          type: string
+      - description: Only games changed since this ISO 8601 time in UTC.
+        in: query
+        name: updatedSince
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Games'
+          description: OK
+      summary: Games; teams, score, status, week, start time and venue.
+      x-rows: data
+  /playerGameStats:
+    get:
+      description: 'Each player''s statistics in a game. sdv-py: `ufa_player_game_stats`.'
+      operationId: PlayerGameStats
+      parameters:
+      - description: Game id, from Games.
+        example: 2026-08-28-MIN-OAK
+        in: query
+        name: gameID
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PlayerGameStats'
+          description: OK
+      summary: Each player's statistics in a game.
+      x-rows: data
+  /playerStats:
+    get:
+      description: 'Players'' statistics by season. sdv-py: `ufa_player_stats`.'
+      operationId: PlayerStats
+      parameters:
+      - description: Player ids, separated by commas; 100 at most.
+        example: bjagt
+        in: query
+        name: playerIDs
+        required: true
+        schema:
+          type: string
+      - description: Seasons (YYYY), separated by commas; left out, every season. all is refused here.
+        in: query
+        name: years
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PlayerStats'
+          description: OK
+      summary: Players' statistics by season.
+      x-rows: data
+  /players:
+    get:
+      description: 'Players and the teams that had them on the roster in each season. sdv-py: `ufa_players`.'
+      operationId: Players
+      parameters:
+      - description: Season (YYYY), several separated by commas, or all.
+        example: 2026
+        in: query
+        name: years
+        required: true
+        schema:
+          type: string
+      - description: Team ids, separated by commas.
+        example: spiders
+        in: query
+        name: teamIDs
+        required: false
+        schema:
+          type: string
+      - description: Player ids, separated by commas.
+        in: query
+        name: playerIDs
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Players'
+          description: OK
+      summary: Players and the teams that had them on the roster in each season.
+      x-rows: data
+  /teams:
+    get:
+      description: 'Teams by season; division, record and standing. sdv-py: `ufa_teams`.'
+      operationId: Teams
+      parameters:
+      - description: Season (YYYY), several separated by commas, or all.
+        example: 2026
+        in: query
+        name: years
+        required: true
+        schema:
+          type: string
+      - description: Team ids, separated by commas.
+        in: query
+        name: teamIDs
+        required: false
+        schema:
+          type: string
+      - description: Division ids, separated by commas.
+        in: query
+        name: divisionIDs
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Teams'
+          description: OK
+      summary: Teams by season; division, record and standing.
+      x-rows: data
+servers:
+- url: https://www.backend.ufastats.com/api/v1

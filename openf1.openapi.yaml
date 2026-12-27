@@ -1,0 +1,1131 @@
+components:
+  schemas:
+    CarData:
+      items:
+        properties:
+          brake:
+            type: integer
+          date:
+            type: string
+          driver_number:
+            type: integer
+          drs:
+            type: integer
+          meeting_key:
+            type: integer
+          n_gear:
+            type: integer
+          rpm:
+            type: integer
+          session_key:
+            type: integer
+          speed:
+            type: integer
+          throttle:
+            type: integer
+        type: object
+      type: array
+    ChampionshipDrivers:
+      items:
+        properties:
+          driver_number:
+            type: integer
+          meeting_key:
+            type: integer
+          points_current:
+            type: number
+          points_start:
+            type: number
+          position_current:
+            type: integer
+          position_start:
+            type: integer
+          session_key:
+            type: integer
+        type: object
+      type: array
+    ChampionshipTeams:
+      items:
+        properties:
+          meeting_key:
+            type: integer
+          points_current:
+            type: number
+          points_start:
+            type: number
+          position_current:
+            type: integer
+          position_start:
+            type: integer
+          session_key:
+            type: integer
+          team_name:
+            type: string
+        type: object
+      type: array
+    Drivers:
+      items:
+        properties:
+          broadcast_name:
+            type: string
+          country_code:
+            x-observed: null in every capture
+          driver_number:
+            type: integer
+          first_name:
+            type: string
+          full_name:
+            type: string
+          headshot_url:
+            type:
+            - string
+            - 'null'
+          last_name:
+            type: string
+          meeting_key:
+            type: integer
+          name_acronym:
+            type: string
+          session_key:
+            type: integer
+          team_colour:
+            type: string
+          team_name:
+            type: string
+        type: object
+      type: array
+    Intervals:
+      items:
+        properties:
+          date:
+            type: string
+          driver_number:
+            type: integer
+          gap_to_leader:
+            type:
+            - number
+            - string
+            - 'null'
+          interval:
+            type:
+            - number
+            - string
+            - 'null'
+          meeting_key:
+            type: integer
+          session_key:
+            type: integer
+        type: object
+      type: array
+    Laps:
+      items:
+        properties:
+          date_start:
+            type: string
+          driver_number:
+            type: integer
+          duration_sector_1:
+            type:
+            - number
+            - 'null'
+          duration_sector_2:
+            type:
+            - number
+            - 'null'
+          duration_sector_3:
+            type:
+            - number
+            - 'null'
+          i1_speed:
+            type:
+            - integer
+            - 'null'
+          i2_speed:
+            type:
+            - integer
+            - 'null'
+          is_pit_out_lap:
+            type: boolean
+          lap_duration:
+            type:
+            - number
+            - 'null'
+          lap_number:
+            type: integer
+          meeting_key:
+            type: integer
+          segments_sector_1:
+            items:
+              type:
+              - integer
+              - 'null'
+            type: array
+          segments_sector_2:
+            items:
+              type: integer
+            type: array
+          segments_sector_3:
+            items:
+              type: integer
+            type: array
+          session_key:
+            type: integer
+          st_speed:
+            type:
+            - integer
+            - 'null'
+        type: object
+      type: array
+    Location:
+      items:
+        properties:
+          date:
+            type: string
+          driver_number:
+            type: integer
+          meeting_key:
+            type: integer
+          session_key:
+            type: integer
+          x:
+            type: integer
+          y:
+            type: integer
+          z:
+            type: integer
+        type: object
+      type: array
+    Meetings:
+      items:
+        properties:
+          circuit_image:
+            type: string
+          circuit_info_url:
+            type: string
+          circuit_key:
+            type: integer
+          circuit_short_name:
+            type: string
+          circuit_type:
+            type: string
+          country_code:
+            type: string
+          country_flag:
+            type: string
+          country_key:
+            type: integer
+          country_name:
+            type: string
+          date_end:
+            type: string
+          date_start:
+            type: string
+          gmt_offset:
+            type: string
+          is_cancelled:
+            type: boolean
+          location:
+            type: string
+          meeting_key:
+            type: integer
+          meeting_name:
+            type: string
+          meeting_official_name:
+            type: string
+          year:
+            type: integer
+        type: object
+      type: array
+    Overtakes:
+      items:
+        properties:
+          date:
+            type: string
+          meeting_key:
+            type: integer
+          overtaken_driver_number:
+            type: integer
+          overtaking_driver_number:
+            type: integer
+          position:
+            type: integer
+          session_key:
+            type: integer
+        type: object
+      type: array
+    Pit:
+      items:
+        properties:
+          date:
+            type: string
+          driver_number:
+            type: integer
+          lane_duration:
+            type: number
+          lap_number:
+            type: integer
+          meeting_key:
+            type: integer
+          pit_duration:
+            type: number
+          session_key:
+            type: integer
+          stop_duration:
+            type:
+            - number
+            - 'null'
+        type: object
+      type: array
+    Position:
+      items:
+        properties:
+          date:
+            type: string
+          driver_number:
+            type: integer
+          meeting_key:
+            type: integer
+          position:
+            type: integer
+          session_key:
+            type: integer
+        type: object
+      type: array
+    RaceControl:
+      items:
+        properties:
+          category:
+            type: string
+          date:
+            type: string
+          driver_number:
+            type:
+            - integer
+            - 'null'
+          flag:
+            type:
+            - string
+            - 'null'
+          lap_number:
+            type: integer
+          meeting_key:
+            type: integer
+          message:
+            type: string
+          qualifying_phase:
+            x-observed: null in every capture
+          scope:
+            type:
+            - string
+            - 'null'
+          sector:
+            type:
+            - integer
+            - 'null'
+          session_key:
+            type: integer
+        type: object
+      type: array
+    SessionResult:
+      items:
+        properties:
+          dnf:
+            type: boolean
+          dns:
+            type: boolean
+          driver_number:
+            type: integer
+          dsq:
+            type: boolean
+          duration:
+            type:
+            - number
+            - array
+            - 'null'
+          gap_to_leader:
+            type:
+            - number
+            - string
+            - array
+            - 'null'
+          meeting_key:
+            type: integer
+          number_of_laps:
+            type: integer
+          points:
+            type: number
+          position:
+            type: integer
+          session_key:
+            type: integer
+        type: object
+      type: array
+    Sessions:
+      items:
+        properties:
+          circuit_key:
+            type: integer
+          circuit_short_name:
+            type: string
+          country_code:
+            type: string
+          country_key:
+            type: integer
+          country_name:
+            type: string
+          date_end:
+            type: string
+          date_start:
+            type: string
+          gmt_offset:
+            type: string
+          is_cancelled:
+            type: boolean
+          location:
+            type: string
+          meeting_key:
+            type: integer
+          session_key:
+            type: integer
+          session_name:
+            type: string
+          session_type:
+            type: string
+          year:
+            type: integer
+        type: object
+      type: array
+    StartingGrid:
+      items:
+        properties:
+          driver_number:
+            type: integer
+          lap_duration:
+            type:
+            - number
+            - 'null'
+          meeting_key:
+            type: integer
+          position:
+            type: integer
+          session_key:
+            type: integer
+        type: object
+      type: array
+    Stints:
+      items:
+        properties:
+          compound:
+            type: string
+          driver_number:
+            type: integer
+          lap_end:
+            type: integer
+          lap_start:
+            type: integer
+          meeting_key:
+            type: integer
+          session_key:
+            type: integer
+          stint_number:
+            type: integer
+          tyre_age_at_start:
+            type: integer
+        type: object
+      type: array
+    TeamRadio:
+      items:
+        properties:
+          date:
+            type: string
+          driver_number:
+            type: integer
+          meeting_key:
+            type: integer
+          recording_url:
+            type: string
+          session_key:
+            type: integer
+        type: object
+      type: array
+    Weather:
+      items:
+        properties:
+          air_temperature:
+            type: number
+          date:
+            type: string
+          humidity:
+            type: number
+          meeting_key:
+            type: integer
+          pressure:
+            type: number
+          rainfall:
+            type: integer
+          session_key:
+            type: integer
+          track_temperature:
+            type: number
+          wind_direction:
+            type: integer
+          wind_speed:
+            type: number
+        type: object
+      type: array
+info:
+  description: 'OpenF1''s documented open-source API for Formula 1: sessions, laps and sectors, tyre stints,
+    pit stops, positions, gaps, overtakes, race control messages, weather, results, the championship during
+    a race, and each car''s telemetry and location about four times a second. Sessions since 2023 are
+    free and need no key; a session under way needs a paid plan. CC BY-NC-SA 4.0: name OpenF1, no commercial
+    use. Shapes from the short excerpts in openf1/captures/. Not official or supported.'
+  title: OpenF1 API (api.openf1.org)
+  version: '2026-12-26'
+openapi: 3.1.0
+paths:
+  /car_data:
+    get:
+      description: 'A car''s telemetry about four times a second; speed, throttle, brake, gear, engine
+        speed and DRS. sdv-py: `openf1_car_data`.'
+      operationId: CarData
+      parameters:
+      - description: Session id, from Sessions; latest is the current or last one.
+        example: 9839
+        in: query
+        name: session_key
+        required: false
+        schema:
+          type:
+          - integer
+          - string
+      - description: Car number.
+        example: 4
+        in: query
+        name: driver_number
+        required: false
+        schema:
+          type: integer
+      - description: Only rows at or after this time (ISO 8601, UTC). The name with the equals sign reads
+          date>=.
+        example: '2025-12-07T13:05:00'
+        in: query
+        name: date>
+        required: false
+        schema:
+          type: string
+      - description: Only rows at or before this time (ISO 8601, UTC). The name with the equals sign reads
+          date<=.
+        example: '2025-12-07T13:05:05'
+        in: query
+        name: date<
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CarData'
+          description: OK
+      summary: A car's telemetry about four times a second; speed, throttle, brake, gear, engine speed
+        and DRS.
+      x-rows: ''
+  /championship_drivers:
+    get:
+      description: 'The drivers'' championship before and after a race. sdv-py: `openf1_championship_drivers`.'
+      operationId: ChampionshipDrivers
+      parameters:
+      - description: Session id, from Sessions; latest is the current or last one.
+        example: 9839
+        in: query
+        name: session_key
+        required: false
+        schema:
+          type:
+          - integer
+          - string
+      - description: Car number.
+        in: query
+        name: driver_number
+        required: false
+        schema:
+          type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChampionshipDrivers'
+          description: OK
+      summary: The drivers' championship before and after a race.
+      x-rows: ''
+  /championship_teams:
+    get:
+      description: 'The teams'' championship before and after a race. sdv-py: `openf1_championship_teams`.'
+      operationId: ChampionshipTeams
+      parameters:
+      - description: Session id, from Sessions; latest is the current or last one.
+        example: 9839
+        in: query
+        name: session_key
+        required: false
+        schema:
+          type:
+          - integer
+          - string
+      - description: Team (McLaren).
+        in: query
+        name: team_name
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChampionshipTeams'
+          description: OK
+      summary: The teams' championship before and after a race.
+      x-rows: ''
+  /drivers:
+    get:
+      description: 'The drivers in a session; name, acronym, number, team and team colour. sdv-py: `openf1_drivers`.'
+      operationId: Drivers
+      parameters:
+      - description: Session id, from Sessions; latest is the current or last one.
+        example: 9839
+        in: query
+        name: session_key
+        required: false
+        schema:
+          type:
+          - integer
+          - string
+      - description: Race weekend id, from Meetings; latest is the current or last one.
+        in: query
+        name: meeting_key
+        required: false
+        schema:
+          type:
+          - integer
+          - string
+      - description: Car number.
+        in: query
+        name: driver_number
+        required: false
+        schema:
+          type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Drivers'
+          description: OK
+      summary: The drivers in a session; name, acronym, number, team and team colour.
+      x-rows: ''
+  /intervals:
+    get:
+      description: 'Gaps to the leader and to the car ahead, about every four seconds of a race. sdv-py:
+        `openf1_intervals`.'
+      operationId: Intervals
+      parameters:
+      - description: Session id, from Sessions; latest is the current or last one.
+        example: 9839
+        in: query
+        name: session_key
+        required: false
+        schema:
+          type:
+          - integer
+          - string
+      - description: Car number.
+        example: 4
+        in: query
+        name: driver_number
+        required: false
+        schema:
+          type: integer
+      - description: Only rows at or after this time (ISO 8601, UTC). The name with the equals sign reads
+          date>=.
+        in: query
+        name: date>
+        required: false
+        schema:
+          type: string
+      - description: Only rows at or before this time (ISO 8601, UTC). The name with the equals sign reads
+          date<=.
+        in: query
+        name: date<
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Intervals'
+          description: OK
+      summary: Gaps to the leader and to the car ahead, about every four seconds of a race.
+      x-rows: ''
+  /laps:
+    get:
+      description: 'Laps; lap and sector times, speeds and mini-sectors. sdv-py: `openf1_laps`.'
+      operationId: Laps
+      parameters:
+      - description: Session id, from Sessions; latest is the current or last one.
+        example: 9839
+        in: query
+        name: session_key
+        required: false
+        schema:
+          type:
+          - integer
+          - string
+      - description: Car number.
+        example: 4
+        in: query
+        name: driver_number
+        required: false
+        schema:
+          type: integer
+      - description: Lap.
+        in: query
+        name: lap_number
+        required: false
+        schema:
+          type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Laps'
+          description: OK
+      summary: Laps; lap and sector times, speeds and mini-sectors.
+      x-rows: ''
+  /location:
+    get:
+      description: 'A car''s position on the track about four times a second, in the circuit''s own coordinates.
+        sdv-py: `openf1_location`.'
+      operationId: Location
+      parameters:
+      - description: Session id, from Sessions; latest is the current or last one.
+        example: 9839
+        in: query
+        name: session_key
+        required: false
+        schema:
+          type:
+          - integer
+          - string
+      - description: Car number.
+        example: 4
+        in: query
+        name: driver_number
+        required: false
+        schema:
+          type: integer
+      - description: Only rows at or after this time (ISO 8601, UTC). The name with the equals sign reads
+          date>=.
+        example: '2025-12-07T13:05:00'
+        in: query
+        name: date>
+        required: false
+        schema:
+          type: string
+      - description: Only rows at or before this time (ISO 8601, UTC). The name with the equals sign reads
+          date<=.
+        example: '2025-12-07T13:05:05'
+        in: query
+        name: date<
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Location'
+          description: OK
+      summary: A car's position on the track about four times a second, in the circuit's own coordinates.
+      x-rows: ''
+  /meetings:
+    get:
+      description: 'Race weekends and tests; circuit, country, dates and official name. sdv-py: `openf1_meetings`.'
+      operationId: Meetings
+      parameters:
+      - description: Season (YYYY), 2023 on.
+        example: 2025
+        in: query
+        name: year
+        required: false
+        schema:
+          type: integer
+      - description: Race weekend id, from Meetings; latest is the current or last one.
+        in: query
+        name: meeting_key
+        required: false
+        schema:
+          type:
+          - integer
+          - string
+      - description: Country in English (Singapore).
+        in: query
+        name: country_name
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Meetings'
+          description: OK
+      summary: Race weekends and tests; circuit, country, dates and official name.
+      x-rows: ''
+  /overtakes:
+    get:
+      description: 'Changes of position between two drivers in a race. sdv-py: `openf1_overtakes`.'
+      operationId: Overtakes
+      parameters:
+      - description: Session id, from Sessions; latest is the current or last one.
+        example: 9839
+        in: query
+        name: session_key
+        required: false
+        schema:
+          type:
+          - integer
+          - string
+      - description: Car number of the driver who gained the place.
+        in: query
+        name: overtaking_driver_number
+        required: false
+        schema:
+          type: integer
+      - description: Car number of the driver who lost it.
+        in: query
+        name: overtaken_driver_number
+        required: false
+        schema:
+          type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Overtakes'
+          description: OK
+      summary: Changes of position between two drivers in a race.
+      x-rows: ''
+  /pit:
+    get:
+      description: 'Pit lane visits; lap, time in the pit lane and time stopped. sdv-py: `openf1_pit_stops`.'
+      operationId: Pit
+      parameters:
+      - description: Session id, from Sessions; latest is the current or last one.
+        example: 9839
+        in: query
+        name: session_key
+        required: false
+        schema:
+          type:
+          - integer
+          - string
+      - description: Car number.
+        in: query
+        name: driver_number
+        required: false
+        schema:
+          type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Pit'
+          description: OK
+      summary: Pit lane visits; lap, time in the pit lane and time stopped.
+      x-rows: ''
+  /position:
+    get:
+      description: 'Every change of position in a session. sdv-py: `openf1_positions`.'
+      operationId: Position
+      parameters:
+      - description: Session id, from Sessions; latest is the current or last one.
+        example: 9839
+        in: query
+        name: session_key
+        required: false
+        schema:
+          type:
+          - integer
+          - string
+      - description: Car number.
+        in: query
+        name: driver_number
+        required: false
+        schema:
+          type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Position'
+          description: OK
+      summary: Every change of position in a session.
+      x-rows: ''
+  /race_control:
+    get:
+      description: 'Race control messages; flags, safety cars, incidents and penalties. sdv-py: `openf1_race_control`.'
+      operationId: RaceControl
+      parameters:
+      - description: Session id, from Sessions; latest is the current or last one.
+        example: 9839
+        in: query
+        name: session_key
+        required: false
+        schema:
+          type:
+          - integer
+          - string
+      - description: Car number.
+        in: query
+        name: driver_number
+        required: false
+        schema:
+          type: integer
+      - description: Flag (GREEN, YELLOW, DOUBLE YELLOW, RED, CHEQUERED).
+        in: query
+        name: flag
+        required: false
+        schema:
+          type: string
+      - description: Category (Flag, SafetyCar, CarEvent, SessionStatus, Other).
+        in: query
+        name: category
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RaceControl'
+          description: OK
+      summary: Race control messages; flags, safety cars, incidents and penalties.
+      x-rows: ''
+  /session_result:
+    get:
+      description: 'A session''s classification; position, laps, points, time and gap. sdv-py: `openf1_session_result`.
+        In qualifying duration and gap_to_leader are lists of three, for Q1, Q2 and Q3; a lapped car''s
+        gap is text (+1 LAP).'
+      operationId: SessionResult
+      parameters:
+      - description: Session id, from Sessions; latest is the current or last one.
+        example: 9839
+        in: query
+        name: session_key
+        required: false
+        schema:
+          type:
+          - integer
+          - string
+      - description: Race weekend id, from Meetings; latest is the current or last one.
+        in: query
+        name: meeting_key
+        required: false
+        schema:
+          type:
+          - integer
+          - string
+      - description: Car number.
+        in: query
+        name: driver_number
+        required: false
+        schema:
+          type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SessionResult'
+          description: OK
+      summary: A session's classification; position, laps, points, time and gap.
+      x-rows: ''
+  /sessions:
+    get:
+      description: 'Practice, qualifying, sprint and race sessions; type, circuit and times. sdv-py: `openf1_sessions`.'
+      operationId: Sessions
+      parameters:
+      - description: Season (YYYY), 2023 on.
+        example: 2025
+        in: query
+        name: year
+        required: false
+        schema:
+          type: integer
+      - description: Race weekend id, from Meetings; latest is the current or last one.
+        in: query
+        name: meeting_key
+        required: false
+        schema:
+          type:
+          - integer
+          - string
+      - description: Session id.
+        in: query
+        name: session_key
+        required: false
+        schema:
+          type: integer
+      - description: Practice 1, Qualifying, Sprint, Race.
+        in: query
+        name: session_name
+        required: false
+        schema:
+          type: string
+      - description: Country in English (Singapore).
+        in: query
+        name: country_name
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Sessions'
+          description: OK
+      summary: Practice, qualifying, sprint and race sessions; type, circuit and times.
+      x-rows: ''
+  /starting_grid:
+    get:
+      description: 'The starting grid of a race, under the qualifying session''s id. sdv-py: `openf1_starting_grid`.'
+      operationId: StartingGrid
+      parameters:
+      - description: Id of the qualifying session, not of the race.
+        example: 9835
+        in: query
+        name: session_key
+        required: false
+        schema:
+          type: integer
+      - description: Race weekend id, from Meetings; latest is the current or last one.
+        in: query
+        name: meeting_key
+        required: false
+        schema:
+          type:
+          - integer
+          - string
+      - description: Car number.
+        in: query
+        name: driver_number
+        required: false
+        schema:
+          type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StartingGrid'
+          description: OK
+      summary: The starting grid of a race, under the qualifying session's id.
+      x-rows: ''
+  /stints:
+    get:
+      description: 'Tyre stints; compound, first and last lap, tyre age. sdv-py: `openf1_stints`.'
+      operationId: Stints
+      parameters:
+      - description: Session id, from Sessions; latest is the current or last one.
+        example: 9839
+        in: query
+        name: session_key
+        required: false
+        schema:
+          type:
+          - integer
+          - string
+      - description: Car number.
+        in: query
+        name: driver_number
+        required: false
+        schema:
+          type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Stints'
+          description: OK
+      summary: Tyre stints; compound, first and last lap, tyre age.
+      x-rows: ''
+  /team_radio:
+    get:
+      description: 'Links to the team radio messages that were broadcast. sdv-py: `openf1_team_radio`.'
+      operationId: TeamRadio
+      parameters:
+      - description: Session id, from Sessions; latest is the current or last one.
+        example: 9839
+        in: query
+        name: session_key
+        required: false
+        schema:
+          type:
+          - integer
+          - string
+      - description: Car number.
+        in: query
+        name: driver_number
+        required: false
+        schema:
+          type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TeamRadio'
+          description: OK
+      summary: Links to the team radio messages that were broadcast.
+      x-rows: ''
+  /weather:
+    get:
+      description: 'Weather at the track every minute; air and track temperature, humidity, pressure,
+        rain and wind. sdv-py: `openf1_weather`.'
+      operationId: Weather
+      parameters:
+      - description: Session id, from Sessions; latest is the current or last one.
+        example: 9839
+        in: query
+        name: session_key
+        required: false
+        schema:
+          type:
+          - integer
+          - string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Weather'
+          description: OK
+      summary: Weather at the track every minute; air and track temperature, humidity, pressure, rain
+        and wind.
+      x-rows: ''
+servers:
+- url: https://api.openf1.org/v1
