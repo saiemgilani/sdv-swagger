@@ -81,7 +81,7 @@ varies per league (USHL ships goals/penalties only, no coordinates).
 |---|---|---|
 | `hockeytech.openapi.yaml` | `lscluster.hockeytech.com/feed/index.php` (serves all 20 leagues; `cluster.leaguestat.com` mirrors QMJHL) — seasons, scorebar, teams, roster, player stats, standings, leaders, brackets, transactions, game centre (summary / clock / preview / pxpverbose PBP), statviewfeed PBP + player profile, gameshifts | sdv-internal-refs `hockeytech/` — 21-view PWHL sweep + 16-league proof captures + 20-league key probe, live 2026-07-12; sdv-py 2026-06-09 design spec |
 
-## Baseball (MLB and WPBL)
+## Baseball and softball (MLB, WPBL and AUSL)
 
 | Spec | API host | Source |
 |---|---|---|
@@ -89,6 +89,7 @@ varies per league (USHL ships goals/penalties only, no coordinates).
 | `mlb-statcast-api.openapi.yaml` | `baseballsavant.mlb.com` — Statcast / Baseball Savant (43 paths: search/leaderboard/gamefeed/player) | reverse-engineered from live capture |
 | `mlb_game_api.yml` | `statsapi.mlb.com` — MLB Stats API (legacy community-sourced comprehensive spec, 103 paths; predates the sdv-built `mlb-stats-api.openapi.yaml`) | community / legacy |
 | `wpbl-stats.openapi.yaml` | **Women's Pro Baseball League** (`stats.womensprobaseballleague.com/v1`). The feed behind womensprobaseballleague.com: schedule, standings, leaders, teams, players, season statistics, and box scores with every play and pitch; 2026 is the league's first season. 10 operations, no key. No terms found for the feed: live calls only, no bulk pulls, no published files. | sdv-internal-refs `wpbl/` (`_intake/rest_catalog.py`, captures 2026-12-25) |
+| `ausl-site.openapi.yaml` | **Athletes Unlimited Softball League** (`theausl.com`). The Athletes Unlimited Softball League's site tables: results, standings, batting, pitching and fielding. 8 operations, no key. The terms bar robots: live calls only. | sdv-internal-refs `ausl/` (captures 2026-12-27) |
 
 ## Basketball
 
@@ -274,9 +275,17 @@ ESPN's `afl` surface is in the ESPN specs above.
 | Spec | API | Source |
 |---|---|---|
 | `fivb-vis.openapi.yaml` | **FIVB** (`www.fivb.org/vis2009`). The federation's documented Volleyball Information System: volleyball and beach volleyball tournaments and matches with set scores. 4 operations over one POST route (XML request, JSON answer), no key for public data. Documented for public use; live calls only. | sdv-internal-refs `fivb/` (captures 2026-12-22) |
+| `lovb-site.openapi.yaml` | **League One Volleyball** (`www.lovb.com`). League One Volleyball's site pages: schedule with set scores, standings, club and player statistics, box scores, rosters. 7 operations, no key. The terms bar robots: live calls only. | sdv-internal-refs `lovb/` (captures 2026-12-27) |
+| `mlv-site.openapi.yaml` | **Major League Volleyball** (`mlvb.com/api`). The JSON API behind Major League Volleyball's site: clubs, schedule, standings, rosters, season and match statistics. 10 operations, no key. The terms bar robots: live calls only. | sdv-internal-refs `mlv/` (captures 2026-12-27) |
 | `ncaa-gql.openapi.yaml` | **NCAA.com GraphQL** (`sdataprod.ncaa.com`). The GraphQL gateway behind ncaa.com's scoreboards and game pages, for every championship sport and division: schedule dates, scoreboards, games, box scores, team statistics, play-by-play, scoring summaries, brackets. 9 persisted queries (GET with a hash), no key. Not stats.ncaa.org. Terms bar automated collection: live calls only, no bulk pulls, no published files. NOT official | sdv-internal-refs `ncaa-gql/` (captures 2026-12-22) |
 
 ESPN's college volleyball, water polo and field hockey surfaces are in the ESPN specs above.
+
+## Aquatics
+
+| Spec | API | Source |
+|---|---|---|
+| `world-aquatics.openapi.yaml` | **World Aquatics** (`api.worldaquatics.com/fina`). The JSON API behind World Aquatics' site: competitions, medals, results with splits and dives, athletes, rankings, records. 12 operations, no key. The terms bar robots: live calls only. | sdv-internal-refs `world-aquatics/` (captures 2026-12-27) |
 
 ## Ultimate
 

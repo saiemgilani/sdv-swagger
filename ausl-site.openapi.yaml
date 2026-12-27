@@ -1,0 +1,420 @@
+components:
+  schemas:
+    PlayerBatting:
+      properties:
+        tables:
+          items:
+            properties:
+              columns:
+                description: The table's column names.
+                items:
+                  type: string
+                type: array
+              rows:
+                items:
+                  properties:
+                    cells:
+                      description: The row's cells in column order.
+                      items:
+                        type: string
+                      type: array
+                    href:
+                      x-observed: null in every capture
+                    image:
+                      x-observed: null in every capture
+                  type: object
+                type: array
+              title:
+                type: string
+            type: object
+          type: array
+      type: object
+    PlayerFielding:
+      properties:
+        tables:
+          items:
+            properties:
+              columns:
+                description: The table's column names.
+                items:
+                  type: string
+                type: array
+              rows:
+                items:
+                  properties:
+                    cells:
+                      description: The row's cells in column order.
+                      items:
+                        type: string
+                      type: array
+                    href:
+                      x-observed: null in every capture
+                    image:
+                      x-observed: null in every capture
+                  type: object
+                type: array
+              title:
+                type: string
+            type: object
+          type: array
+      type: object
+    PlayerPitching:
+      properties:
+        tables:
+          items:
+            properties:
+              columns:
+                description: The table's column names.
+                items:
+                  type: string
+                type: array
+              rows:
+                items:
+                  properties:
+                    cells:
+                      description: The row's cells in column order.
+                      items:
+                        type: string
+                      type: array
+                    href:
+                      x-observed: null in every capture
+                    image:
+                      x-observed: null in every capture
+                  type: object
+                type: array
+              title:
+                type: string
+            type: object
+          type: array
+      type: object
+    Schedule:
+      properties:
+        tables:
+          items:
+            properties:
+              columns:
+                description: The table's column names.
+                items:
+                  type: string
+                type: array
+              rows:
+                items:
+                  properties:
+                    cells:
+                      description: The row's cells in column order.
+                      items:
+                        type: string
+                      type: array
+                    href:
+                      x-observed: null in every capture
+                    image:
+                      x-observed: null in every capture
+                  type: object
+                type: array
+              title:
+                type: string
+            type: object
+          type: array
+      type: object
+    Standings:
+      properties:
+        tables:
+          items:
+            properties:
+              columns:
+                description: The table's column names.
+                items:
+                  type: string
+                type: array
+              rows:
+                items:
+                  properties:
+                    cells:
+                      description: The row's cells in column order.
+                      items:
+                        type: string
+                      type: array
+                    href:
+                      x-observed: null in every capture
+                    image:
+                      type: string
+                  type: object
+                type: array
+              title:
+                type: string
+            type: object
+          type: array
+      type: object
+    TeamBatting:
+      properties:
+        tables:
+          items:
+            properties:
+              columns:
+                description: The table's column names.
+                items:
+                  type: string
+                type: array
+              rows:
+                items:
+                  properties:
+                    cells:
+                      description: The row's cells in column order.
+                      items:
+                        type: string
+                      type: array
+                    href:
+                      x-observed: null in every capture
+                    image:
+                      x-observed: null in every capture
+                  type: object
+                type: array
+              title:
+                type: string
+            type: object
+          type: array
+      type: object
+    TeamFielding:
+      properties:
+        tables:
+          items:
+            properties:
+              columns:
+                description: The table's column names.
+                items:
+                  type: string
+                type: array
+              rows:
+                items:
+                  properties:
+                    cells:
+                      description: The row's cells in column order.
+                      items:
+                        type: string
+                      type: array
+                    href:
+                      x-observed: null in every capture
+                    image:
+                      x-observed: null in every capture
+                  type: object
+                type: array
+              title:
+                type: string
+            type: object
+          type: array
+      type: object
+    TeamPitching:
+      properties:
+        tables:
+          items:
+            properties:
+              columns:
+                description: The table's column names.
+                items:
+                  type: string
+                type: array
+              rows:
+                items:
+                  properties:
+                    cells:
+                      description: The row's cells in column order.
+                      items:
+                        type: string
+                      type: array
+                    href:
+                      x-observed: null in every capture
+                    image:
+                      x-observed: null in every capture
+                  type: object
+                type: array
+              title:
+                type: string
+            type: object
+          type: array
+      type: object
+info:
+  description: 'The AUSL, the women''s professional softball league that started in 2025, as its own site
+    prints it: results, standings, and player and club statistics, as HTML tables. No key. Shapes from
+    the short excerpts in ausl/captures/. Not official or supported.'
+  title: Athletes Unlimited Softball League site tables (theausl.com)
+  version: '2026-12-27'
+openapi: 3.1.0
+paths:
+  /{season}/schedule:
+    get:
+      description: 'A season''s games; date, visitor and home city, score and a label. sdv-py: `ausl_schedule`.'
+      operationId: Schedule
+      parameters:
+      - description: Season (YYYY), 2025 on.
+        example: 2026
+        in: path
+        name: season
+        required: true
+        schema:
+          type: integer
+      responses:
+        '200':
+          content:
+            text/html:
+              schema:
+                $ref: '#/components/schemas/Schedule'
+          description: OK
+      summary: A season's games; date, visitor and home city, score and a label.
+      x-page-data: tables
+      x-rows: tables.rows
+  /{season}/standings:
+    get:
+      description: 'The standings; wins, losses, runs for and against. sdv-py: `ausl_standings`.'
+      operationId: Standings
+      parameters:
+      - description: Season (YYYY), 2025 on.
+        example: 2026
+        in: path
+        name: season
+        required: true
+        schema:
+          type: integer
+      responses:
+        '200':
+          content:
+            text/html:
+              schema:
+                $ref: '#/components/schemas/Standings'
+          description: OK
+      summary: The standings; wins, losses, runs for and against.
+      x-page-data: tables
+      x-rows: tables.rows
+  /{season}/stats:
+    get:
+      description: 'Players'' batting. sdv-py: `ausl_player_batting`.'
+      operationId: PlayerBatting
+      parameters:
+      - description: Season (YYYY), 2025 on.
+        example: 2026
+        in: path
+        name: season
+        required: true
+        schema:
+          type: integer
+      responses:
+        '200':
+          content:
+            text/html:
+              schema:
+                $ref: '#/components/schemas/PlayerBatting'
+          description: OK
+      summary: Players' batting.
+      x-page-data: tables
+      x-rows: tables.rows
+  /{season}/stats/fielding:
+    get:
+      description: 'Players'' fielding. sdv-py: `ausl_player_fielding`.'
+      operationId: PlayerFielding
+      parameters:
+      - description: Season (YYYY), 2025 on.
+        example: 2026
+        in: path
+        name: season
+        required: true
+        schema:
+          type: integer
+      responses:
+        '200':
+          content:
+            text/html:
+              schema:
+                $ref: '#/components/schemas/PlayerFielding'
+          description: OK
+      summary: Players' fielding.
+      x-page-data: tables
+      x-rows: tables.rows
+  /{season}/stats/pitching:
+    get:
+      description: 'Players'' pitching. sdv-py: `ausl_player_pitching`.'
+      operationId: PlayerPitching
+      parameters:
+      - description: Season (YYYY), 2025 on.
+        example: 2026
+        in: path
+        name: season
+        required: true
+        schema:
+          type: integer
+      responses:
+        '200':
+          content:
+            text/html:
+              schema:
+                $ref: '#/components/schemas/PlayerPitching'
+          description: OK
+      summary: Players' pitching.
+      x-page-data: tables
+      x-rows: tables.rows
+  /{season}/stats/team/batting:
+    get:
+      description: 'Clubs'' batting. sdv-py: `ausl_team_batting`.'
+      operationId: TeamBatting
+      parameters:
+      - description: Season (YYYY), 2025 on.
+        example: 2026
+        in: path
+        name: season
+        required: true
+        schema:
+          type: integer
+      responses:
+        '200':
+          content:
+            text/html:
+              schema:
+                $ref: '#/components/schemas/TeamBatting'
+          description: OK
+      summary: Clubs' batting.
+      x-page-data: tables
+      x-rows: tables.rows
+  /{season}/stats/team/fielding:
+    get:
+      description: 'Clubs'' fielding. sdv-py: `ausl_team_fielding`.'
+      operationId: TeamFielding
+      parameters:
+      - description: Season (YYYY), 2025 on.
+        example: 2026
+        in: path
+        name: season
+        required: true
+        schema:
+          type: integer
+      responses:
+        '200':
+          content:
+            text/html:
+              schema:
+                $ref: '#/components/schemas/TeamFielding'
+          description: OK
+      summary: Clubs' fielding.
+      x-page-data: tables
+      x-rows: tables.rows
+  /{season}/stats/team/pitching:
+    get:
+      description: 'Clubs'' pitching. sdv-py: `ausl_team_pitching`.'
+      operationId: TeamPitching
+      parameters:
+      - description: Season (YYYY), 2025 on.
+        example: 2026
+        in: path
+        name: season
+        required: true
+        schema:
+          type: integer
+      responses:
+        '200':
+          content:
+            text/html:
+              schema:
+                $ref: '#/components/schemas/TeamPitching'
+          description: OK
+      summary: Clubs' pitching.
+      x-page-data: tables
+      x-rows: tables.rows
+servers:
+- url: https://theausl.com
