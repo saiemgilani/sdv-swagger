@@ -592,27 +592,16 @@ components:
             bracket_id:
               type: string
             playoffRound:
-              properties:
-                playoffGame:
-                  items:
-                    properties:
-                      away:
-                        properties:
-                          seed:
-                            type: string
-                        type: object
-                      game_id:
-                        type: string
-                      home:
-                        properties:
-                          seed:
-                            type: string
-                        type: object
-                    type: object
-                  type: array
-                week:
-                  type: string
-              type: object
+              items:
+                properties:
+                  playoffGame:
+                    type:
+                    - array
+                    - object
+                  week:
+                    type: string
+                type: object
+              type: array
           type: object
         version:
           type: string
@@ -1383,7 +1372,7 @@ paths:
       x-rows: injuries.injury
   /{season}/export?TYPE=league:
     get:
-      description: 'A league''s settings, divisions and franchises. sdv-py: `mfl_league`.'
+      description: 'A league''s settings, divisions and franchises. sdv-py: `mfl_league`, `mfl_franchises`.'
       operationId: League
       parameters:
       - description: Season (YYYY).
@@ -1795,14 +1784,14 @@ paths:
         schema:
           type: integer
       - description: League id.
-        example: '54040'
+        example: 37920
         in: query
         name: L
         required: true
         schema:
-          type: string
+          type: integer
       - description: Bracket id, from PlayoffBrackets.
-        example: 4
+        example: 1
         in: query
         name: BRACKET_ID
         required: true
@@ -2383,7 +2372,7 @@ paths:
   /{season}/export?TYPE=weeklyResults:
     get:
       description: 'A week''s results; each franchise''s score, best possible score and every player''s
-        points. sdv-py: `mfl_weekly_results`.'
+        points. sdv-py: `mfl_weekly_results`, `mfl_weekly_players`.'
       operationId: WeeklyResults
       parameters:
       - description: Season (YYYY).
