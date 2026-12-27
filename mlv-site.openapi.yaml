@@ -2403,6 +2403,12 @@ paths:
         required: false
         schema:
           type: integer
+      - description: Page, from 1.
+        in: query
+        name: page
+        required: false
+        schema:
+          type: integer
       responses:
         '200':
           content:
@@ -2485,7 +2491,20 @@ paths:
     get:
       description: 'The seasons, each with its schedule id and season id. sdv-py: `mlv_seasons`.'
       operationId: Schedules
-      parameters: []
+      parameters:
+      - description: Rows a page, 200 at most (15 when left out).
+        example: 200
+        in: query
+        name: per_page
+        required: false
+        schema:
+          type: integer
+      - description: Page, from 1.
+        in: query
+        name: page
+        required: false
+        schema:
+          type: integer
       responses:
         '200':
           content:
@@ -2514,6 +2533,19 @@ paths:
         required: false
         schema:
           type: string
+      - description: Rows a page, 200 at most (15 when left out).
+        example: 200
+        in: query
+        name: per_page
+        required: false
+        schema:
+          type: integer
+      - description: Page, from 1.
+        in: query
+        name: page
+        required: false
+        schema:
+          type: integer
       responses:
         '200':
           content:
@@ -2528,7 +2560,20 @@ paths:
       description: 'The clubs, past and coming ones, all-star teams and playoff placeholders included.
         sdv-py: `mlv_teams`.'
       operationId: Teams
-      parameters: []
+      parameters:
+      - description: Rows a page, 200 at most (15 when left out).
+        example: 200
+        in: query
+        name: per_page
+        required: false
+        schema:
+          type: integer
+      - description: Page, from 1.
+        in: query
+        name: page
+        required: false
+        schema:
+          type: integer
       responses:
         '200':
           content:
@@ -2657,6 +2702,12 @@ paths:
         example: 200
         in: query
         name: per_page
+        required: false
+        schema:
+          type: integer
+      - description: Page, from 1.
+        in: query
+        name: page
         required: false
         schema:
           type: integer

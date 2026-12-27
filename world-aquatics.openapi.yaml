@@ -1968,7 +1968,13 @@ paths:
     get:
       description: 'An event''s results by heat; times with splits, dives with scores, routines, or water
         polo matches. sdv-py: `world_aquatics_results`, `world_aquatics_splits`, `world_aquatics_dives`,
-        `world_aquatics_water_polo_matches`.'
+        `world_aquatics_water_polo_matches`. A relay''s Results hold the team, with each swimmer under
+        SubResults. Heats with IsSummary true repeat the others'' results, except in artistic swimming:
+        there the summary has the total of the routines and the medals. A relay''s own NAT can differ
+        from its swimmers'' (ROC and RUS). A water polo result is a match: TeamHome and TeamAway fields,
+        and no athlete. A diving result also has Dives, one item a dive: DiveOrder, DiveNo, DD (difficulty),
+        DivePoints, DiveRank, TotalPoints, OverallRank, PointsBehind and JudgesScores. The schema here
+        is that of a swimming event.'
       operationId: Event
       parameters:
       - description: Event id, from CompetitionEvents.
@@ -2117,7 +2123,10 @@ paths:
       x-rows: items
   /records/SW:
     get:
-      description: 'The current swimming records; holder, time, date and place. sdv-py: `world_aquatics_swimming_records`.'
+      description: 'The current swimming records; holder, time, date and place. sdv-py: `world_aquatics_swimming_records`.
+        recordStatus is 1 on a new record listed beside the one it beats, 2 on the others. A page size
+        of 200 takes every record in one answer. With some page sizes (5 and 7 on 2026-12-27) page 2 is
+        HTTP 200 without a body.'
       operationId: SwimmingRecords
       parameters:
       - description: WR world, OR Olympic, WJ world junior; AF, AM, AS, ER and OC are the continents.
@@ -2157,10 +2166,16 @@ paths:
           - M
           - X
           type: string
-      - description: Most rows.
+      - description: Rows a page; totalRowCount has the number of rows in all.
         example: 200
         in: query
         name: pageSize
+        required: false
+        schema:
+          type: integer
+      - description: Page, from 1 on this route.
+        in: query
+        name: page
         required: false
         schema:
           type: integer

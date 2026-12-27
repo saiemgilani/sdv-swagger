@@ -81,7 +81,7 @@ varies per league (USHL ships goals/penalties only, no coordinates).
 |---|---|---|
 | `hockeytech.openapi.yaml` | `lscluster.hockeytech.com/feed/index.php` (serves all 20 leagues; `cluster.leaguestat.com` mirrors QMJHL) — seasons, scorebar, teams, roster, player stats, standings, leaders, brackets, transactions, game centre (summary / clock / preview / pxpverbose PBP), statviewfeed PBP + player profile, gameshifts | sdv-internal-refs `hockeytech/` — 21-view PWHL sweep + 16-league proof captures + 20-league key probe, live 2026-07-12; sdv-py 2026-06-09 design spec |
 
-## Baseball (MLB and WPBL)
+## Baseball and softball (MLB, WPBL and AUSL)
 
 | Spec | API host | Source |
 |---|---|---|
