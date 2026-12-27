@@ -126,6 +126,42 @@ starts 2025-26 (`dunkscoreleaders` 2024-25); WNBA serves only shot quality and g
 | `cbbd-openapi.json` | CollegeBasketballData API (`api.collegebasketballdata.com`) — OpenAPI 3.0, v1.33.0, 45 paths; bearer API key (`Authorization: Bearer <key>`; HTTP bearer scheme named `apiKey`) | CBBD's own spec: `options.swaggerDoc` from `https://api.collegebasketballdata.com/swagger/swagger-ui-init.js`, captured 2026-12-14, written as plain JSON |
 | `unrivaled-site.openapi.yaml` | **Unrivaled** (`www.unrivaled.basketball (page data)`). The 3-on-3 league's own pages, read as data: schedule, standings, box scores, play-by-play, player and team season statistics, rosters, player game logs. 9 operations, no key, no JSON route. Terms bar scrapers: live calls only, no bulk pulls, no published files. NOT official | sdv-internal-refs `unrivaled/` (`_intake/rest_catalog.py`, captures 2026-12-22) |
 
+### International basketball
+
+Not official or supported. Access notes, terms and season keys are in each provider's README in sdv-internal-refs.
+
+| Spec | API host | Source |
+|---|---|---|
+| `genius-livestats.openapi.yaml` | **Genius Sports / FIBA LiveStats** (`fibalivestats`, `hosted` and `widget.wh` `.geniussports.com`): one finished game (box score, play-by-play, shots) per `matchId`, schedules and competition lists for 22 organisations: Greece, Poland, Croatia, Romania, Czechia, BNXT, Canada, Puerto Rico, Mexico, New Zealand, BAL, Israel, France, Britain (men and women), Uruguay, Australia, Philippines, Indonesia, Sweden, Iceland, Venezuela. No key; `x-leagues` maps every competition id to a season | sdv-internal-refs `genius-livestats/` |
+| `atrium-embed.openapi.yaml` | **Sportradar Atrium embed** (`embed-api.eui.connect.sportradar.com`): LNB France, LNBP Mexico, NBL1, El Salvador, Panama, Austria, Montenegro | sdv-internal-refs `atrium-embed/` |
+| `fiba-gdap.openapi.yaml` | **FIBA digital API** (`digital-api.fiba.basketball/hapi`): national-team and FIBA club competitions, schedules and standings | sdv-internal-refs `fiba/` |
+| `fiba-gamepage.openapi.yaml` | **FIBA game pages** (`www.fiba.basketball`, `www.championsleague.basketball`): box score, play-by-play, shots from the page data | sdv-internal-refs `fiba/` |
+| `euroleague-api-live.openapi.yaml` | **EuroLeague and EuroCup** (`api-live.euroleague.net`, `live.euroleague.net`) | sdv-internal-refs `euroleague/` |
+| `aba-liga.openapi.yaml` | **ABA League and ABA League 2** (`aba-liga.com`, `druga.aba-liga.com`), HTML pages | sdv-internal-refs `aba-liga/` |
+| `acb-api.openapi.yaml` | **ACB, Spain** (`api2.acb.com`): Liga Endesa and cups | sdv-internal-refs `acb/` |
+| `feb-livestats.openapi.yaml` | **FEB, Spain** (`intrafeb.feb.es`, `baloncestoenvivo.feb.es`): Primera and Segunda FEB, Liga Femenina | sdv-internal-refs `feb/` |
+| `legabasket.openapi.yaml` | **Lega Basket Serie A, Italy** (`www.legabasket.it/api`) | sdv-internal-refs `legabasket/` |
+| `scb-basketball.openapi.yaml` | **BBL and DBBL, Germany** (`api.basketball-bundesliga.de`, `api-1.dbbl.scb.world`) | sdv-internal-refs `scb/` |
+| `sportpress.openapi.yaml` | **BNXT League, Belgium and Netherlands** (`bnxt.sportpress.info`) | sdv-internal-refs `sportpress/` |
+| `sportality.openapi.yaml` | **Basketligaen, Denmark** (`www.basketligaen.dk/api`) | sdv-internal-refs `sportality/` |
+| `lkl.openapi.yaml` | **LKL, Lithuania** (`lkl.lt`) | sdv-internal-refs `lkl/` |
+| `kzs.openapi.yaml` | **Slovenia** (`api.kzs.si`), men and women | sdv-internal-refs `kzs/` |
+| `tbf-app.openapi.yaml` | **Turkey** (`miniappapi.tbf.org.tr`) | sdv-internal-refs `tbf/` |
+| `vtb-league-api.openapi.yaml` | **VTB United League** (`api.vtb-league.com`) | sdv-internal-refs `vtb/` |
+| `vtb-infobasket.openapi.yaml` | **VTB United League statistics** (`org.infobasket.su`) | sdv-internal-refs `vtb/` |
+| `ibba.openapi.yaml` | **Israel** (`basket.co.il`) | sdv-internal-refs `ibba/` |
+| `ibba-segev.openapi.yaml` | **Israel, live statistics** (`stats.segevstats.com`) | sdv-internal-refs `ibba/` |
+| `nbl-rosetta.openapi.yaml` | **NBL, WNBL and NBL1, Australia** (`prod.rosetta.nbl.com.au`) | sdv-internal-refs `nbl-rosetta/` |
+| `cebl-stats.openapi.yaml` | **CEBL, Canada** (`api.data.cebl.ca`) | sdv-internal-refs `cebl/` |
+| `bleague.openapi.yaml` | **B.LEAGUE, Japan** (public S3 files, `www.bleague.jp`) | sdv-internal-refs `bleague/` |
+| `wjbl.openapi.yaml` | **W League, Japan, women** (`api.wjbl.01core.app`) | sdv-internal-refs `wjbl/` |
+| `kbl.openapi.yaml` | **KBL, South Korea** (`api.kbl.or.kr`) | sdv-internal-refs `kbl/` |
+| `cba.openapi.yaml` | **CBA, China** (`data-server.cbaleague.com`) | sdv-internal-refs `cba/` |
+| `tpbl.openapi.yaml` | **TPBL, Taiwan** (`api.tpbl.basketball`) | sdv-internal-refs `tpbl/` |
+| `pleague.openapi.yaml` | **P. LEAGUE+, Taiwan** (`pleagueofficial.com`) | sdv-internal-refs `pleague/` |
+| `pleague-preciser.openapi.yaml` | **P. LEAGUE+ widgets** (`api.preciser.io`): shot chart, win probability, rotation | sdv-internal-refs `pleague/` |
+| `easl.openapi.yaml` | **East Asia Super League** (`easl.joshricha.com`, an unofficial third-party copy) | sdv-internal-refs `easl/` |
+
 ## Football
 
 | Spec | API | Source |

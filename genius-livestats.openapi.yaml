@@ -2373,8 +2373,8 @@ paths:
     - url: https://fibalivestats.dcd.shared.geniussports.com
   /data/{matchId}/data.json:
     get:
-      description: 'Captured for 18 org(s): BAL, BNXT, BSN, CBFFE, CEBL, ESAKE, FFBB, FRB, FUBB, HKS,
-        IBBA, LNBP, NBL, NZNBL, POL, SLB, WBBL. JSON body served as application/javascript.'
+      description: 'Captured for 22 org(s): BAL, BNXT, BSN, CBFFE, CEBL, ESAKE, FFBB, FRB, FUBB, HKS,
+        IBBA, IBL, KKI, LNBP, MPBL, NBL, NZNBL, POL, SBF, SLB, WBBL. JSON body served as application/javascript.'
       operationId: genius_data
       parameters:
       - description: Genius match id (one global sequence across every Genius customer). data.json needs
@@ -2465,9 +2465,10 @@ paths:
     - url: https://hosted.dcd.shared.geniussports.com
   /u/{org}/{matchId}/:
     get:
-      description: 'Captured for 17 org(s): BAL, BNXT, BSN, CBFFE, CEBL, ESAKE, FFBB, FRB, FUBB, HKS,
-        IBBA, LNBP, NBL, NZN, POL, SLB, WBBL. The capture banks the PARSED record of x-parsed-schema (regex
-        over the hidden inputs #matchId / #compId, #competitionName and og:description).'
+      description: 'Captured for 23 org(s): BAL, BNXT, BSN, CBFFE, CEBL, ESAKE, FFBB, FRB, FUBB, HKS,
+        IBBA, IBL, KKI, LNBP, MPBL, NBL, NZN, POL, SBBF, SBF, SLB, WBBL. The capture banks the PARSED
+        record of x-parsed-schema (regex over the hidden inputs #matchId / #compId, #competitionName and
+        og:description).'
       operationId: genius_u
       parameters:
       - description: ORG code of the Genius customer (ESAKE, POL, CEBL, ...; see x-leagues). Case as listed;
@@ -2590,9 +2591,9 @@ paths:
     - url: https://hosted.dcd.shared.geniussports.com
   /{org}/en/schedule:
     get:
-      description: 'Captured for 11 org(s): BAL, BNXT, CEBL, ESAKE, FFBB, FRB, FUBB, IBBA, NZNBL, SLB,
-        WBBL. The capture banks the PARSED record of x-parsed-schema (the compdata.push([url, label, leagueId,
-        year, compId]) rows of the page script (the options of #competitionChooser)).'
+      description: 'Captured for 15 org(s): BAL, BNXT, CEBL, ESAKE, FFBB, FRB, FUBB, IBBA, IBL, KKI, MPBL,
+        NZNBL, SBF, SLB, WBBL. The capture banks the PARSED record of x-parsed-schema (the compdata.push([url,
+        label, leagueId, year, compId]) rows of the page script (the options of #competitionChooser)).'
       operationId: genius_hosted_schedule
       parameters:
       - description: ORG code of the Genius customer (ESAKE, POL, CEBL, ...; see x-leagues). Case as listed;
@@ -4287,6 +4288,392 @@ x-leagues:
     live_org: IBBA
     sample_match_id: 2733668
     span: split
+  IBL:
+    competitions:
+    - comp_id: 1117
+      genius_year: 2010
+      label: NBL Season 2010 - 2011
+      season: 2011
+      season_rule: label span
+      source: chooser
+    - comp_id: 3074
+      genius_year: 2010
+      label: NBL Season 2010 - 2011
+      season: 2011
+      season_rule: label span
+      source: chooser
+    - comp_id: 1119
+      genius_year: 2011
+      label: NBL Indonesia 2011-2012
+      season: 2012
+      season_rule: label span
+      source: chooser
+    - comp_id: 3075
+      genius_year: 2011
+      label: NBL Indonesia 2011-2012
+      season: 2012
+      season_rule: label span
+      source: chooser
+    - comp_id: 1122
+      genius_year: 2012
+      label: NBL Indonesia 2012-2013
+      season: 2013
+      season_rule: label span
+      source: chooser
+    - comp_id: 3078
+      genius_year: 2012
+      label: NBL Indonesia 2012-2013
+      season: 2013
+      season_rule: label span
+      source: chooser
+    - comp_id: 1125
+      genius_year: 2013
+      label: NBL Indonesia 2013-2014
+      season: 2014
+      season_rule: label span
+      source: chooser
+    - comp_id: 3081
+      genius_year: 2013
+      label: NBL Indonesia 2013-2014
+      season: 2014
+      season_rule: label span
+      source: chooser
+    - comp_id: 1127
+      genius_year: 2014
+      label: NBL Indonesia 2014-2015
+      season: 2015
+      season_rule: label span
+      source: chooser
+    - comp_id: 3083
+      genius_year: 2014
+      label: NBL Indonesia 2014-2015
+      season: 2015
+      season_rule: label span
+      source: chooser
+    - comp_id: 5387
+      genius_year: 2015
+      label: IBL PRESEASON 2015
+      season: 2015
+      season_rule: genius year (calendar)
+      source: chooser
+    - comp_id: 5434
+      genius_year: 2015
+      label: CHAMPIONSHIP PRESEASON 2015
+      season: 2015
+      season_rule: genius year (calendar)
+      source: chooser
+    - comp_id: 7913
+      genius_year: 2016
+      label: IBL REGULAR SEASON 2015 - 2016
+      season: 2016
+      season_rule: label span
+      source: chooser
+    - comp_id: 8528
+      genius_year: 2016
+      label: 2016 IBL PLAYOFFS
+      season: 2016
+      season_rule: genius year (calendar)
+      source: chooser
+    - comp_id: 16854
+      genius_year: 2017
+      label: IBL REGULAR SEASON 2017
+      season: 2017
+      season_rule: genius year (calendar)
+      source: chooser
+    - comp_id: 17150
+      genius_year: 2017
+      label: IBL PLAYOFF 2017
+      season: 2017
+      season_rule: genius year (calendar)
+      source: chooser
+    - comp_id: 19978
+      genius_year: 2017
+      label: IBL Season 2017-2018
+      season: 2018
+      season_rule: label span
+      source: chooser
+    - comp_id: 20335
+      genius_year: 2018
+      label: IBL Playoffs 2017-2018
+      season: 2018
+      season_rule: label span
+      source: chooser
+    - comp_id: 22954
+      genius_year: 2018
+      label: IBL GO-JEK Tournament
+      season: 2018
+      season_rule: genius year (calendar)
+      source: chooser
+    - comp_id: 23000
+      genius_year: 2018
+      label: CHAMPIONSHIP IBL GO-JEK TOURNAMENT
+      season: 2018
+      season_rule: genius year (calendar)
+      source: chooser
+    - comp_id: 23176
+      genius_year: 2018
+      label: IBL PERTAMAX SEASON 2018-2019
+      season: 2019
+      season_rule: label span
+      source: chooser
+    - comp_id: 23679
+      genius_year: 2019
+      label: IBL PERTAMAX PLAYOFFS 2018-2019
+      season: 2019
+      season_rule: label span
+      source: chooser
+    - comp_id: 25806
+      genius_year: 2019
+      label: IBL Pertamax 2020
+      season: 2020
+      season_rule: label year (calendar)
+      source: chooser
+    - comp_id: 25807
+      genius_year: 2019
+      label: IBL Tournament 2019/2020
+      season: 2020
+      season_rule: label span
+      source: chooser
+    - comp_id: 29040
+      genius_year: 2021
+      label: IBL Pertamax 2021
+      season: 2021
+      season_rule: genius year (calendar)
+      source: chooser
+    - comp_id: 30855
+      genius_year: 2022
+      label: '2022'
+      season: 2022
+      season_rule: genius year (calendar)
+      source: chooser
+    - comp_id: 30871
+      genius_year: 2022
+      label: IBL Tokopedia 2022
+      season: 2022
+      season_rule: genius year (calendar)
+      source: chooser
+    - comp_id: 35034
+      genius_year: 2022
+      label: IBL Indonesia Cup 2022
+      season: 2022
+      season_rule: genius year (calendar)
+      source: chooser
+    - comp_id: 35277
+      genius_year: 2023
+      label: IBL Tokopedia 2023
+      season: 2023
+      season_rule: genius year (calendar)
+      source: chooser
+    - comp_id: 37811
+      genius_year: 2024
+      label: IBL Tokopedia 2024
+      season: 2024
+      season_rule: genius year (calendar)
+      source: chooser
+    - comp_id: 39576
+      genius_year: 2024
+      label: IBL All Indonesian 2024
+      season: 2024
+      season_rule: genius year (calendar)
+      source: chooser
+    - comp_id: 40351
+      genius_year: 2025
+      label: IBL Gopay 2025
+      season: 2025
+      season_rule: genius year (calendar)
+      source: chooser
+    - comp_id: 41449
+      genius_year: 2025
+      label: IBL All Star 2025
+      season: 2025
+      season_rule: genius year (calendar)
+      source: chooser
+    - comp_id: 42041
+      genius_year: 2025
+      label: IBL All Indonesian 2025
+      season: 2025
+      season_rule: genius year (calendar)
+      source: chooser
+    - comp_id: 47793
+      genius_year: 2026
+      label: IBL Gopay 2026
+      season: 2026
+      season_rule: genius year (calendar)
+      source: chooser
+    - comp_id: 50231
+      genius_year: 2026
+      label: IBL All Indonesian 2026
+      season: 2026
+      season_rule: genius year (calendar)
+      source: chooser
+    - comp_id: 50572
+      genius_year: 2027
+      label: IBL Gopay 2027
+      season: 2027
+      season_rule: genius year (calendar)
+      source: chooser
+    country: IDN
+    earliest_data_json:
+      bounded: true
+      comp_id: 1127
+      match_id: 76120
+      probes: 4
+      season: 2015
+    genius_league_id: 496
+    hosted: plain
+    league: Indonesian Basketball League (men; named NBL Indonesia to 2014-15) + cups, pre-season and
+      All-Star
+    live_org: IBL
+    sample_match_id: 2826601
+    span: calendar
+  KKI:
+    competitions:
+    - comp_id: 38869
+      genius_year: 2024
+      label: 2024-25
+      season: 2025
+      season_rule: label span
+      source: chooser
+    - comp_id: 39008
+      genius_year: 2024
+      label: Bónus deild karla
+      season: 2025
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 39016
+      genius_year: 2024
+      label: 1. deild karla
+      season: 2025
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 39017
+      genius_year: 2024
+      label: 1. deild kvenna
+      season: 2025
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 39018
+      genius_year: 2024
+      label: 2. deild karla
+      season: 2025
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 39020
+      genius_year: 2024
+      label: 12. flokkur karla
+      season: 2025
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 39021
+      genius_year: 2024
+      label: 12. flokkur kvenna
+      season: 2025
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 39022
+      genius_year: 2024
+      label: 11. flokkur drengja
+      season: 2025
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 39023
+      genius_year: 2024
+      label: 10. flokkur drengja
+      season: 2025
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 39024
+      genius_year: 2024
+      label: 10. flokkur stúlkna
+      season: 2025
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 39025
+      genius_year: 2024
+      label: 9. flokkur drengja
+      season: 2025
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 39026
+      genius_year: 2024
+      label: 9. flokkur stúlkna
+      season: 2025
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 39071
+      genius_year: 2024
+      label: 10. flokkur drengja bikar
+      season: 2025
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 39072
+      genius_year: 2024
+      label: 10. flokkur stúlkna bikar
+      season: 2025
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 39073
+      genius_year: 2024
+      label: 9. flokkur stúlkna bikar
+      season: 2025
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 39074
+      genius_year: 2024
+      label: 9. flokkur drengja bikar
+      season: 2025
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 39075
+      genius_year: 2024
+      label: 11. flokkur drengja bikar
+      season: 2025
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 39076
+      genius_year: 2024
+      label: 12. flokkur karla bikar
+      season: 2025
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 39077
+      genius_year: 2024
+      label: 12. flokkur kvenna bikar
+      season: 2025
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 39078
+      genius_year: 2024
+      label: VIS bikar karla
+      season: 2025
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 39079
+      genius_year: 2024
+      label: VIS bikar kvenna
+      season: 2025
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 49040
+      genius_year: 2026
+      label: Úrvalsdeild karla
+      season: 2027
+      season_rule: genius year + 1 (split)
+      source: chooser
+    country: ISL
+    earliest_data_json:
+      bounded: true
+      comp_id: 39078
+      match_id: 2546328
+      probes: 5
+      season: 2025
+    genius_league_id: 114
+    hosted: plain
+    league: 'Icelandic federation: Úrvalsdeild karla / Bónus deild karla (men), lower divisions, cups,
+      youth'
+    live_org: KKI
+    sample_match_id: 2856145
+    span: split
   LNBP:
     competitions:
     - comp_id: 30544
@@ -4302,6 +4689,100 @@ x-leagues:
     league: Liga Nacional de Baloncesto Profesional (Mexico, men; Genius history)
     live_org: LNBP
     sample_match_id: 1913661
+    span: calendar
+  MPBL:
+    competitions:
+    - comp_id: 20152
+      genius_year: 2018
+      label: 2018 MPBL Anta Rajah Cup
+      season: 2018
+      season_rule: genius year (calendar)
+      source: chooser
+    - comp_id: 21236
+      genius_year: 2018
+      label: 2018-19 MPBL Datu Cup
+      season: 2019
+      season_rule: label span
+      source: chooser
+    - comp_id: 23678
+      genius_year: 2019
+      label: 2019 MPBL All-Star
+      season: 2019
+      season_rule: genius year (calendar)
+      source: chooser
+    - comp_id: 24638
+      genius_year: 2019
+      label: 2019-20 MPBL Lakan season
+      season: 2020
+      season_rule: label span
+      source: chooser
+    - comp_id: 31537
+      genius_year: 2021
+      label: 2021 Chooks-to-Go MPBL Invitational
+      season: 2021
+      season_rule: genius year (calendar)
+      source: chooser
+    - comp_id: 33477
+      genius_year: 2022
+      label: 2022 MPBL 4th Season
+      season: 2022
+      season_rule: genius year (calendar)
+      source: chooser
+    - comp_id: 35515
+      genius_year: 2023
+      label: 2023 MPBL Pre-Season Tournament
+      season: 2023
+      season_rule: genius year (calendar)
+      source: chooser
+    - comp_id: 35610
+      genius_year: 2023
+      label: 2023 MPBL Regular Season
+      season: 2023
+      season_rule: genius year (calendar)
+      source: chooser
+    - comp_id: 38050
+      genius_year: 2024
+      label: Pre Season Tournament
+      season: 2024
+      season_rule: genius year (calendar)
+      source: chooser
+    - comp_id: 38108
+      genius_year: 2024
+      label: 2024 MPBL 6th Season
+      season: 2024
+      season_rule: genius year (calendar)
+      source: chooser
+    - comp_id: 40501
+      genius_year: 2025
+      label: Inaugural Season
+      season: 2025
+      season_rule: genius year (calendar)
+      source: chooser
+    - comp_id: 40730
+      genius_year: 2025
+      label: 2025-2026
+      season: 2025
+      season_rule: curated from game dates
+      source: chooser
+    - comp_id: 48602
+      genius_year: 2026
+      label: 2026-27 Tournament
+      season: 2026
+      season_rule: curated from game dates
+      source: chooser
+    country: PHL
+    earliest_data_json:
+      bounded: false
+      comp_id: 20152
+      match_id: 818000
+      probes: 3
+      season: 2018
+    genius_league_id: 337
+    hosted: plain
+    league: Maharlika Pilipinas Basketball League (Philippines, men) + pre-season, invitational and one
+      women's competition
+    live_org: MPBL
+    sample_match_id: 2847321
     span: calendar
   NBL:
     competitions:
@@ -4463,6 +4944,1139 @@ x-leagues:
     league: Polish Basketball League (PLK / Orlen Basket Liga, men)
     live_org: POL
     sample_match_id: 2937721
+    span: split
+  SBF:
+    competitions:
+    - comp_id: 5922
+      genius_year: 2001
+      label: Basketettan dam
+      season: 2002
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 5937
+      genius_year: 2001
+      label: Basketettan herr
+      season: 2002
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 5963
+      genius_year: 2001
+      label: Basketligan dam
+      season: 2002
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 5923
+      genius_year: 2002
+      label: Basketettan dam
+      season: 2003
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 5938
+      genius_year: 2002
+      label: Basketettan herr
+      season: 2003
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 5964
+      genius_year: 2002
+      label: Basketligan dam
+      season: 2003
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 5909
+      genius_year: 2003
+      label: Basketligan rullstol
+      season: 2004
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 5924
+      genius_year: 2003
+      label: Basketettan dam
+      season: 2004
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 5939
+      genius_year: 2003
+      label: Basketettan herr
+      season: 2004
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 5965
+      genius_year: 2003
+      label: Basketligan dam
+      season: 2004
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 5910
+      genius_year: 2004
+      label: Basketligan rullstol
+      season: 2005
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 5925
+      genius_year: 2004
+      label: Basketettan dam
+      season: 2005
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 5940
+      genius_year: 2004
+      label: Basketettan herr
+      season: 2005
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 5966
+      genius_year: 2004
+      label: Basketligan dam
+      season: 2005
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 5911
+      genius_year: 2005
+      label: Basketligan rullstol
+      season: 2006
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 5926
+      genius_year: 2005
+      label: Basketettan dam
+      season: 2006
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 5941
+      genius_year: 2005
+      label: Basketettan herr
+      season: 2006
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 5967
+      genius_year: 2005
+      label: Basketligan dam
+      season: 2006
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 5989
+      genius_year: 2005
+      label: Basketligan herr
+      season: 2006
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 5908
+      genius_year: 2006
+      label: Basketligan rullstol
+      season: 2007
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 5921
+      genius_year: 2006
+      label: Basketettan dam
+      season: 2007
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 5936
+      genius_year: 2006
+      label: Basketettan herr
+      season: 2007
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 5962
+      genius_year: 2006
+      label: Basketligan dam
+      season: 2007
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 5988
+      genius_year: 2006
+      label: Basketligan herr
+      season: 2007
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 5902
+      genius_year: 2007
+      label: Basketligan rullstol
+      season: 2008
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 5915
+      genius_year: 2007
+      label: Basketettan dam
+      season: 2008
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 5930
+      genius_year: 2007
+      label: Basketettan herr
+      season: 2008
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 5956
+      genius_year: 2007
+      label: Basketligan dam
+      season: 2008
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 5982
+      genius_year: 2007
+      label: Basketligan herr
+      season: 2008
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 5903
+      genius_year: 2008
+      label: Basketligan rullstol
+      season: 2009
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 5916
+      genius_year: 2008
+      label: Basketettan dam
+      season: 2009
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 5931
+      genius_year: 2008
+      label: Basketettan herr
+      season: 2009
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 5957
+      genius_year: 2008
+      label: Basketligan dam
+      season: 2009
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 5983
+      genius_year: 2008
+      label: Basketligan herr
+      season: 2009
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 5904
+      genius_year: 2009
+      label: Basketligan rullstol
+      season: 2010
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 5917
+      genius_year: 2009
+      label: Basketettan dam
+      season: 2010
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 5932
+      genius_year: 2009
+      label: Basketettan herr
+      season: 2010
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 5958
+      genius_year: 2009
+      label: Basketligan dam
+      season: 2010
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 5984
+      genius_year: 2009
+      label: Basketligan herr
+      season: 2010
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 5569
+      genius_year: 2010
+      label: Pojkar U16 Division 1
+      season: 2011
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 5573
+      genius_year: 2010
+      label: Pojkar U16 Division 2
+      season: 2011
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 5581
+      genius_year: 2010
+      label: Pojkar U15 Division 2
+      season: 2011
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 5905
+      genius_year: 2010
+      label: Basketligan rullstol
+      season: 2011
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 5918
+      genius_year: 2010
+      label: Basketettan dam
+      season: 2011
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 5933
+      genius_year: 2010
+      label: Basketettan herr
+      season: 2011
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 5959
+      genius_year: 2010
+      label: Basketligan dam
+      season: 2011
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 5985
+      genius_year: 2010
+      label: Basketligan herr
+      season: 2011
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 5907
+      genius_year: 2011
+      label: Basketligan rullstol
+      season: 2012
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 5920
+      genius_year: 2011
+      label: Basketettan dam
+      season: 2012
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 5935
+      genius_year: 2011
+      label: Basketettan herr
+      season: 2012
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 5961
+      genius_year: 2011
+      label: Basketligan dam
+      season: 2012
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 5987
+      genius_year: 2011
+      label: Basketligan herr
+      season: 2012
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 5906
+      genius_year: 2012
+      label: Basketligan rullstol
+      season: 2013
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 5919
+      genius_year: 2012
+      label: Basketettan dam
+      season: 2013
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 5934
+      genius_year: 2012
+      label: Basketettan herr
+      season: 2013
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 5960
+      genius_year: 2012
+      label: Basketligan dam
+      season: 2013
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 5986
+      genius_year: 2012
+      label: Basketligan herr
+      season: 2013
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 5912
+      genius_year: 2013
+      label: Basketligan rullstol
+      season: 2014
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 5927
+      genius_year: 2013
+      label: Basketettan dam
+      season: 2014
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 5942
+      genius_year: 2013
+      label: Basketettan herr
+      season: 2014
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 5968
+      genius_year: 2013
+      label: Basketligan dam
+      season: 2014
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 5990
+      genius_year: 2013
+      label: Basketligan herr
+      season: 2014
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 5913
+      genius_year: 2014
+      label: Basketligan rullstol
+      season: 2015
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 5928
+      genius_year: 2014
+      label: Basketettan dam
+      season: 2015
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 5943
+      genius_year: 2014
+      label: Basketettan herr
+      season: 2015
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 5969
+      genius_year: 2014
+      label: Basketligan dam
+      season: 2015
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 5991
+      genius_year: 2014
+      label: Basketligan herr
+      season: 2015
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 5914
+      genius_year: 2015
+      label: Basketligan rullstol
+      season: 2016
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 5929
+      genius_year: 2015
+      label: Basketettan dam
+      season: 2016
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 5944
+      genius_year: 2015
+      label: Basketettan herr
+      season: 2016
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 5970
+      genius_year: 2015
+      label: Basketligan dam
+      season: 2016
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 5992
+      genius_year: 2015
+      label: Basketligan herr
+      season: 2016
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 8524
+      genius_year: 2016
+      label: Basketligan dam
+      season: 2017
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 8525
+      genius_year: 2016
+      label: Basketettan dam
+      season: 2017
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 8526
+      genius_year: 2016
+      label: Basketettan herr
+      season: 2017
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 8527
+      genius_year: 2016
+      label: Basketligan herr
+      season: 2017
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 8826
+      genius_year: 2016
+      label: Basketligan rullstol
+      season: 2017
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 17548
+      genius_year: 2017
+      label: Basketligan dam
+      season: 2018
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 17836
+      genius_year: 2017
+      label: Basketligan herr
+      season: 2018
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 17863
+      genius_year: 2017
+      label: Superettan herr
+      season: 2018
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 17865
+      genius_year: 2017
+      label: Basketettan herr
+      season: 2018
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 17868
+      genius_year: 2017
+      label: Basketettan dam
+      season: 2018
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 18219
+      genius_year: 2017
+      label: Basketligan Rullstol
+      season: 2018
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 20995
+      genius_year: 2018
+      label: Svenska Basketligan Dam
+      season: 2019
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 21058
+      genius_year: 2018
+      label: Svenska Basketligan Herr
+      season: 2019
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 21122
+      genius_year: 2018
+      label: Superettan
+      season: 2019
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 21123
+      genius_year: 2018
+      label: Baskettan Dam
+      season: 2019
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 21148
+      genius_year: 2018
+      label: Basketettan Herr
+      season: 2019
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 21152
+      genius_year: 2018
+      label: Basketligan Rullstol
+      season: 2019
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 23733
+      genius_year: 2019
+      label: Svenska Basketligan Herr
+      season: 2020
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 24009
+      genius_year: 2019
+      label: Svenska Basketligan Dam
+      season: 2020
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 24054
+      genius_year: 2019
+      label: Superettan
+      season: 2020
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 24171
+      genius_year: 2019
+      label: Basketettan herr
+      season: 2020
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 24335
+      genius_year: 2019
+      label: Basketettan Dam
+      season: 2020
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 24399
+      genius_year: 2019
+      label: Svenska Cupen
+      season: 2020
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 24405
+      genius_year: 2019
+      label: Svenska Cupen
+      season: 2020
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 27279
+      genius_year: 2020
+      label: Basketettan Dam
+      season: 2021
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 27485
+      genius_year: 2020
+      label: Svenska Basketliga Herr
+      season: 2021
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 27635
+      genius_year: 2020
+      label: Superettan
+      season: 2021
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 27636
+      genius_year: 2020
+      label: Basketettan
+      season: 2021
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 27660
+      genius_year: 2020
+      label: Svenska Basketligan Dam
+      season: 2021
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 27502
+      genius_year: 2021
+      label: Svenska Basketligan Dam
+      season: 2022
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 29908
+      genius_year: 2021
+      label: Svenska Basketligan Herr
+      season: 2022
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 29909
+      genius_year: 2021
+      label: Superettan Herr
+      season: 2022
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 30965
+      genius_year: 2021
+      label: Basketettan Herr
+      season: 2022
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 30966
+      genius_year: 2021
+      label: Superettan Herr
+      season: 2022
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 30967
+      genius_year: 2021
+      label: SBL Dam
+      season: 2022
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 30968
+      genius_year: 2021
+      label: SBL Herr
+      season: 2022
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 30969
+      genius_year: 2021
+      label: SBL Rullstol
+      season: 2022
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 30970
+      genius_year: 2021
+      label: Basketettan Dam
+      season: 2022
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 34040
+      genius_year: 2022
+      label: SBL Herr
+      season: 2023
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 34105
+      genius_year: 2022
+      label: SBL Dam
+      season: 2023
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 34106
+      genius_year: 2022
+      label: Superettan Herr
+      season: 2023
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 34616
+      genius_year: 2022
+      label: Basketettan Herr
+      season: 2023
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 34617
+      genius_year: 2022
+      label: Basketettan Dam
+      season: 2023
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 34618
+      genius_year: 2022
+      label: Svenska Cupen Dam
+      season: 2023
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 34619
+      genius_year: 2022
+      label: Svenska Cupen Herr
+      season: 2023
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 36287
+      genius_year: 2023
+      label: Nordic Championship - Women U18
+      season: 2024
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 36345
+      genius_year: 2023
+      label: Nordic Championship - Women U20
+      season: 2024
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 36346
+      genius_year: 2023
+      label: Nordic Championship - Men U18
+      season: 2024
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 36347
+      genius_year: 2023
+      label: Nordic Championship - Men U20
+      season: 2024
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 36398
+      genius_year: 2023
+      label: Herrar - SBL Herr
+      season: 2024
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 36404
+      genius_year: 2023
+      label: Herrar - Superettan Herr
+      season: 2024
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 36405
+      genius_year: 2023
+      label: Herrar - Basketettan Herr
+      season: 2024
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 36406
+      genius_year: 2023
+      label: Damer - SBL Dam
+      season: 2024
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 36407
+      genius_year: 2023
+      label: Damer - Basketettan Dam
+      season: 2024
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 36834
+      genius_year: 2023
+      label: Svenska Cupen Herr
+      season: 2024
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 36835
+      genius_year: 2023
+      label: Svenska Cupen - Svenska Cupen Dam
+      season: 2024
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 37045
+      genius_year: 2023
+      label: SM
+      season: 2024
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 38788
+      genius_year: 2023
+      label: Nordic Championship MU18
+      season: 2024
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 38790
+      genius_year: 2023
+      label: Nordic Championship WU20
+      season: 2024
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 38793
+      genius_year: 2023
+      label: Nordic Championship Men U20
+      season: 2024
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 38795
+      genius_year: 2023
+      label: Nordic Championship WU18
+      season: 2024
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 38826
+      genius_year: 2024
+      label: Nordic Championship WU20
+      season: 2025
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 38899
+      genius_year: 2024
+      label: Herrar - SBL Herr
+      season: 2025
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 39557
+      genius_year: 2024
+      label: Damer - SBL Dam
+      season: 2025
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 39558
+      genius_year: 2024
+      label: Herrar - Superettan Herr
+      season: 2025
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 39559
+      genius_year: 2024
+      label: Herrar - Basketettan Herr
+      season: 2025
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 39560
+      genius_year: 2024
+      label: Damer - Basketettan Dam
+      season: 2025
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 39691
+      genius_year: 2024
+      label: Svenska Cupen - Svenska Cupen Herr
+      season: 2025
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 39692
+      genius_year: 2024
+      label: Svenska Cupen - Svenska Cupen Dam
+      season: 2025
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 40655
+      genius_year: 2024
+      label: Nordiska Mästerskapen
+      season: 2025
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 40656
+      genius_year: 2024
+      label: Nordiska Mästerskapen
+      season: 2025
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 40657
+      genius_year: 2024
+      label: Nordiska Mästerskapen
+      season: 2025
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 40662
+      genius_year: 2024
+      label: Nordiska Mästerskapen
+      season: 2025
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 40677
+      genius_year: 2024
+      label: Nordiska Mästerskapen
+      season: 2025
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 40685
+      genius_year: 2024
+      label: Nordiska Mästerskapen
+      season: 2025
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 40686
+      genius_year: 2024
+      label: Nordiska Mästerskapen
+      season: 2025
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 40871
+      genius_year: 2024
+      label: Nordic Championship MU18
+      season: 2025
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 40872
+      genius_year: 2024
+      label: Nordic Championship MU20
+      season: 2025
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 40873
+      genius_year: 2024
+      label: Nordic Championship WU18
+      season: 2025
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 41013
+      genius_year: 2024
+      label: Flickor U15 USM Final Four
+      season: 2025
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 41014
+      genius_year: 2024
+      label: Pojkar U15 USM Final Four
+      season: 2025
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 41016
+      genius_year: 2024
+      label: Flickor U16 USM Final Four
+      season: 2025
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 41017
+      genius_year: 2024
+      label: Pojkar U16 USM Final Four
+      season: 2025
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 41033
+      genius_year: 2024
+      label: Damer U17 USM Final Four
+      season: 2025
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 41034
+      genius_year: 2024
+      label: Herrar U17 USM Final Four
+      season: 2025
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 41035
+      genius_year: 2024
+      label: Damer U19 USM Final Four
+      season: 2025
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 41036
+      genius_year: 2024
+      label: Herrar U19 USM Final Four
+      season: 2025
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 41037
+      genius_year: 2024
+      label: Herrar U21 USM Final Four
+      season: 2025
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 41418
+      genius_year: 2024
+      label: SBL Camp
+      season: 2025
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 40820
+      genius_year: 2025
+      label: EM Kval Herrar
+      season: 2026
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 40822
+      genius_year: 2025
+      label: EM Kval Damer
+      season: 2026
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 41539
+      genius_year: 2025
+      label: Herrar - SBL Herr
+      season: 2026
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 41851
+      genius_year: 2025
+      label: Damer U16 B-EM
+      season: 2026
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 41852
+      genius_year: 2025
+      label: Damer U18 B-EM
+      season: 2026
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 41895
+      genius_year: 2025
+      label: Herrar U20 B-EM
+      season: 2026
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 41940
+      genius_year: 2025
+      label: Herrar U18 EM
+      season: 2026
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 41942
+      genius_year: 2025
+      label: Herrar U16 B-EM
+      season: 2026
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 41943
+      genius_year: 2025
+      label: Damer U20 EM
+      season: 2026
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 42013
+      genius_year: 2025
+      label: Damer - SBL Dam
+      season: 2026
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 42132
+      genius_year: 2025
+      label: Herrar - Superettan Herr
+      season: 2026
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 42190
+      genius_year: 2025
+      label: Charles Barton Classic
+      season: 2026
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 42209
+      genius_year: 2025
+      label: EM Herrar
+      season: 2026
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 42211
+      genius_year: 2025
+      label: EM Damer
+      season: 2026
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 42250
+      genius_year: 2025
+      label: Damer - Basketettan Dam
+      season: 2026
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 42251
+      genius_year: 2025
+      label: Herrar - Basketettan Herr
+      season: 2026
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 48985
+      genius_year: 2025
+      label: Nordic Championship WU18
+      season: 2026
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 48987
+      genius_year: 2025
+      label: Nordic Championship MU18
+      season: 2026
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 49088
+      genius_year: 2025
+      label: Basketligan Herr
+      season: 2026
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 48974
+      genius_year: 2026
+      label: Herrar - SBL Herr
+      season: 2027
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 49176
+      genius_year: 2026
+      label: Herrar - Superettan Herr
+      season: 2027
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 49288
+      genius_year: 2026
+      label: Damer - SBL Dam
+      season: 2027
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 49590
+      genius_year: 2026
+      label: 4 Nations
+      season: 2027
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 50038
+      genius_year: 2026
+      label: Damer - Basketettan Dam
+      season: 2027
+      season_rule: genius year + 1 (split)
+      source: chooser
+    - comp_id: 50039
+      genius_year: 2026
+      label: Herrar - Basketettan Herr
+      season: 2027
+      season_rule: genius year + 1 (split)
+      source: chooser
+    country: SWE
+    earliest_data_json:
+      bounded: true
+      comp_id: 8524
+      match_id: 302754
+      probes: 7
+      season: 2017
+    genius_league_id: 123
+    hosted: plain
+    league: 'Swedish federation: Basketligan / SBL Herr (men), Basketligan / SBL Dam (women), cups, Basketettan,
+      wheelchair, youth'
+    live_org: SBF
+    older_live_org: SBBF
+    sample_match_id: 2851789
     span: split
   SLB:
     competitions:
@@ -4848,7 +6462,8 @@ x-leagues-fields:
   competitions[].season: 'sdv season key: the END year of the season (2024-25 = 2025; a one-year season
     = its year); null when unknown'
   competitions[].season_rule: 'Which rule produced season: label span, genius year + 1 (split), genius
-    year (calendar), label year (calendar), schedule dates, competition window dates, unknown'
+    year (calendar), label year (calendar), curated from game dates, schedule dates, competition window
+    dates, unknown'
   competitions[].source: 'Where the compId came from: chooser, u shell (the sample game''s /u/ page) or
     curated id'
   country: Country code(s) of the ORG (ISO 3166-1 alpha-3; AFR = pan-African)
@@ -4862,6 +6477,8 @@ x-leagues-fields:
     schedule
   league: Competitions the ORG runs on Genius (free text)
   live_org: 'ORG code for /u/ shells and webcast links (differs from the key for NZNBL: NZN)'
+  older_live_org: 'ORG code of the /u/ shells of the org''s older games, where it changed (SBF: SBBF before
+    2021-22)'
   sample_match_id: The match id of the committed data.json sample
   span: split = seasons cross two calendar years (Genius year = START year); calendar = one-year seasons
     (Genius year = END year)
