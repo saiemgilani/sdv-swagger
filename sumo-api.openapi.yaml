@@ -1,0 +1,1078 @@
+components:
+  schemas:
+    Banzuke:
+      properties:
+        bashoId:
+          type: string
+        division:
+          type: string
+        east:
+          items:
+            properties:
+              absences:
+                type: integer
+              losses:
+                type: integer
+              rank:
+                type: string
+              rankValue:
+                type: integer
+              record:
+                items:
+                  properties:
+                    kimarite:
+                      type: string
+                    opponentID:
+                      type: integer
+                    opponentShikonaEn:
+                      type: string
+                    opponentShikonaJp:
+                      type: string
+                    result:
+                      type: string
+                  type: object
+                type: array
+              rikishiID:
+                type: integer
+              shikonaEn:
+                type: string
+              shikonaJp:
+                type: string
+              side:
+                type: string
+              wins:
+                type: integer
+            type: object
+          type: array
+        west:
+          items:
+            properties:
+              absences:
+                type: integer
+              losses:
+                type: integer
+              rank:
+                type: string
+              rankValue:
+                type: integer
+              record:
+                items:
+                  properties:
+                    kimarite:
+                      type: string
+                    opponentID:
+                      type: integer
+                    opponentShikonaEn:
+                      type: string
+                    opponentShikonaJp:
+                      type: string
+                    result:
+                      type: string
+                  type: object
+                type: array
+              rikishiID:
+                type: integer
+              shikonaEn:
+                type: string
+              shikonaJp:
+                type: string
+              side:
+                type: string
+              wins:
+                type: integer
+            type: object
+          type: array
+      type: object
+    Basho:
+      properties:
+        date:
+          type: string
+        endDate:
+          type: string
+        specialPrizes:
+          items:
+            properties:
+              rikishiId:
+                type: integer
+              shikonaEn:
+                type: string
+              shikonaJp:
+                type: string
+              type:
+                type: string
+            type: object
+          type: array
+        startDate:
+          type: string
+        yusho:
+          items:
+            properties:
+              rikishiId:
+                type: integer
+              shikonaEn:
+                type: string
+              shikonaJp:
+                type: string
+              type:
+                type: string
+            type: object
+          type: array
+      type: object
+    HeadToHead:
+      properties:
+        kimariteLosses:
+          properties:
+            hikiotoshi:
+              type: integer
+            oshidashi:
+              type: integer
+            tsukidashi:
+              type: integer
+            yoritaoshi:
+              type: integer
+          type: object
+        kimariteWins:
+          properties:
+            okuridashi:
+              type: integer
+            okurihikiotoshi:
+              type: integer
+            oshidashi:
+              type: integer
+            oshitaoshi:
+              type: integer
+            sakatottari:
+              type: integer
+            tottari:
+              type: integer
+            yorikiri:
+              type: integer
+          type: object
+        matches:
+          items:
+            properties:
+              bashoId:
+                type: string
+              day:
+                type: integer
+              division:
+                type: string
+              eastId:
+                type: integer
+              eastRank:
+                type: string
+              eastShikona:
+                type: string
+              kimarite:
+                type: string
+              matchNo:
+                type: integer
+              westId:
+                type: integer
+              westRank:
+                type: string
+              westShikona:
+                type: string
+              winnerEn:
+                type: string
+              winnerId:
+                type: integer
+              winnerJp:
+                type: string
+            type: object
+          type: array
+        opponentWins:
+          type: integer
+        rikishiWins:
+          type: integer
+        total:
+          type: integer
+      type: object
+    Kimarite:
+      properties:
+        limit:
+          type: integer
+        records:
+          items:
+            properties:
+              count:
+                type: integer
+              kimarite:
+                type: string
+              lastUsage:
+                type: string
+            type: object
+          type: array
+        skip:
+          type: integer
+        sortField:
+          type: string
+        sortOrder:
+          type: string
+      type: object
+    KimariteMatches:
+      properties:
+        limit:
+          type: integer
+        records:
+          items:
+            properties:
+              bashoId:
+                type: string
+              day:
+                type: integer
+              division:
+                type: string
+              eastId:
+                type: integer
+              eastRank:
+                type: string
+              eastShikona:
+                type: string
+              id:
+                type: string
+              kimarite:
+                type: string
+              matchNo:
+                type: integer
+              westId:
+                type: integer
+              westRank:
+                type: string
+              westShikona:
+                type: string
+              winnerEn:
+                type: string
+              winnerId:
+                type: integer
+              winnerJp:
+                type: string
+            type: object
+          type: array
+        skip:
+          type: integer
+        total:
+          type: integer
+      type: object
+    Measurements:
+      items:
+        properties:
+          bashoId:
+            type: string
+          height:
+            type: integer
+          id:
+            type: string
+          rikishiId:
+            type: integer
+          weight:
+            type: integer
+        type: object
+      type: array
+    Ranks:
+      items:
+        properties:
+          bashoId:
+            type: string
+          id:
+            type: string
+          rank:
+            type: string
+          rankValue:
+            type: integer
+          rikishiId:
+            type: integer
+        type: object
+      type: array
+    Rikishi:
+      properties:
+        birthDate:
+          type: string
+        currentRank:
+          type: string
+        debut:
+          type: string
+        height:
+          type: integer
+        heya:
+          type: string
+        id:
+          type: integer
+        nskId:
+          type: integer
+        shikonaEn:
+          type: string
+        shikonaJp:
+          type: string
+        shusshin:
+          type: string
+        sumodbId:
+          type: integer
+        weight:
+          type: integer
+      type: object
+    RikishiMatches:
+      properties:
+        limit:
+          type: integer
+        records:
+          items:
+            properties:
+              bashoId:
+                type: string
+              day:
+                type: integer
+              division:
+                type: string
+              eastId:
+                type: integer
+              eastRank:
+                type: string
+              eastShikona:
+                type: string
+              kimarite:
+                type: string
+              matchNo:
+                type: integer
+              westId:
+                type: integer
+              westRank:
+                type: string
+              westShikona:
+                type: string
+              winnerEn:
+                type: string
+              winnerId:
+                type: integer
+              winnerJp:
+                type: string
+            type: object
+          type: array
+        skip:
+          type: integer
+        total:
+          type: integer
+      type: object
+    RikishiStats:
+      properties:
+        absenceByDivision:
+          properties:
+            Jonidan:
+              type: integer
+            Jonokuchi:
+              type: integer
+            Juryo:
+              type: integer
+            Makushita:
+              type: integer
+            Makuuchi:
+              type: integer
+            Sandanme:
+              type: integer
+          type: object
+        basho:
+          type: integer
+        bashoByDivision:
+          properties:
+            Jonidan:
+              type: integer
+            Jonokuchi:
+              type: integer
+            Juryo:
+              type: integer
+            Makushita:
+              type: integer
+            Makuuchi:
+              type: integer
+            Sandanme:
+              type: integer
+          type: object
+        lossByDivision:
+          properties:
+            Jonidan:
+              type: integer
+            Jonokuchi:
+              type: integer
+            Juryo:
+              type: integer
+            Makushita:
+              type: integer
+            Makuuchi:
+              type: integer
+            Sandanme:
+              type: integer
+          type: object
+        sansho:
+          properties:
+            Gino-sho:
+              type: integer
+            Kanto-sho:
+              type: integer
+          type: object
+        totalAbsences:
+          type: integer
+        totalByDivision:
+          properties:
+            Jonidan:
+              type: integer
+            Jonokuchi:
+              type: integer
+            Juryo:
+              type: integer
+            Makushita:
+              type: integer
+            Makuuchi:
+              type: integer
+            Sandanme:
+              type: integer
+          type: object
+        totalLosses:
+          type: integer
+        totalMatches:
+          type: integer
+        totalWins:
+          type: integer
+        winsByDivision:
+          properties:
+            Jonidan:
+              type: integer
+            Jonokuchi:
+              type: integer
+            Juryo:
+              type: integer
+            Makushita:
+              type: integer
+            Makuuchi:
+              type: integer
+            Sandanme:
+              type: integer
+          type: object
+        yusho:
+          type: integer
+        yushoByDivision:
+          properties:
+            Jonidan:
+              type: integer
+            Makuuchi:
+              type: integer
+          type: object
+      type: object
+    Rikishis:
+      properties:
+        limit:
+          type: integer
+        records:
+          items:
+            properties:
+              birthDate:
+                type: string
+              currentRank:
+                type: string
+              debut:
+                type: string
+              height:
+                type: number
+              heya:
+                type: string
+              id:
+                type: integer
+              nskId:
+                type: integer
+              shikonaEn:
+                type: string
+              shikonaJp:
+                type: string
+              shusshin:
+                type: string
+              sumodbId:
+                type: integer
+              updatedAt:
+                type: string
+              weight:
+                type: number
+            type: object
+          type: array
+        skip:
+          type: integer
+        total:
+          type: integer
+      type: object
+    Shikonas:
+      items:
+        properties:
+          bashoId:
+            type: string
+          id:
+            type: string
+          rikishiId:
+            type: integer
+          shikonaEn:
+            type: string
+          shikonaJp:
+            type: string
+        type: object
+      type: array
+    Torikumi:
+      properties:
+        date:
+          type: string
+        endDate:
+          type: string
+        specialPrizes:
+          items:
+            properties:
+              rikishiId:
+                type: integer
+              shikonaEn:
+                type: string
+              shikonaJp:
+                type: string
+              type:
+                type: string
+            type: object
+          type: array
+        startDate:
+          type: string
+        torikumi:
+          items:
+            properties:
+              bashoId:
+                type: string
+              day:
+                type: integer
+              division:
+                type: string
+              eastId:
+                type: integer
+              eastRank:
+                type: string
+              eastShikona:
+                type: string
+              id:
+                type: string
+              kimarite:
+                type: string
+              matchNo:
+                type: integer
+              westId:
+                type: integer
+              westRank:
+                type: string
+              westShikona:
+                type: string
+              winnerEn:
+                type: string
+              winnerId:
+                type: integer
+              winnerJp:
+                type: string
+            type: object
+          type: array
+        yusho:
+          items:
+            properties:
+              rikishiId:
+                type: integer
+              shikonaEn:
+                type: string
+              shikonaJp:
+                type: string
+              type:
+                type: string
+            type: object
+          type: array
+      type: object
+info:
+  description: 'Sumo-API''s documented public API for professional sumo: wrestlers, their records, ranks,
+    measurements and ring names, tournaments (basho) with their winners, the banzuke with every wrestler''s
+    bouts, each day''s bouts, and how often each winning technique (kimarite) was used, back to 1958.
+    No key. Free for any sumo-related project, commercial ones included; a screen that shows the data
+    credits and links Sumo-API. Shapes from the short excerpts in sumo-api/captures/. Not official or
+    supported.'
+  title: Sumo-API (sumo-api.com)
+  version: '2026-12-26'
+openapi: 3.1.0
+paths:
+  /basho/{bashoId}:
+    get:
+      description: 'A tournament''s dates, division champions (yusho) and special prizes (sansho). sdv-py:
+        `sumo_basho`.'
+      operationId: Basho
+      parameters:
+      - description: Tournament (YYYYMM); odd months are the six yearly tournaments.
+        example: '202511'
+        in: path
+        name: bashoId
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Basho'
+          description: OK
+      summary: A tournament's dates, division champions (yusho) and special prizes (sansho).
+      x-rows:
+      - yusho
+      - specialPrizes
+  /basho/{bashoId}/banzuke/{division}:
+    get:
+      description: 'A division''s ranking sheet; each wrestler''s rank, side, record and bout by bout
+        results. sdv-py: `sumo_banzuke`.'
+      operationId: Banzuke
+      parameters:
+      - description: Tournament (YYYYMM); odd months are the six yearly tournaments.
+        example: '202511'
+        in: path
+        name: bashoId
+        required: true
+        schema:
+          type: string
+      - description: Division, highest first.
+        example: Makuuchi
+        in: path
+        name: division
+        required: true
+        schema:
+          enum:
+          - Makuuchi
+          - Juryo
+          - Makushita
+          - Sandanme
+          - Jonidan
+          - Jonokuchi
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Banzuke'
+          description: OK
+      summary: A division's ranking sheet; each wrestler's rank, side, record and bout by bout results.
+      x-rows:
+      - east
+      - west
+  /basho/{bashoId}/torikumi/{division}/{day}:
+    get:
+      description: 'A division''s bouts on one day; both wrestlers, their ranks, the winner and the technique.
+        sdv-py: `sumo_torikumi`.'
+      operationId: Torikumi
+      parameters:
+      - description: Tournament (YYYYMM); odd months are the six yearly tournaments.
+        example: '202511'
+        in: path
+        name: bashoId
+        required: true
+        schema:
+          type: string
+      - description: Division, highest first.
+        example: Makuuchi
+        in: path
+        name: division
+        required: true
+        schema:
+          enum:
+          - Makuuchi
+          - Juryo
+          - Makushita
+          - Sandanme
+          - Jonidan
+          - Jonokuchi
+          type: string
+      - description: Day, 1 to 15; playoffs are numbered 16 and up.
+        example: 15
+        in: path
+        name: day
+        required: true
+        schema:
+          type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Torikumi'
+          description: OK
+      summary: A division's bouts on one day; both wrestlers, their ranks, the winner and the technique.
+      x-rows: torikumi
+  /kimarite:
+    get:
+      description: 'Winning techniques; how often each was used, and when last. sdv-py: `sumo_kimarite`.'
+      operationId: Kimarite
+      parameters:
+      - description: Column to sort by. The API refuses the call without it.
+        example: count
+        in: query
+        name: sortField
+        required: true
+        schema:
+          enum:
+          - count
+          - kimarite
+          - lastUsage
+          type: string
+      - description: Sort order.
+        example: desc
+        in: query
+        name: sortOrder
+        required: false
+        schema:
+          enum:
+          - asc
+          - desc
+          type: string
+      - description: Most rows to answer with (1000 at most).
+        example: 5
+        in: query
+        name: limit
+        required: false
+        schema:
+          type: integer
+      - description: Rows to skip.
+        in: query
+        name: skip
+        required: false
+        schema:
+          type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Kimarite'
+          description: OK
+      summary: Winning techniques; how often each was used, and when last.
+      x-rows: records
+  /kimarite/{kimarite}:
+    get:
+      description: 'The bouts won by one technique. sdv-py: `sumo_kimarite_matches`.'
+      operationId: KimariteMatches
+      parameters:
+      - description: Technique, lower case (yorikiri).
+        example: yorikiri
+        in: path
+        name: kimarite
+        required: true
+        schema:
+          type: string
+      - description: Sort order, by tournament then day.
+        example: desc
+        in: query
+        name: sortOrder
+        required: false
+        schema:
+          enum:
+          - asc
+          - desc
+          type: string
+      - description: Most rows to answer with (1000 at most).
+        example: 5
+        in: query
+        name: limit
+        required: false
+        schema:
+          type: integer
+      - description: Rows to skip.
+        in: query
+        name: skip
+        required: false
+        schema:
+          type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/KimariteMatches'
+          description: OK
+      summary: The bouts won by one technique.
+      x-rows: records
+  /measurements:
+    get:
+      description: 'Changes of height and weight, by wrestler or tournament. sdv-py: `sumo_measurements`.'
+      operationId: Measurements
+      parameters:
+      - description: Only this wrestler. Give this or bashoId.
+        example: 19
+        in: query
+        name: rikishiId
+        required: false
+        schema:
+          type: integer
+      - description: Only this tournament (YYYYMM).
+        in: query
+        name: bashoId
+        required: false
+        schema:
+          type: string
+      - description: Sort order.
+        in: query
+        name: sortOrder
+        required: false
+        schema:
+          enum:
+          - asc
+          - desc
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Measurements'
+          description: OK
+      summary: Changes of height and weight, by wrestler or tournament.
+      x-rows: ''
+  /ranks:
+    get:
+      description: 'Changes of rank, by wrestler or tournament. sdv-py: `sumo_ranks`.'
+      operationId: Ranks
+      parameters:
+      - description: Only this wrestler. Give this or bashoId.
+        example: 19
+        in: query
+        name: rikishiId
+        required: false
+        schema:
+          type: integer
+      - description: Only this tournament (YYYYMM).
+        in: query
+        name: bashoId
+        required: false
+        schema:
+          type: string
+      - description: Sort order.
+        in: query
+        name: sortOrder
+        required: false
+        schema:
+          enum:
+          - asc
+          - desc
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Ranks'
+          description: OK
+      summary: Changes of rank, by wrestler or tournament.
+      x-rows: ''
+  /rikishi/{rikishiId}:
+    get:
+      description: 'One wrestler. sdv-py: `sumo_rikishi`.'
+      operationId: Rikishi
+      parameters:
+      - description: Wrestler id (Sumo-API's own), from Rikishis.
+        example: 19
+        in: path
+        name: rikishiId
+        required: true
+        schema:
+          type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Rikishi'
+          description: OK
+      summary: One wrestler.
+      x-rows: ''
+  /rikishi/{rikishiId}/matches:
+    get:
+      description: 'A wrestler''s bouts, newest first. sdv-py: `sumo_rikishi_matches`.'
+      operationId: RikishiMatches
+      parameters:
+      - description: Wrestler id (Sumo-API's own), from Rikishis.
+        example: 19
+        in: path
+        name: rikishiId
+        required: true
+        schema:
+          type: integer
+      - description: Only this tournament (YYYYMM).
+        in: query
+        name: bashoId
+        required: false
+        schema:
+          type: string
+      - description: Most rows to answer with (1000 at most).
+        example: 5
+        in: query
+        name: limit
+        required: false
+        schema:
+          type: integer
+      - description: Rows to skip.
+        in: query
+        name: skip
+        required: false
+        schema:
+          type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RikishiMatches'
+          description: OK
+      summary: A wrestler's bouts, newest first.
+      x-rows: records
+  /rikishi/{rikishiId}/matches/{opponentId}:
+    get:
+      description: 'Every bout between two wrestlers, with each one''s wins by technique. sdv-py: `sumo_head_to_head`.'
+      operationId: HeadToHead
+      parameters:
+      - description: Wrestler id (Sumo-API's own), from Rikishis.
+        example: 19
+        in: path
+        name: rikishiId
+        required: true
+        schema:
+          type: integer
+      - description: The other wrestler's id.
+        example: 22
+        in: path
+        name: opponentId
+        required: true
+        schema:
+          type: integer
+      - description: Only this tournament (YYYYMM).
+        in: query
+        name: bashoId
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HeadToHead'
+          description: OK
+      summary: Every bout between two wrestlers, with each one's wins by technique.
+      x-rows: matches
+  /rikishi/{rikishiId}/stats:
+    get:
+      description: 'A wrestler''s career totals; bouts, wins, losses, absences, tournaments, titles and
+        special prizes, by division. sdv-py: `sumo_rikishi_stats`.'
+      operationId: RikishiStats
+      parameters:
+      - description: Wrestler id (Sumo-API's own), from Rikishis.
+        example: 19
+        in: path
+        name: rikishiId
+        required: true
+        schema:
+          type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RikishiStats'
+          description: OK
+      summary: A wrestler's career totals; bouts, wins, losses, absences, tournaments, titles and special
+        prizes, by division.
+      x-rows: ''
+  /rikishis:
+    get:
+      description: 'Wrestlers; ring name, rank, stable, birth date, birthplace, height, weight and debut.
+        sdv-py: `sumo_rikishis`.'
+      operationId: Rikishis
+      parameters:
+      - description: Ring name in English.
+        in: query
+        name: shikonaEn
+        required: false
+        schema:
+          type: string
+      - description: Stable, full English name (Isegahama).
+        in: query
+        name: heya
+        required: false
+        schema:
+          type: string
+      - description: SumoDB id.
+        in: query
+        name: sumodbId
+        required: false
+        schema:
+          type: integer
+      - description: The Japan Sumo Association's id.
+        in: query
+        name: nskId
+        required: false
+        schema:
+          type: integer
+      - description: true adds the retired wrestlers; left out, only active ones.
+        in: query
+        name: intai
+        required: false
+        schema:
+          type: boolean
+      - description: Most rows to answer with (1000 at most).
+        example: 5
+        in: query
+        name: limit
+        required: false
+        schema:
+          type: integer
+      - description: Rows to skip.
+        in: query
+        name: skip
+        required: false
+        schema:
+          type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Rikishis'
+          description: OK
+      summary: Wrestlers; ring name, rank, stable, birth date, birthplace, height, weight and debut.
+      x-rows: records
+  /shikonas:
+    get:
+      description: 'Changes of ring name, by wrestler or tournament. sdv-py: `sumo_shikonas`.'
+      operationId: Shikonas
+      parameters:
+      - description: Only this wrestler. Give this or bashoId.
+        example: 19
+        in: query
+        name: rikishiId
+        required: false
+        schema:
+          type: integer
+      - description: Only this tournament (YYYYMM).
+        in: query
+        name: bashoId
+        required: false
+        schema:
+          type: string
+      - description: Sort order.
+        in: query
+        name: sortOrder
+        required: false
+        schema:
+          enum:
+          - asc
+          - desc
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Shikonas'
+          description: OK
+      summary: Changes of ring name, by wrestler or tournament.
+      x-rows: ''
+servers:
+- url: https://www.sumo-api.com/api
