@@ -1,0 +1,1184 @@
+components:
+  schemas:
+    Match:
+      properties:
+        boxScore:
+          properties:
+            goldenSet:
+              items: {}
+              type: array
+            mainMatch:
+              items:
+                properties:
+                  athlete:
+                    properties:
+                      id:
+                        type: string
+                      pro_team:
+                        properties:
+                          id:
+                            type: string
+                          name:
+                            type: string
+                          slug:
+                            type: string
+                        type: object
+                      slug:
+                        type: string
+                    type: object
+                  attack_att:
+                    type: integer
+                  attack_b:
+                    type: integer
+                  attack_e:
+                    type: integer
+                  attack_effic:
+                    type: number
+                  attack_kill_percentage:
+                    type: number
+                  attack_kills:
+                    type: integer
+                  block_blks:
+                    type: integer
+                  block_blks_att:
+                    type: integer
+                  block_blks_good:
+                    type: integer
+                  block_pos_tch_percentage:
+                    type: number
+                  defense_dig_percentage:
+                    type: number
+                  defense_digs:
+                    type: integer
+                  defense_digs_created:
+                    type: integer
+                  defense_digs_total:
+                    type: integer
+                  game:
+                    properties:
+                      id:
+                        type: string
+                      startDate:
+                        type: string
+                    type: object
+                  game_started:
+                    type: boolean
+                  id:
+                    type: string
+                  match_date:
+                    type: string
+                  opponent:
+                    properties:
+                      id:
+                        type: string
+                      name:
+                        type: string
+                      slug:
+                        type: string
+                    type: object
+                  points:
+                    type: integer
+                  reception_att:
+                    type: integer
+                  reception_error:
+                    type: integer
+                  reception_in_sys_percentage:
+                    type: number
+                  reception_made:
+                    type: integer
+                  season:
+                    properties:
+                      end_year:
+                        description: The year the season ends in.
+                        type: integer
+                      id:
+                        type: string
+                    type: object
+                  serving_ace:
+                    type: integer
+                  serving_att:
+                    type: integer
+                  serving_e:
+                    type: integer
+                  serving_opp_att:
+                    type: integer
+                  serving_opp_in_sys:
+                    type: number
+                  sets_played:
+                    type: integer
+                  sets_started:
+                    type: integer
+                  setting_assist:
+                    type: integer
+                  setting_effic:
+                    type: number
+                  setting_success:
+                    type: integer
+                  setting_total:
+                    type: integer
+                  show_outside_match_central:
+                    type: boolean
+                  team_hitting_efficiency:
+                    type: number
+                  team_kill_percentage:
+                    type: number
+                  volley_station_match_id:
+                    type: integer
+                type: object
+              type: array
+          type: object
+        gameId:
+          type: integer
+        gameStats:
+          properties:
+            golden_set_guest:
+              x-observed: null in every capture
+            golden_set_host:
+              x-observed: null in every capture
+            id:
+              type: string
+            set1_guest:
+              type: integer
+            set1_host:
+              type: integer
+            set2_guest:
+              type: integer
+            set2_host:
+              type: integer
+            set3_guest:
+              type: integer
+            set3_host:
+              type: integer
+            set4_guest:
+              x-observed: null in every capture
+            set4_host:
+              x-observed: null in every capture
+            set5_guest:
+              x-observed: null in every capture
+            set5_host:
+              x-observed: null in every capture
+            won_set_guest:
+              type: integer
+            won_set_host:
+              type: integer
+          type: object
+        sets:
+          items:
+            properties:
+              guest:
+                type: integer
+              host:
+                type: integer
+              label:
+                type: string
+            type: object
+          type: array
+        teamComparison:
+          items:
+            properties:
+              aces:
+                type: number
+              aces_ranking:
+                type:
+                - integer
+                - 'null'
+              assists:
+                type: number
+              assists_ranking:
+                type:
+                - integer
+                - 'null'
+              attack_efficiency:
+                type: number
+              attack_efficiency_ranking:
+                type:
+                - integer
+                - 'null'
+              blocks:
+                type: number
+              blocks_percentage:
+                type: number
+              blocks_percentage_ranking:
+                type:
+                - integer
+                - 'null'
+              blocks_ranking:
+                type:
+                - integer
+                - 'null'
+              dig_to_convert_percentage:
+                type: number
+              dig_to_convert_percentage_ranking:
+                type:
+                - integer
+                - 'null'
+              dig_to_create_percentage:
+                type: number
+              dig_to_create_percentage_ranking:
+                type:
+                - integer
+                - 'null'
+              digs:
+                type: number
+              digs_percentage:
+                type: number
+              digs_percentage_ranking:
+                type:
+                - integer
+                - 'null'
+              digs_ranking:
+                type:
+                - integer
+                - 'null'
+              errors:
+                type: number
+              errors_ranking:
+                type:
+                - integer
+                - 'null'
+              game:
+                properties:
+                  id:
+                    type: string
+                  startDate:
+                    type: string
+                type:
+                - object
+                - 'null'
+              good_pass:
+                description: Share of receptions that were good.
+                type: number
+              good_pass_ranking:
+                type:
+                - integer
+                - 'null'
+              good_touch:
+                type: number
+              good_touch_ranking:
+                type:
+                - integer
+                - 'null'
+              id:
+                type: string
+              kills:
+                type: number
+              kills_percentage:
+                type: number
+              kills_percentage_ranking:
+                type:
+                - integer
+                - 'null'
+              kills_ranking:
+                type:
+                - integer
+                - 'null'
+              match_date:
+                type:
+                - string
+                - 'null'
+              opp_in_sys:
+                description: Share of the opponent's receptions of a serve that were in system.
+                type: number
+              opp_in_sys_ranking:
+                type:
+                - integer
+                - 'null'
+              opponent:
+                properties:
+                  id:
+                    type: string
+                  name:
+                    type: string
+                  slug:
+                    type: string
+                type:
+                - object
+                - 'null'
+              opponent_aces:
+                type:
+                - number
+                - 'null'
+              opponent_assists:
+                type:
+                - number
+                - 'null'
+              opponent_attack_efficiency:
+                type:
+                - number
+                - 'null'
+              opponent_blocks:
+                type:
+                - number
+                - 'null'
+              opponent_blocks_percentage:
+                x-observed: null in every capture
+              opponent_digs:
+                type:
+                - number
+                - 'null'
+              opponent_digs_percentage:
+                x-observed: null in every capture
+              opponent_good_pass:
+                type:
+                - number
+                - 'null'
+              opponent_good_touch:
+                type:
+                - number
+                - 'null'
+              opponent_kills:
+                type:
+                - number
+                - 'null'
+              opponent_kills_percentage:
+                type:
+                - number
+                - 'null'
+              opponent_opp_in_sys:
+                x-observed: null in every capture
+              opponent_pass_efficiency:
+                type:
+                - number
+                - 'null'
+              opponent_points:
+                type:
+                - number
+                - 'null'
+              pass_efficiency:
+                description: Average reception grade, 0 to 3.
+                type: number
+              pass_efficiency_ranking:
+                type:
+                - integer
+                - 'null'
+              points:
+                type: number
+              points_ranking:
+                type:
+                - integer
+                - 'null'
+              points_scoring_percentage:
+                type: number
+              points_scoring_percentage_ranking:
+                type:
+                - integer
+                - 'null'
+              season:
+                properties:
+                  end_year:
+                    description: The year the season ends in.
+                    type: integer
+                  id:
+                    type: string
+                type: object
+              side_out_percentage:
+                type: number
+              side_out_percentage_ranking:
+                type:
+                - integer
+                - 'null'
+              team:
+                properties:
+                  id:
+                    type: string
+                  name:
+                    type: string
+                  slug:
+                    type: string
+                type: object
+              trans_efficiency:
+                type: number
+              trans_efficiency_ranking:
+                type:
+                - integer
+                - 'null'
+              type:
+                description: season-totals, average-per-set or season-highs; on a match page also match-totals-main-match
+                  and average-per-set-in-match-main-match.
+                type: string
+            type: object
+          type: array
+      type: object
+    PlayerStats:
+      properties:
+        athleteDisplayBySlug:
+          additionalProperties:
+            properties:
+              bioHref:
+                type: string
+              fullName:
+                type: string
+              positionDisplay:
+                type: string
+            type: object
+          type: object
+        stats:
+          items:
+            properties:
+              aces:
+                type: number
+              aces_ranking:
+                type: integer
+              assists:
+                type: number
+              assists_ranking:
+                type: integer
+              athlete:
+                properties:
+                  id:
+                    type: string
+                  pro_team:
+                    properties:
+                      id:
+                        type: string
+                      name:
+                        type: string
+                      slug:
+                        type: string
+                    type: object
+                  slug:
+                    type: string
+                type: object
+              blocks:
+                type: number
+              blocks_percentage:
+                type: number
+              blocks_percentage_ranking:
+                type: integer
+              blocks_ranking:
+                type: integer
+              create:
+                description: Share of touches that made an attack possible.
+                type: number
+              create_ranking:
+                type: integer
+              digs:
+                type: number
+              digs_percentage:
+                type: number
+              digs_percentage_ranking:
+                type: integer
+              digs_ranking:
+                type: integer
+              good_pass:
+                description: Share of receptions that were good.
+                type: number
+              good_pass_ranking:
+                type: integer
+              good_touch:
+                type: number
+              good_touch_ranking:
+                type: integer
+              id:
+                type: string
+              kills:
+                type: number
+              kills_percentage:
+                type: number
+              kills_percentage_ranking:
+                type: integer
+              kills_ranking:
+                type: integer
+              match_date:
+                x-observed: null in every capture
+              opp_in_sys:
+                description: Share of the opponent's receptions of a serve that were in system.
+                type: number
+              opp_in_sys_ranking:
+                type: integer
+              opponent:
+                x-observed: null in every capture
+              pass_efficiency:
+                description: Average reception grade, 0 to 3.
+                type: number
+              pass_efficiency_ranking:
+                type: integer
+              points:
+                type: number
+              points_ranking:
+                type: integer
+              season:
+                properties:
+                  end_year:
+                    description: The year the season ends in.
+                    type: integer
+                  id:
+                    type: string
+                type: object
+              team_kill:
+                type: number
+              team_kill_efficiency:
+                type: number
+              team_kill_efficiency_ranking:
+                type: integer
+              team_kill_ranking:
+                type: integer
+              type:
+                description: season-totals, average-per-set or season-highs; on a match page also match-totals-main-match
+                  and average-per-set-in-match-main-match.
+                type: string
+            type: object
+          type: array
+      type: object
+    PlayerTotals:
+      properties:
+        rows:
+          items:
+            properties:
+              href:
+                type: string
+              id:
+                type: integer
+              name:
+                type: string
+              position:
+                type: string
+              teamSlug:
+                type: string
+              totals:
+                properties:
+                  regular:
+                    properties:
+                      attack_att:
+                        type: integer
+                      attack_b:
+                        type: integer
+                      attack_e:
+                        type: integer
+                      attack_kills:
+                        type: integer
+                      block_blks:
+                        type: integer
+                      block_blks_att:
+                        type: integer
+                      block_blks_good:
+                        type: integer
+                      defense_digs:
+                        type: integer
+                      defense_digs_created:
+                        type: integer
+                      defense_digs_total:
+                        type: integer
+                      points:
+                        type: integer
+                      reception_att:
+                        type: integer
+                      reception_error:
+                        type: integer
+                      reception_made:
+                        type: integer
+                      serving_ace:
+                        type: integer
+                      serving_att:
+                        type: integer
+                      serving_e:
+                        type: integer
+                      serving_opp_att:
+                        type: integer
+                      sets_played:
+                        type: integer
+                      setting_assist:
+                        type: integer
+                      setting_success:
+                        type: integer
+                      setting_total:
+                        type: integer
+                    type: object
+                type: object
+            type: object
+          type: array
+        season:
+          type: integer
+      type: object
+    Roster:
+      properties:
+        coaches:
+          items:
+            properties:
+              fullName:
+                type: string
+              href:
+                type:
+                - string
+                - 'null'
+              id:
+                type: string
+              teamRevealedDate:
+                type:
+                - string
+                - 'null'
+              title:
+                type: string
+            type: object
+          type: array
+        players:
+          items:
+            properties:
+              collegeOrClub:
+                type:
+                - string
+                - 'null'
+              foundingAthlete:
+                type: boolean
+              fullName:
+                type: string
+              height:
+                type: string
+              href:
+                type: string
+              id:
+                type: string
+              jerseyNumber:
+                type:
+                - string
+                - 'null'
+              position:
+                type: string
+              teamRevealedDate:
+                type:
+                - string
+                - 'null'
+            type: object
+          type: array
+      type: object
+    Schedule:
+      properties:
+        allSeasons:
+          items:
+            type: integer
+          type: array
+        games:
+          items:
+            properties:
+              display_time:
+                type: boolean
+              gameSlug:
+                type: string
+              game_id:
+                type: integer
+              game_status:
+                type: string
+              game_type:
+                type: string
+              guest:
+                properties:
+                  allStar:
+                    type: boolean
+                  name:
+                    type: string
+                  slug:
+                    type: string
+                type: object
+              host:
+                properties:
+                  allStar:
+                    type: boolean
+                  name:
+                    type: string
+                  slug:
+                    type: string
+                type: object
+              id:
+                type: string
+              is_game_of_the_week:
+                type: boolean
+              special_event_description:
+                type:
+                - string
+                - 'null'
+              startDate:
+                type: string
+              stats:
+                items:
+                  properties:
+                    golden_set_guest:
+                      type:
+                      - integer
+                      - 'null'
+                      x-observed: null in every capture
+                    golden_set_host:
+                      type:
+                      - integer
+                      - 'null'
+                      x-observed: null in every capture
+                    id:
+                      type: string
+                    set1_guest:
+                      type: integer
+                    set1_host:
+                      type: integer
+                    set2_guest:
+                      type: integer
+                    set2_host:
+                      type: integer
+                    set3_guest:
+                      type: integer
+                    set3_host:
+                      type: integer
+                    set4_guest:
+                      type:
+                      - integer
+                      - 'null'
+                    set4_host:
+                      type:
+                      - integer
+                      - 'null'
+                    set5_guest:
+                      type:
+                      - integer
+                      - 'null'
+                      x-observed: null in every capture
+                    set5_host:
+                      type:
+                      - integer
+                      - 'null'
+                      x-observed: null in every capture
+                    won_set_guest:
+                      type: integer
+                    won_set_host:
+                      type: integer
+                  type: object
+                type: array
+              stream_ended:
+                type: boolean
+              tag:
+                type: string
+              venue:
+                properties:
+                  city:
+                    type: string
+                  name:
+                    type: string
+                  team:
+                    properties:
+                      slug:
+                        type: string
+                    type:
+                    - object
+                    - 'null'
+                type:
+                - object
+                - 'null'
+              week_number:
+                type: integer
+            type: object
+          type: array
+      type: object
+    Standings:
+      properties:
+        blocks:
+          items:
+            properties:
+              standings:
+                items:
+                  properties:
+                    games_3s_lost:
+                      type: integer
+                    games_3s_won:
+                      type: integer
+                    games_4s_lost:
+                      type: integer
+                    games_4s_won:
+                      type: integer
+                    games_5s_lost:
+                      type: integer
+                    games_5s_won:
+                      type: integer
+                    games_away_lost:
+                      type: integer
+                    games_away_won:
+                      type: integer
+                    games_home_lost:
+                      type: integer
+                    games_home_won:
+                      type: integer
+                    games_neutral_lost:
+                      type: integer
+                    games_neutral_won:
+                      type: integer
+                    id:
+                      type: string
+                    lost:
+                      type: integer
+                    match_played:
+                      type: integer
+                    points_earned:
+                      type: integer
+                    points_lost:
+                      type: integer
+                    position:
+                      type: integer
+                    season:
+                      properties:
+                        end_year:
+                          description: The year the season ends in.
+                          type: integer
+                        id:
+                          type: string
+                      type: object
+                    sets_lost:
+                      type: integer
+                    sets_won:
+                      type: integer
+                    team:
+                      properties:
+                        id:
+                          type: string
+                        name:
+                          type: string
+                        slug:
+                          type: string
+                      type: object
+                    wins:
+                      type: integer
+                  type: object
+                type: array
+              teamNamesBySlug:
+                additionalProperties:
+                  type: string
+                type: object
+            type: object
+          type: array
+      type: object
+    TeamStats:
+      properties:
+        stats:
+          items:
+            properties:
+              aces:
+                type:
+                - integer
+                - 'null'
+              aces_ranking:
+                x-observed: null in every capture
+              assists:
+                type:
+                - integer
+                - 'null'
+              assists_ranking:
+                x-observed: null in every capture
+              attack_efficiency:
+                x-observed: null in every capture
+              attack_efficiency_ranking:
+                x-observed: null in every capture
+              blocks:
+                x-observed: null in every capture
+              blocks_percentage:
+                x-observed: null in every capture
+              blocks_percentage_ranking:
+                x-observed: null in every capture
+              blocks_ranking:
+                x-observed: null in every capture
+              dig_to_convert_percentage:
+                x-observed: null in every capture
+              dig_to_convert_percentage_ranking:
+                x-observed: null in every capture
+              dig_to_create_percentage:
+                x-observed: null in every capture
+              dig_to_create_percentage_ranking:
+                x-observed: null in every capture
+              digs:
+                x-observed: null in every capture
+              digs_percentage:
+                x-observed: null in every capture
+              digs_percentage_ranking:
+                x-observed: null in every capture
+              digs_ranking:
+                x-observed: null in every capture
+              errors:
+                x-observed: null in every capture
+              errors_ranking:
+                x-observed: null in every capture
+              game:
+                x-observed: null in every capture
+              good_pass:
+                description: Share of receptions that were good.
+                x-observed: null in every capture
+              good_pass_ranking:
+                x-observed: null in every capture
+              good_touch:
+                x-observed: null in every capture
+              good_touch_ranking:
+                x-observed: null in every capture
+              id:
+                type: string
+              kills:
+                x-observed: null in every capture
+              kills_percentage:
+                x-observed: null in every capture
+              kills_percentage_ranking:
+                x-observed: null in every capture
+              kills_ranking:
+                x-observed: null in every capture
+              match_date:
+                type: string
+              opp_in_sys:
+                description: Share of the opponent's receptions of a serve that were in system.
+                type:
+                - number
+                - 'null'
+              opp_in_sys_ranking:
+                x-observed: null in every capture
+              opponent:
+                properties:
+                  id:
+                    type: string
+                  name:
+                    type: string
+                  slug:
+                    type: string
+                type: object
+              opponent_aces:
+                x-observed: null in every capture
+              opponent_assists:
+                x-observed: null in every capture
+              opponent_attack_efficiency:
+                x-observed: null in every capture
+              opponent_blocks:
+                x-observed: null in every capture
+              opponent_blocks_percentage:
+                x-observed: null in every capture
+              opponent_digs:
+                x-observed: null in every capture
+              opponent_digs_percentage:
+                x-observed: null in every capture
+              opponent_good_pass:
+                x-observed: null in every capture
+              opponent_good_touch:
+                x-observed: null in every capture
+              opponent_kills:
+                x-observed: null in every capture
+              opponent_kills_percentage:
+                x-observed: null in every capture
+              opponent_opp_in_sys:
+                x-observed: null in every capture
+              opponent_pass_efficiency:
+                x-observed: null in every capture
+              opponent_points:
+                x-observed: null in every capture
+              pass_efficiency:
+                description: Average reception grade, 0 to 3.
+                x-observed: null in every capture
+              pass_efficiency_ranking:
+                x-observed: null in every capture
+              points:
+                x-observed: null in every capture
+              points_ranking:
+                x-observed: null in every capture
+              points_scoring_percentage:
+                x-observed: null in every capture
+              points_scoring_percentage_ranking:
+                x-observed: null in every capture
+              season:
+                properties:
+                  end_year:
+                    description: The year the season ends in.
+                    type: integer
+                  id:
+                    type: string
+                type: object
+              side_out_percentage:
+                x-observed: null in every capture
+              side_out_percentage_ranking:
+                x-observed: null in every capture
+              team:
+                properties:
+                  id:
+                    type: string
+                  name:
+                    type: string
+                  slug:
+                    type: string
+                type: object
+              trans_efficiency:
+                x-observed: null in every capture
+              trans_efficiency_ranking:
+                x-observed: null in every capture
+              type:
+                description: season-totals, average-per-set or season-highs; on a match page also match-totals-main-match
+                  and average-per-set-in-match-main-match.
+                type: string
+            type: object
+          type: array
+        teamNamesBySlug:
+          additionalProperties:
+            type: string
+          type: object
+      type: object
+info:
+  description: LOVB, the women's indoor volleyball league, as its own site prints it. The data rides in
+    each page's app-router stream; x-page-data names how it is read out. A season is named by the year
+    it ends in; 2025 is the first. No key. Shapes from the short excerpts in lovb/captures/. Not official
+    or supported.
+  title: League One Volleyball site page data (www.lovb.com)
+  version: '2026-12-27'
+openapi: 3.1.0
+paths:
+  /teams/{team}/roster:
+    get:
+      description: 'A club''s current players and coaches. sdv-py: `lovb_roster`.'
+      operationId: Roster
+      parameters:
+      - description: Club, by its slug in Schedule or Standings.
+        example: lovb-austin-volleyball
+        in: path
+        name: team
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          content:
+            text/html:
+              schema:
+                $ref: '#/components/schemas/Roster'
+          description: OK
+      summary: A club's current players and coaches.
+      x-page-data: flight:players,coaches
+      x-rows: players
+  /{season}/league-statistics:
+    get:
+      description: 'Clubs'' season totals, averages per set and best matches, with each one''s rank in
+        the league. sdv-py: `lovb_team_stats`.'
+      operationId: TeamStats
+      parameters:
+      - description: Season, by the year it ends in (2027 is 2026-27).
+        example: 2027
+        in: path
+        name: season
+        required: true
+        schema:
+          type: integer
+      responses:
+        '200':
+          content:
+            text/html:
+              schema:
+                $ref: '#/components/schemas/TeamStats'
+          description: OK
+      summary: Clubs' season totals, averages per set and best matches, with each one's rank in the league.
+      x-page-data: flight:stats,teamNamesBySlug
+      x-rows: stats
+  /{season}/league-statistics#players:
+    get:
+      description: 'Players'' season totals and averages per set, with each one''s rank in the league.
+        sdv-py: `lovb_player_stats`.'
+      operationId: PlayerStats
+      parameters:
+      - description: Season, by the year it ends in (2027 is 2026-27).
+        example: 2027
+        in: path
+        name: season
+        required: true
+        schema:
+          type: integer
+      responses:
+        '200':
+          content:
+            text/html:
+              schema:
+                $ref: '#/components/schemas/PlayerStats'
+          description: OK
+      summary: Players' season totals and averages per set, with each one's rank in the league.
+      x-page-data: flight:stats,athleteDisplayBySlug
+      x-rows: stats
+  /{season}/league-statistics#totals:
+    get:
+      description: 'Players'' season counts; attempts, errors and successes of each skill. sdv-py: `lovb_player_totals`.'
+      operationId: PlayerTotals
+      parameters:
+      - description: Season, by the year it ends in (2027 is 2026-27).
+        example: 2027
+        in: path
+        name: season
+        required: true
+        schema:
+          type: integer
+      responses:
+        '200':
+          content:
+            text/html:
+              schema:
+                $ref: '#/components/schemas/PlayerTotals'
+          description: OK
+      summary: Players' season counts; attempts, errors and successes of each skill.
+      x-page-data: flight:rows,season
+      x-rows: rows
+  /{season}/schedule:
+    get:
+      description: 'A season''s matches; clubs, start, arena, week and score by set. sdv-py: `lovb_schedule`.'
+      operationId: Schedule
+      parameters:
+      - description: Season, by the year it ends in (2027 is 2026-27).
+        example: 2027
+        in: path
+        name: season
+        required: true
+        schema:
+          type: integer
+      responses:
+        '200':
+          content:
+            text/html:
+              schema:
+                $ref: '#/components/schemas/Schedule'
+          description: OK
+      summary: A season's matches; clubs, start, arena, week and score by set.
+      x-page-data: flight:games,allSeasons
+      x-partial-rows: games
+      x-rows: games
+  /{season}/schedule/{game}:
+    get:
+      description: 'A match; the box score of every player, both clubs'' statistics and the score by set.
+        sdv-py: `lovb_player_match_stats`, `lovb_team_match_stats`.'
+      operationId: Match
+      parameters:
+      - description: Season, by the year it ends in (2027 is 2026-27).
+        example: 2027
+        in: path
+        name: season
+        required: true
+        schema:
+          type: integer
+      - description: Match, by the gameSlug of Schedule.
+        example: 261216-neb-atx
+        in: path
+        name: game
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          content:
+            text/html:
+              schema:
+                $ref: '#/components/schemas/Match'
+          description: OK
+      summary: A match; the box score of every player, both clubs' statistics and the score by set.
+      x-page-data: flight:boxScore,teamComparison,gameStats,sets,gameId
+      x-rows: boxScore.mainMatch
+  /{season}/standings:
+    get:
+      description: 'The standings; one block a conference since 2027 (Eastern, then Western), one block
+        before. sdv-py: `lovb_standings`.'
+      operationId: Standings
+      parameters:
+      - description: Season, by the year it ends in (2027 is 2026-27).
+        example: 2027
+        in: path
+        name: season
+        required: true
+        schema:
+          type: integer
+      responses:
+        '200':
+          content:
+            text/html:
+              schema:
+                $ref: '#/components/schemas/Standings'
+          description: OK
+      summary: The standings; one block a conference since 2027 (Eastern, then Western), one block before.
+      x-page-data: flights:standings,teamNamesBySlug
+      x-rows: blocks.standings
+servers:
+- url: https://www.lovb.com

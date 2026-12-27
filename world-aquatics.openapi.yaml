@@ -1,0 +1,2177 @@
+components:
+  schemas:
+    AthleteMedals:
+      properties:
+        FINAandOlympicMedals:
+          properties:
+            FINAandOlympicMedalsTotalBronze:
+              type: integer
+            FINAandOlympicMedalsTotalGold:
+              type: integer
+            FINAandOlympicMedalsTotalSilver:
+              type: integer
+            FINAandOlympicMedalsTotalTotal:
+              type: integer
+            finaandOlympicMedalsTotalBronze:
+              type: integer
+            finaandOlympicMedalsTotalGold:
+              type: integer
+            finaandOlympicMedalsTotalSilver:
+              type: integer
+            finaandOlympicMedalsTotalTotal:
+              type: integer
+          type: object
+        MedalsByDiscipline:
+          items:
+            properties:
+              BronzeCount:
+                type: integer
+              GoldCount:
+                type: integer
+              Id:
+                description: Id of the event; Event takes it.
+                type: string
+              Name:
+                type: string
+              SilverCount:
+                type: integer
+              TotalCount:
+                type: integer
+            type: object
+          type: array
+        MedalsByDisciplineTotalBronze:
+          type: integer
+        MedalsByDisciplineTotalGold:
+          type: integer
+        MedalsByDisciplineTotalSilver:
+          type: integer
+        MedalsByDisciplineTotalTotal:
+          type: integer
+        MedalsByEvent:
+          items:
+            properties:
+              EventTypeId:
+                type: string
+              EventTypeName:
+                type: string
+              IsFinaEventType:
+                type: boolean
+              Stats:
+                items:
+                  properties:
+                    DisciplineFullName:
+                      type: string
+                    DisciplineId:
+                      type: string
+                    EventCity:
+                      type: string
+                    EventCountryCode:
+                      type: string
+                    EventCountrySmallFlagId:
+                      type: string
+                    EventId:
+                      type: string
+                    EventName:
+                      type: string
+                    HeatDate:
+                      type: string
+                    Medal:
+                      type: integer
+                    pulseId:
+                      type: integer
+                  type: object
+                type: array
+            type: object
+          type: array
+        MedalsByEventType:
+          items:
+            properties:
+              BronzeCount:
+                type: integer
+              GoldCount:
+                type: integer
+              Id:
+                description: Id of the event; Event takes it.
+                type: string
+              Name:
+                type: string
+              SilverCount:
+                type: integer
+              TotalCount:
+                type: integer
+            type: object
+          type: array
+        MedalsByEventTypeTotalBronze:
+          type: integer
+        MedalsByEventTypeTotalGold:
+          type: integer
+        MedalsByEventTypeTotalSilver:
+          type: integer
+        MedalsByEventTypeTotalTotal:
+          type: integer
+        finaandOlympicMedals:
+          properties:
+            FINAandOlympicMedalsTotalBronze:
+              type: integer
+            FINAandOlympicMedalsTotalGold:
+              type: integer
+            FINAandOlympicMedalsTotalSilver:
+              type: integer
+            FINAandOlympicMedalsTotalTotal:
+              type: integer
+            finaandOlympicMedalsTotalBronze:
+              type: integer
+            finaandOlympicMedalsTotalGold:
+              type: integer
+            finaandOlympicMedalsTotalSilver:
+              type: integer
+            finaandOlympicMedalsTotalTotal:
+              type: integer
+          type: object
+      type: object
+    AthleteResults:
+      properties:
+        FullName:
+          type: string
+        Results:
+          items:
+            properties:
+              AthleteResultAge:
+                type: integer
+              ClubName:
+                type: string
+              CompetitionCity:
+                type: string
+              CompetitionCountry:
+                type: string
+              CompetitionName:
+                type: string
+              CompetitionType:
+                type: string
+              Date:
+                type: string
+              DisciplineName:
+                type: string
+              MedalTag:
+                description: G, S or B.
+                type:
+                - string
+                - 'null'
+              NAT:
+                description: Three-letter country code.
+                type: string
+              PhaseName:
+                type:
+                - string
+                - 'null'
+              Points:
+                description: World Aquatics points of a swim, or the score.
+                type: number
+              Rank:
+                type: integer
+              RecordType:
+                type: string
+              SportCode:
+                type: string
+              Tags:
+                x-observed: null in every capture
+              Time:
+                type: string
+              UtcDateTime:
+                type: string
+            type: object
+          type: array
+      type: object
+    Athletes:
+      properties:
+        content:
+          items:
+            properties:
+              disciplines:
+                items:
+                  type: string
+                type: array
+              firstName:
+                type: string
+              fullName:
+                type: string
+              gender:
+                type: string
+              id:
+                type: integer
+              lastName:
+                type: string
+              metadata:
+                properties: {}
+                type: object
+              nationality:
+                type: string
+              providerId:
+                type: string
+            type: object
+          type: array
+        pageInfo:
+          properties:
+            numEntries:
+              type: integer
+            numPages:
+              type: integer
+            page:
+              type: integer
+            pageSize:
+              type: integer
+          type: object
+      type: object
+    CompetitionEvents:
+      properties:
+        City:
+          type: string
+        CountryCode:
+          type: string
+        CountryId:
+          type: string
+        CountryName:
+          type: string
+        DateTBC:
+          type: boolean
+        EventImageId:
+          x-observed: null in every capture
+        EventLogoId:
+          type: string
+        EventTypeId:
+          type: string
+        EventTypeName:
+          type: string
+        From:
+          type: string
+        HasOWSprints:
+          type: boolean
+        Id:
+          description: Id of the event; Event takes it.
+          type: string
+        IsCancelled:
+          type: boolean
+        IsLive:
+          type: boolean
+        IsSlim:
+          type: boolean
+        LiveStreamLink:
+          x-observed: null in every capture
+        Name:
+          type: string
+        OdfCompetitionCode:
+          type: string
+        OdfImportType:
+          x-observed: null in every capture
+        OfficialName:
+          type: string
+        PoolConfiguration:
+          type: string
+        QualificationForEventTypes:
+          items:
+            type: string
+          type: array
+        RegionName:
+          type: string
+        ResultsReceived:
+          type: boolean
+        Series:
+          items:
+            properties:
+              ClusterName:
+                x-observed: null in every capture
+              ClusterOrderValue:
+                x-observed: null in every capture
+              EventType:
+                type: string
+              EventTypeId:
+                type: string
+              FollowUpSeriesId:
+                x-observed: null in every capture
+              FollowUpSeriesName:
+                x-observed: null in every capture
+              HasRankings:
+                type: boolean
+              SeriesId:
+                type: string
+              SeriesName:
+                type: string
+              SeriesOrderValue:
+                type: integer
+              SeriesYear:
+                type: integer
+              SportCode:
+                type: string
+            type: object
+          type: array
+        Sports:
+          items:
+            properties:
+              Code:
+                type: string
+              Description:
+                x-observed: null in every capture
+              DisciplineList:
+                items:
+                  properties:
+                    Code:
+                      type: string
+                    Comment:
+                      x-observed: null in every capture
+                    DisciplineName:
+                      type: string
+                    Gender:
+                      type: string
+                    HeatList:
+                      items:
+                        properties:
+                          Id:
+                            description: Id of the event; Event takes it.
+                            type: string
+                          IsFinal:
+                            type: boolean
+                          Name:
+                            type: string
+                          Phase:
+                            type: string
+                          ResultStatus:
+                            type: string
+                          Unit:
+                            type: string
+                        type: object
+                      type: array
+                    Id:
+                      description: Id of the event; Event takes it.
+                      type: string
+                    Name:
+                      type: string
+                  type: object
+                type: array
+              Name:
+                type: string
+              SportEndDate:
+                type: string
+              SportStartDate:
+                type: string
+            type: object
+          type: array
+        TimeZone:
+          type: string
+        TimeZoneDisplayName:
+          type: string
+        TimingAndScoringPartnerLogo1:
+          type: string
+        TimingAndScoringPartnerLogo2:
+          type: string
+        TimingAndScoringPartnerLogo3:
+          type: string
+        TimingAndScoringPartnerLogo4:
+          type: string
+        TimingAndScoringPartnerName:
+          type: string
+        To:
+          type: string
+        Units:
+          type: integer
+        UpdatedDate:
+          type: string
+        WorldCalendar:
+          type: boolean
+      type: object
+    CompetitionMedals:
+      properties:
+        Medals:
+          properties:
+            DisciplineMedals:
+              items:
+                properties:
+                  Countries:
+                    items:
+                      properties:
+                        Bronze:
+                          properties:
+                            Count:
+                              type: integer
+                            Heats:
+                              items:
+                                properties:
+                                  DisciplineId:
+                                    type: string
+                                  DisciplineName:
+                                    type: string
+                                  EventDisciplineId:
+                                    type: string
+                                  EventSportId:
+                                    type: string
+                                  HeatId:
+                                    type: string
+                                  Name:
+                                    type: string
+                                  PhaseName:
+                                    type: string
+                                  Results:
+                                    items:
+                                      properties:
+                                        AthleteResultAge:
+                                          type: integer
+                                        BracketGroup:
+                                          x-observed: null in every capture
+                                        BracketResultGroup:
+                                          x-observed: null in every capture
+                                        BracketSeedGroup:
+                                          x-observed: null in every capture
+                                        CarryOverPoints:
+                                          x-observed: null in every capture
+                                        Competitors:
+                                          x-observed: null in every capture
+                                        Dives:
+                                          x-observed: null in every capture
+                                        FirstName:
+                                          type: string
+                                        FullName:
+                                          type: string
+                                        GmsId:
+                                          type: string
+                                        HeatRank:
+                                          type: integer
+                                        LastName:
+                                          type: string
+                                        MedalTag:
+                                          description: G, S or B.
+                                          type: string
+                                        NAT:
+                                          description: Three-letter country code.
+                                          type: string
+                                        PersonId:
+                                          description: World Aquatics' long id of the person; providerId
+                                            in Athletes.
+                                          type: string
+                                        PointsBehind:
+                                          type: string
+                                        Rank:
+                                          type: integer
+                                        RankingPoints:
+                                          x-observed: null in every capture
+                                        ResultId:
+                                          type: string
+                                        ScoreboardPhoto:
+                                          type: string
+                                        TotalPoints:
+                                          type: string
+                                      type: object
+                                    type: array
+                                  SportId:
+                                    type: string
+                                type: object
+                              type: array
+                          type: object
+                        CountryBigFlagId:
+                          type: string
+                        CountryCircleFlagId:
+                          type: string
+                        CountryCode:
+                          type: string
+                        CountryFlagId:
+                          type: string
+                        CountryName:
+                          type: string
+                        Gold:
+                          properties:
+                            Count:
+                              type: integer
+                            Heats:
+                              items:
+                                properties:
+                                  DisciplineId:
+                                    type: string
+                                  DisciplineName:
+                                    type: string
+                                  EventDisciplineId:
+                                    type: string
+                                  EventSportId:
+                                    type: string
+                                  HeatId:
+                                    type: string
+                                  Name:
+                                    type: string
+                                  PhaseName:
+                                    type: string
+                                  Results:
+                                    items:
+                                      properties:
+                                        Competitors:
+                                          items:
+                                            properties:
+                                              AthleteResultAge:
+                                                type: integer
+                                              FirstName:
+                                                type: string
+                                              FullName:
+                                                type: string
+                                              GmsId:
+                                                type: string
+                                              LastName:
+                                                type: string
+                                              NAT:
+                                                description: Three-letter country code.
+                                                type: string
+                                              Nationality:
+                                                type: string
+                                              Reserve:
+                                                type: boolean
+                                              ResultId:
+                                                type: string
+                                            type: object
+                                          type: array
+                                        CumulativeResults:
+                                          items: {}
+                                          type: array
+                                        Gender:
+                                          type: integer
+                                        HeatRank:
+                                          type: integer
+                                        IsDuet:
+                                          type: boolean
+                                        IsSolo:
+                                          type: boolean
+                                        MedalTag:
+                                          description: G, S or B.
+                                          type: string
+                                        NAT:
+                                          description: Three-letter country code.
+                                          type: string
+                                        Panel1Score:
+                                          type: string
+                                        Panel2Score:
+                                          type: string
+                                        Panel3Score:
+                                          type: string
+                                        Penalty:
+                                          x-observed: null in every capture
+                                        Points:
+                                          description: World Aquatics points of a swim, or the score.
+                                          type: string
+                                        PointsBehind:
+                                          x-observed: null in every capture
+                                        Rank:
+                                          type: integer
+                                        SynchronizationErrors:
+                                          x-observed: null in every capture
+                                        TotalArtisticImpressionScore:
+                                          type: string
+                                        TotalDifficulty:
+                                          type: string
+                                        TotalElementScore:
+                                          type: string
+                                        TotalPoints:
+                                          type: string
+                                      type: object
+                                    type: array
+                                  SportId:
+                                    type: string
+                                type: object
+                              type: array
+                          type: object
+                        Rank:
+                          type: integer
+                        RankOrder:
+                          type: integer
+                        Silver:
+                          properties:
+                            Count:
+                              type: integer
+                            Heats:
+                              items:
+                                properties:
+                                  DisciplineId:
+                                    type: string
+                                  DisciplineName:
+                                    type: string
+                                  EventDisciplineId:
+                                    type: string
+                                  EventSportId:
+                                    type: string
+                                  HeatId:
+                                    type: string
+                                  Name:
+                                    type: string
+                                  PhaseName:
+                                    type: string
+                                  Results:
+                                    items:
+                                      properties:
+                                        Competitors:
+                                          items:
+                                            properties:
+                                              AthleteResultAge:
+                                                type: integer
+                                              FirstName:
+                                                type: string
+                                              FullName:
+                                                type: string
+                                              GmsId:
+                                                type: string
+                                              LastName:
+                                                type: string
+                                              NAT:
+                                                description: Three-letter country code.
+                                                type: string
+                                              Nationality:
+                                                type: string
+                                              Reserve:
+                                                type: boolean
+                                              ResultId:
+                                                type: string
+                                            type: object
+                                          type: array
+                                        CumulativeResults:
+                                          items: {}
+                                          type: array
+                                        HeatRank:
+                                          type: integer
+                                        IsDuet:
+                                          type: boolean
+                                        IsSolo:
+                                          type: boolean
+                                        MedalTag:
+                                          description: G, S or B.
+                                          type: string
+                                        NAT:
+                                          description: Three-letter country code.
+                                          type: string
+                                        Panel1Score:
+                                          type: string
+                                        Panel2Score:
+                                          type: string
+                                        Panel3Score:
+                                          type: string
+                                        Penalty:
+                                          x-observed: null in every capture
+                                        Points:
+                                          description: World Aquatics points of a swim, or the score.
+                                          type: string
+                                        PointsBehind:
+                                          type: string
+                                        Rank:
+                                          type: integer
+                                        SynchronizationErrors:
+                                          x-observed: null in every capture
+                                        TotalArtisticImpressionScore:
+                                          type: string
+                                        TotalDifficulty:
+                                          type: string
+                                        TotalElementScore:
+                                          type: string
+                                        TotalPoints:
+                                          type: string
+                                      type: object
+                                    type: array
+                                  SportId:
+                                    type: string
+                                type: object
+                              type: array
+                          type: object
+                        TotalCount:
+                          type: integer
+                      type: object
+                    type: array
+                  DisciplineCode:
+                    type: string
+                  OverallTotal:
+                    type: integer
+                  SportCode:
+                    type: string
+                  SportId:
+                    x-observed: null in every capture
+                  TotalBronze:
+                    type: integer
+                  TotalGold:
+                    type: integer
+                  TotalSilver:
+                    type: integer
+                type: object
+              type: array
+            EventName:
+              type: string
+            EventTypeName:
+              type: string
+            ReportActions:
+              x-observed: null in every capture
+            SportMedals:
+              items:
+                properties:
+                  Countries:
+                    items:
+                      properties:
+                        Bronze:
+                          properties:
+                            Count:
+                              type: integer
+                            Heats:
+                              items:
+                                properties:
+                                  DisciplineId:
+                                    type: string
+                                  DisciplineName:
+                                    type: string
+                                  EventDisciplineId:
+                                    type: string
+                                  EventSportId:
+                                    type: string
+                                  HeatId:
+                                    type: string
+                                  Name:
+                                    type: string
+                                  PhaseName:
+                                    type: string
+                                  Results:
+                                    items:
+                                      properties:
+                                        AthleteResultAge:
+                                          type: integer
+                                        BracketGroup:
+                                          x-observed: null in every capture
+                                        BracketResultGroup:
+                                          x-observed: null in every capture
+                                        BracketSeedGroup:
+                                          x-observed: null in every capture
+                                        CarryOverPoints:
+                                          x-observed: null in every capture
+                                        Competitors:
+                                          x-observed: null in every capture
+                                        Dives:
+                                          x-observed: null in every capture
+                                        FirstName:
+                                          type: string
+                                        FullName:
+                                          type: string
+                                        GmsId:
+                                          type: string
+                                        HeatRank:
+                                          type: integer
+                                        LastName:
+                                          type: string
+                                        MedalTag:
+                                          description: G, S or B.
+                                          type: string
+                                        NAT:
+                                          description: Three-letter country code.
+                                          type: string
+                                        PersonId:
+                                          description: World Aquatics' long id of the person; providerId
+                                            in Athletes.
+                                          type: string
+                                        PointsBehind:
+                                          type: string
+                                        Rank:
+                                          type: integer
+                                        RankingPoints:
+                                          x-observed: null in every capture
+                                        ResultId:
+                                          type: string
+                                        ScoreboardPhoto:
+                                          type: string
+                                        TotalPoints:
+                                          type: string
+                                      type: object
+                                    type: array
+                                  SportId:
+                                    type: string
+                                type: object
+                              type: array
+                          type: object
+                        CountryBigFlagId:
+                          type: string
+                        CountryCircleFlagId:
+                          type: string
+                        CountryCode:
+                          type: string
+                        CountryFlagId:
+                          type: string
+                        CountryName:
+                          type: string
+                        Gold:
+                          properties:
+                            Count:
+                              type: integer
+                            Heats:
+                              items:
+                                properties:
+                                  DisciplineId:
+                                    type: string
+                                  DisciplineName:
+                                    type: string
+                                  EventDisciplineId:
+                                    type: string
+                                  EventSportId:
+                                    type: string
+                                  HeatId:
+                                    type: string
+                                  Name:
+                                    type: string
+                                  PhaseName:
+                                    type: string
+                                  Results:
+                                    items:
+                                      properties:
+                                        Competitors:
+                                          items:
+                                            properties:
+                                              AthleteResultAge:
+                                                type: integer
+                                              FirstName:
+                                                type: string
+                                              FullName:
+                                                type: string
+                                              GmsId:
+                                                type: string
+                                              LastName:
+                                                type: string
+                                              NAT:
+                                                description: Three-letter country code.
+                                                type: string
+                                              Nationality:
+                                                type: string
+                                              Reserve:
+                                                type: boolean
+                                              ResultId:
+                                                type: string
+                                            type: object
+                                          type: array
+                                        CumulativeResults:
+                                          items: {}
+                                          type: array
+                                        Gender:
+                                          type: integer
+                                        HeatRank:
+                                          type: integer
+                                        IsDuet:
+                                          type: boolean
+                                        IsSolo:
+                                          type: boolean
+                                        MedalTag:
+                                          description: G, S or B.
+                                          type: string
+                                        NAT:
+                                          description: Three-letter country code.
+                                          type: string
+                                        Panel1Score:
+                                          type: string
+                                        Panel2Score:
+                                          type: string
+                                        Panel3Score:
+                                          type: string
+                                        Penalty:
+                                          x-observed: null in every capture
+                                        Points:
+                                          description: World Aquatics points of a swim, or the score.
+                                          type: string
+                                        PointsBehind:
+                                          x-observed: null in every capture
+                                        Rank:
+                                          type: integer
+                                        SynchronizationErrors:
+                                          x-observed: null in every capture
+                                        TotalArtisticImpressionScore:
+                                          type: string
+                                        TotalDifficulty:
+                                          type: string
+                                        TotalElementScore:
+                                          type: string
+                                        TotalPoints:
+                                          type: string
+                                      type: object
+                                    type: array
+                                  SportId:
+                                    type: string
+                                type: object
+                              type: array
+                          type: object
+                        Rank:
+                          type: integer
+                        RankOrder:
+                          type: integer
+                        Silver:
+                          properties:
+                            Count:
+                              type: integer
+                            Heats:
+                              items:
+                                properties:
+                                  DisciplineId:
+                                    type: string
+                                  DisciplineName:
+                                    type: string
+                                  EventDisciplineId:
+                                    type: string
+                                  EventSportId:
+                                    type: string
+                                  HeatId:
+                                    type: string
+                                  Name:
+                                    type: string
+                                  PhaseName:
+                                    type: string
+                                  Results:
+                                    items:
+                                      properties:
+                                        Competitors:
+                                          items:
+                                            properties:
+                                              AthleteResultAge:
+                                                type: integer
+                                              FirstName:
+                                                type: string
+                                              FullName:
+                                                type: string
+                                              GmsId:
+                                                type: string
+                                              LastName:
+                                                type: string
+                                              NAT:
+                                                description: Three-letter country code.
+                                                type: string
+                                              Nationality:
+                                                type: string
+                                              Reserve:
+                                                type: boolean
+                                              ResultId:
+                                                type: string
+                                            type: object
+                                          type: array
+                                        CumulativeResults:
+                                          items: {}
+                                          type: array
+                                        HeatRank:
+                                          type: integer
+                                        IsDuet:
+                                          type: boolean
+                                        IsSolo:
+                                          type: boolean
+                                        MedalTag:
+                                          description: G, S or B.
+                                          type: string
+                                        NAT:
+                                          description: Three-letter country code.
+                                          type: string
+                                        Panel1Score:
+                                          type: string
+                                        Panel2Score:
+                                          type: string
+                                        Panel3Score:
+                                          type: string
+                                        Penalty:
+                                          x-observed: null in every capture
+                                        Points:
+                                          description: World Aquatics points of a swim, or the score.
+                                          type: string
+                                        PointsBehind:
+                                          type: string
+                                        Rank:
+                                          type: integer
+                                        SynchronizationErrors:
+                                          x-observed: null in every capture
+                                        TotalArtisticImpressionScore:
+                                          type: string
+                                        TotalDifficulty:
+                                          type: string
+                                        TotalElementScore:
+                                          type: string
+                                        TotalPoints:
+                                          type: string
+                                      type: object
+                                    type: array
+                                  SportId:
+                                    type: string
+                                type: object
+                              type: array
+                          type: object
+                        TotalCount:
+                          type: integer
+                      type: object
+                    type: array
+                  DisciplineCode:
+                    type: string
+                  OverallTotal:
+                    type: integer
+                  SportCode:
+                    type: string
+                  SportId:
+                    x-observed: null in every capture
+                  TotalBronze:
+                    type: integer
+                  TotalGold:
+                    type: integer
+                  TotalSilver:
+                    type: integer
+                type: object
+              type: array
+          type: object
+      type: object
+    CompetitionSchedule:
+      items:
+        properties:
+          Date:
+            type: string
+          Day:
+            type: integer
+          DisciplineId:
+            type: string
+          DisciplineName:
+            type: string
+          EndDate:
+            type: string
+          EndTime:
+            type: string
+          HeatUnit:
+            type: string
+          MatchNo:
+            type: integer
+          Name:
+            type: string
+          PhaseName:
+            type: string
+          ResultStatus:
+            type: string
+          SportCode:
+            type: string
+          SportId:
+            type: string
+          TeamAwayCode:
+            type: string
+          TeamAwayName:
+            type: string
+          TeamHomeCode:
+            type: string
+          TeamHomeName:
+            type: string
+          Time:
+            type: string
+          TimeZone:
+            type: string
+          TimeZoneDisplayName:
+            type: string
+          UtcDateTime:
+            type: string
+          UtcDay:
+            type: integer
+          Venue:
+            type: string
+        type: object
+      type: array
+    Competitions:
+      properties:
+        content:
+          items:
+            properties:
+              competitionType:
+                properties:
+                  code:
+                    type: string
+                  disciplines:
+                    items:
+                      type: string
+                    type: array
+                  id:
+                    type: integer
+                  name:
+                    type: string
+                  providerId:
+                    type: string
+                type: object
+              dateFrom:
+                type: string
+              dateTbc:
+                type: boolean
+              dateTo:
+                type: string
+              disciplines:
+                items:
+                  type: string
+                type: array
+              id:
+                type: integer
+              location:
+                properties:
+                  city:
+                    type: string
+                  countryCode:
+                    type: string
+                  countryName:
+                    type: string
+                type: object
+              metadata:
+                properties:
+                  showGMSLogin:
+                    type: string
+                  ticketsURL:
+                    type: string
+                  watchNowURL:
+                    type: string
+                type: object
+              name:
+                type: string
+              officialName:
+                type: string
+              providerId:
+                type: string
+              series:
+                items:
+                  properties:
+                    discipline:
+                      type: string
+                    eventTypeId:
+                      type: string
+                    hasRankings:
+                      type: boolean
+                    id:
+                      type: integer
+                    name:
+                      type: string
+                    orderIndex:
+                      type: integer
+                    providerId:
+                      type: string
+                    year:
+                      type: integer
+                  type: object
+                type: array
+              venueDateFrom:
+                type: string
+              venueDateTo:
+                type: string
+            type: object
+          type: array
+        pageInfo:
+          properties:
+            numEntries:
+              type: integer
+            numPages:
+              type: integer
+            page:
+              type: integer
+            pageSize:
+              type: integer
+          type: object
+      type: object
+    Event:
+      properties:
+        AgeGroup:
+          x-observed: null in every capture
+        Comment:
+          x-observed: null in every capture
+        DisciplineCode:
+          type: string
+        DisciplineEndDate:
+          type: string
+        DisciplineEndTime:
+          type: string
+        DisciplineName:
+          type: string
+        DisciplineStartDate:
+          type: string
+        DisciplineStartTime:
+          type: string
+        EventName:
+          type: string
+        EventOfficialName:
+          type: string
+        EventResultDate:
+          type: string
+        EventResultTime:
+          type: string
+        EventResultUtcDateTime:
+          type: string
+        Gender:
+          type: string
+        Heats:
+          items:
+            properties:
+              Date:
+                type: string
+              DisciplineCode:
+                type: string
+              Distance:
+                x-observed: null in every capture
+              EndDate:
+                type: string
+              EndTime:
+                type: string
+              EndUtcDateTime:
+                type: string
+              ExcludeFromEventSummary:
+                type: boolean
+              Gender:
+                type: string
+              IsSummary:
+                type: boolean
+              Name:
+                type: string
+              ObjectState:
+                type: integer
+              Order:
+                type:
+                - integer
+                - 'null'
+              PhaseCode:
+                type: string
+              PhaseId:
+                type: string
+              PhaseName:
+                type: string
+              ResultStatus:
+                type: string
+              Results:
+                items:
+                  properties:
+                    AthleteResultAge:
+                      type: integer
+                    BiographyId:
+                      type: string
+                    FirstName:
+                      type: string
+                    FullName:
+                      type: string
+                    Gender:
+                      type: integer
+                    GmsId:
+                      type: string
+                    HeatRank:
+                      type:
+                      - integer
+                      - 'null'
+                    Lane:
+                      type: integer
+                    LastName:
+                      type: string
+                    MedalTag:
+                      description: G, S or B.
+                      type: string
+                    NAT:
+                      description: Three-letter country code.
+                      type: string
+                    PersonId:
+                      description: World Aquatics' long id of the person; providerId in Athletes.
+                      type: string
+                    Points:
+                      description: World Aquatics points of a swim, or the score.
+                      type: integer
+                    Qualified:
+                      type: string
+                    RT:
+                      description: Reaction time at the start, in seconds.
+                      type: string
+                    Rank:
+                      type: integer
+                    ResultId:
+                      type: string
+                    ScoreboardPhoto:
+                      type: string
+                    ScoringAbbr:
+                      type: string
+                    Splits:
+                      items:
+                        properties:
+                          DifferentialTime:
+                            type: string
+                          Distance:
+                            type: string
+                          Order:
+                            type: integer
+                          Time:
+                            type: string
+                        type: object
+                      type: array
+                    Time:
+                      type: string
+                    TimeBehind:
+                      type: string
+                  type: object
+                type: array
+              SportCode:
+                type: string
+              Time:
+                type: string
+              UnitCode:
+                type: string
+              UtcDateTime:
+                type: string
+            type: object
+          type: array
+        Id:
+          description: Id of the event; Event takes it.
+          type: string
+        LastChange:
+          type: string
+        SportCode:
+          type: string
+        TimingAndScoringPartnerLogo1:
+          type: string
+        TimingAndScoringPartnerLogo2:
+          type: string
+        TimingAndScoringPartnerLogo3:
+          type: string
+        TimingAndScoringPartnerLogo4:
+          type: string
+        TimingAndScoringPartnerName:
+          type: string
+      type: object
+    OpenWaterRankings:
+      properties:
+        computedOn:
+          type: string
+        generatedOn:
+          type: string
+        items:
+          items:
+            properties:
+              age:
+                type: integer
+              countryCode:
+                type: string
+              details:
+                items:
+                  properties:
+                    city:
+                      type: string
+                    countryCode:
+                      type: string
+                    date:
+                      type: string
+                    daysOld:
+                      type: integer
+                    disciplineId:
+                      type: string
+                    disciplineName:
+                      type: string
+                    eventName:
+                      type: string
+                    points:
+                      type: number
+                    rank:
+                      type: integer
+                  type: object
+                type: array
+              firstName:
+                type: string
+              lastName:
+                type: string
+              personCode:
+                type: string
+              personId:
+                type: string
+              points:
+                type: number
+              pointsStr:
+                type: string
+              rank:
+                type: integer
+            type: object
+          type: array
+        totalRowCount:
+          type: integer
+      type: object
+    SwimmingRankings:
+      properties:
+        compilationMilliseconds:
+          type: integer
+        generatedOn:
+          type: string
+        query:
+          properties:
+            activeScholarship:
+              x-observed: null in every capture
+            countryId:
+              x-observed: null in every capture
+            disciplineGroupId:
+              x-observed: null in every capture
+            disciplineIds:
+              items:
+                type: string
+              type: array
+            endDate:
+              x-observed: null in every capture
+            eventTypeIds:
+              items: {}
+              type: array
+            forEventId:
+              x-observed: null in every capture
+            gender:
+              x-observed: null in every capture
+            getTotalCount:
+              type: boolean
+            gmsId:
+              x-observed: null in every capture
+            inMemoryOrderBy:
+              x-observed: null in every capture
+            inMemoryOrderByAscending:
+              x-observed: null in every capture
+            individualOrRelay:
+              x-observed: null in every capture
+            medalTags:
+              items: {}
+              type: array
+            page:
+              x-observed: null in every capture
+            pageSize:
+              type: integer
+            personId:
+              x-observed: null in every capture
+            poolConfiguration:
+              type: integer
+            qualificationEventId:
+              x-observed: null in every capture
+            regionId:
+              x-observed: null in every capture
+            resultRecord:
+              x-observed: null in every capture
+            scholarshipFundedBy:
+              x-observed: null in every capture
+            split:
+              x-observed: null in every capture
+            sportId:
+              type: string
+            standard:
+              x-observed: null in every capture
+            startDate:
+              x-observed: null in every capture
+            swamFor:
+              x-observed: null in every capture
+            swimmingQualificationForEventTypeId:
+              x-observed: null in every capture
+            timesMode:
+              type: integer
+            topN:
+              x-observed: null in every capture
+            year:
+              type: integer
+          type: object
+        serialNumber:
+          type: integer
+        swimmingWorldRankings:
+          items:
+            properties:
+              athleteResultAge:
+                type:
+                - integer
+                - 'null'
+              club:
+                type: string
+              clubCountryCode:
+                type:
+                - string
+                - 'null'
+              clubName:
+                type:
+                - string
+                - 'null'
+              disciplineGroupId:
+                type: string
+              disciplineId:
+                type: string
+              disciplineName:
+                type: string
+              eventCity:
+                type: string
+              eventCountryCode:
+                type: string
+              eventCountryFlagId:
+                type: string
+              eventId:
+                type: string
+              eventName:
+                type: string
+              finaPoints:
+                description: World Aquatics points of the time.
+                type: number
+              firstName:
+                type: string
+              fullName:
+                type: string
+              heatId:
+                type: string
+              lastName:
+                type: string
+              medalTag:
+                type:
+                - integer
+                - 'null'
+              order:
+                type: integer
+              participantCountryCode:
+                type: string
+              participantCountryFlagId:
+                type: string
+              participantCountryName:
+                type: string
+              personId:
+                type: string
+              pool:
+                type: integer
+              rank:
+                type: integer
+              records:
+                items:
+                  type: integer
+                type:
+                - array
+                - 'null'
+              resultDate:
+                type: string
+              resultId:
+                type: string
+              resultRef:
+                type: string
+              splitId:
+                type:
+                - string
+                - 'null'
+              stamp:
+                type: string
+              standard:
+                type: integer
+              tags:
+                type: integer
+              time:
+                type: string
+            type: object
+          type: array
+        totalRowCount:
+          type: integer
+      type: object
+    SwimmingRecords:
+      properties:
+        compilationMilliseconds:
+          type: integer
+        generatedOn:
+          type: string
+        query:
+          properties:
+            current:
+              type: boolean
+            disciplineGender:
+              type: integer
+            page:
+              type: integer
+            pageSize:
+              type: integer
+            poolConfiguration:
+              type: integer
+            recordCode:
+              type: integer
+            sportId:
+              type: string
+          type: object
+        records:
+          items:
+            properties:
+              athleteCode:
+                type:
+                - integer
+                - 'null'
+              city:
+                type: string
+              countryCode:
+                type: string
+              countryId:
+                type: string
+              countryName:
+                type: string
+              countrySmallFlagId:
+                type: string
+              date:
+                type: string
+              disciplineDistance:
+                type: integer
+              disciplineGender:
+                type: integer
+              disciplineGroup:
+                type: string
+              disciplineGroupId:
+                type: string
+              disciplineId:
+                type: string
+              disciplineName:
+                type: string
+              eventDisciplineName:
+                type: string
+              eventId:
+                type: string
+              eventTypeId:
+                type: string
+              fullName:
+                type: string
+              gmsId:
+                type:
+                - integer
+                - 'null'
+              heldFor:
+                type: integer
+              id:
+                type: string
+              isRelay:
+                type:
+                - boolean
+                - 'null'
+              kind:
+                type: integer
+              nationalityCode:
+                type: string
+              nationalityId:
+                type: string
+              nationalityName:
+                type: string
+              nationalitySmallFlagId:
+                type: string
+              officialName:
+                type: string
+              orderIndex:
+                type: integer
+              personId:
+                type:
+                - string
+                - 'null'
+              phaseId:
+                type: string
+              pool:
+                type: integer
+              preferredFirstName:
+                type:
+                - string
+                - 'null'
+              preferredLastName:
+                type:
+                - string
+                - 'null'
+              record:
+                type: integer
+              record4Filter:
+                type: integer
+              recordAdditional:
+                type: string
+              recordName:
+                type: string
+              recordStatus:
+                type: integer
+              recordUpdated:
+                type: string
+              resultRef:
+                type: string
+              scoreboardPhotoId:
+                type:
+                - string
+                - 'null'
+              splitId:
+                x-observed: null in every capture
+              tags:
+                type: integer
+              time:
+                type: string
+              timeFormatted:
+                type: string
+              units:
+                type: integer
+              updatedDate:
+                type: string
+              utcDateTime:
+                type:
+                - string
+                - 'null'
+            type: object
+          type: array
+        serialNumber:
+          type: integer
+        totalRowCount:
+          type: integer
+      type: object
+    WaterPoloRankings:
+      properties:
+        computedOn:
+          type: string
+        generatedOn:
+          type: string
+        items:
+          items:
+            properties:
+              countryCode:
+                type: string
+              details:
+                items:
+                  properties:
+                    city:
+                      type: string
+                    countryCode:
+                      type: string
+                    daysOld:
+                      type: integer
+                    eventName:
+                      type: string
+                    matchDate:
+                      type: string
+                    matchResult:
+                      type: string
+                    phaseName:
+                      type: string
+                    points:
+                      type: number
+                    pointsStr:
+                      type: string
+                    teamA:
+                      type: string
+                    teamB:
+                      type: string
+                    winner:
+                      type: string
+                  type: object
+                type: array
+              points:
+                type: number
+              pointsStr:
+                type: string
+              rank:
+                type: integer
+              totalMatches:
+                type: integer
+            type: object
+          type: array
+        totalRowCount:
+          type: integer
+      type: object
+info:
+  description: 'World Aquatics (FINA until 2023): swimming, open water, diving, high diving, artistic
+    swimming and water polo. The API its own site reads: competitions, medals, schedules, the results
+    of every event with splits, dives and match scores, athletes, and the swimming, open water and water
+    polo rankings and swimming records. No key. Shapes from the short excerpts in world-aquatics/captures/.
+    Not official or supported.'
+  title: World Aquatics site API (api.worldaquatics.com)
+  version: '2026-12-27'
+openapi: 3.1.0
+paths:
+  /athletes:
+    get:
+      description: 'Athletes by name, country, discipline or gender. sdv-py: `world_aquatics_athletes`.'
+      operationId: Athletes
+      parameters:
+      - description: Part of the name.
+        example: ledecky
+        in: query
+        name: name
+        required: false
+        schema:
+          type: string
+      - description: Three-letter country code.
+        in: query
+        name: nationality
+        required: false
+        schema:
+          type: string
+      - description: Discipline code, as in Competitions.
+        in: query
+        name: discipline
+        required: false
+        schema:
+          type: string
+      - description: F or M.
+        in: query
+        name: gender
+        required: false
+        schema:
+          enum:
+          - F
+          - M
+          type: string
+      - description: Rows a page, 100 at most.
+        example: 100
+        in: query
+        name: pageSize
+        required: false
+        schema:
+          type: integer
+      - description: Page, from 0.
+        in: query
+        name: page
+        required: false
+        schema:
+          type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Athletes'
+          description: OK
+      summary: Athletes by name, country, discipline or gender.
+      x-rows: content
+  /athletes/{athleteId}/medals:
+    get:
+      description: 'An athlete''s medals by kind of competition. sdv-py: `world_aquatics_athlete_medals`.'
+      operationId: AthleteMedals
+      parameters:
+      - description: Athlete id, from Athletes.
+        example: 1002483
+        in: path
+        name: athleteId
+        required: true
+        schema:
+          type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AthleteMedals'
+          description: OK
+      summary: An athlete's medals by kind of competition.
+      x-rows: MedalsByEventType
+  /athletes/{athleteId}/results:
+    get:
+      description: 'An athlete''s results, newest first. sdv-py: `world_aquatics_athlete_results`.'
+      operationId: AthleteResults
+      parameters:
+      - description: Athlete id, from Athletes.
+        example: 1002483
+        in: path
+        name: athleteId
+        required: true
+        schema:
+          type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AthleteResults'
+          description: OK
+      summary: An athlete's results, newest first.
+      x-rows: Results
+  /competitions:
+    get:
+      description: 'Competitions; name, type, dates, city and disciplines. sdv-py: `world_aquatics_competitions`.'
+      operationId: Competitions
+      parameters:
+      - description: 'Discipline: SW swimming, OW open water, DV diving, HD high diving, SY artistic swimming,
+          WP water polo.'
+        example: SW
+        in: query
+        name: disciplines
+        required: false
+        schema:
+          type: string
+      - description: Only competitions from this time on.
+        example: '2025-01-01T00:00:00+00:00'
+        in: query
+        name: venueDateFrom
+        required: false
+        schema:
+          type: string
+      - description: Only competitions up to this time.
+        example: '2026-01-01T00:00:00+00:00'
+        in: query
+        name: venueDateTo
+        required: false
+        schema:
+          type: string
+      - description: Column and direction (dateFrom,desc).
+        in: query
+        name: sort
+        required: false
+        schema:
+          type: string
+      - description: Rows a page, 100 at most.
+        example: 100
+        in: query
+        name: pageSize
+        required: false
+        schema:
+          type: integer
+      - description: Page, from 0.
+        in: query
+        name: page
+        required: false
+        schema:
+          type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Competitions'
+          description: OK
+      summary: Competitions; name, type, dates, city and disciplines.
+      x-rows: content
+  /competitions/{competitionId}/events:
+    get:
+      description: 'A competition''s events and their heats, by sport. sdv-py: `world_aquatics_events`.'
+      operationId: CompetitionEvents
+      parameters:
+      - description: Competition id, from Competitions.
+        example: 4725
+        in: path
+        name: competitionId
+        required: true
+        schema:
+          type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CompetitionEvents'
+          description: OK
+      summary: A competition's events and their heats, by sport.
+      x-rows: Sports.DisciplineList
+  /competitions/{competitionId}/medals:
+    get:
+      description: 'A competition''s medal table by sport, with the medalists. sdv-py: `world_aquatics_medals`,
+        `world_aquatics_medalists`.'
+      operationId: CompetitionMedals
+      parameters:
+      - description: Competition id, from Competitions.
+        example: 4725
+        in: path
+        name: competitionId
+        required: true
+        schema:
+          type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CompetitionMedals'
+          description: OK
+      summary: A competition's medal table by sport, with the medalists.
+      x-rows: Medals.SportMedals.Countries
+  /competitions/{competitionId}/schedule:
+    get:
+      description: 'A competition''s sessions in order; event, phase, time, and the teams of a water polo
+        match. sdv-py: `world_aquatics_schedule`.'
+      operationId: CompetitionSchedule
+      parameters:
+      - description: Competition id, from Competitions.
+        example: 4725
+        in: path
+        name: competitionId
+        required: true
+        schema:
+          type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CompetitionSchedule'
+          description: OK
+      summary: A competition's sessions in order; event, phase, time, and the teams of a water polo match.
+      x-rows: ''
+  /events/{eventId}:
+    get:
+      description: 'An event''s results by heat; times with splits, dives with scores, routines, or water
+        polo matches. sdv-py: `world_aquatics_results`, `world_aquatics_splits`, `world_aquatics_dives`,
+        `world_aquatics_water_polo_matches`.'
+      operationId: Event
+      parameters:
+      - description: Event id, from CompetitionEvents.
+        example: 6301246c-86e4-498e-b99d-b2b193d87bd1
+        in: path
+        name: eventId
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Event'
+          description: OK
+      summary: An event's results by heat; times with splits, dives with scores, routines, or water polo
+        matches.
+      x-rows: Heats.Results
+  /rankings/openWaterSwimming:
+    get:
+      description: 'The open water ranking, with the races each swimmer''s points come from. sdv-py: `world_aquatics_open_water_rankings`.'
+      operationId: OpenWaterRankings
+      parameters:
+      - description: F or M.
+        example: F
+        in: query
+        name: gender
+        required: true
+        schema:
+          enum:
+          - F
+          - M
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OpenWaterRankings'
+          description: OK
+      summary: The open water ranking, with the races each swimmer's points come from.
+      x-rows: items
+  /rankings/swimming:
+    get:
+      description: 'The 200 fastest times of a swimming event, in a year or ever. sdv-py: `world_aquatics_swimming_rankings`.'
+      operationId: SwimmingRankings
+      parameters:
+      - description: F or M.
+        example: F
+        in: query
+        name: gender
+        required: true
+        schema:
+          enum:
+          - F
+          - M
+          type: string
+      - description: Distance in metres.
+        example: 800
+        in: query
+        name: distance
+        required: true
+        schema:
+          type: integer
+      - description: Stroke.
+        example: FREESTYLE
+        in: query
+        name: stroke
+        required: true
+        schema:
+          enum:
+          - FREESTYLE
+          - BACKSTROKE
+          - BREASTSTROKE
+          - BUTTERFLY
+          - MEDLEY
+          type: string
+      - description: LCM is the 50 m pool, SCM the 25 m pool.
+        example: LCM
+        in: query
+        name: poolConfiguration
+        required: true
+        schema:
+          enum:
+          - LCM
+          - SCM
+          type: string
+      - description: Year; left out, all years.
+        example: 2025
+        in: query
+        name: year
+        required: false
+        schema:
+          type: integer
+      - description: Every time, or each swimmer's best.
+        example: BEST_TIMES
+        in: query
+        name: timesMode
+        required: false
+        schema:
+          enum:
+          - ALL_TIMES
+          - BEST_TIMES
+          type: string
+      - description: Most rows, 200 at most.
+        example: 200
+        in: query
+        name: pageSize
+        required: false
+        schema:
+          type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SwimmingRankings'
+          description: OK
+      summary: The 200 fastest times of a swimming event, in a year or ever.
+      x-rows: swimmingWorldRankings
+  /rankings/waterPolo:
+    get:
+      description: 'The national teams'' water polo ranking, with the tournaments the points come from.
+        sdv-py: `world_aquatics_water_polo_rankings`.'
+      operationId: WaterPoloRankings
+      parameters:
+      - description: F or M.
+        example: F
+        in: query
+        name: gender
+        required: true
+        schema:
+          enum:
+          - F
+          - M
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WaterPoloRankings'
+          description: OK
+      summary: The national teams' water polo ranking, with the tournaments the points come from.
+      x-rows: items
+  /records/SW:
+    get:
+      description: 'The current swimming records; holder, time, date and place. sdv-py: `world_aquatics_swimming_records`.'
+      operationId: SwimmingRecords
+      parameters:
+      - description: WR world, OR Olympic, WJ world junior; AF, AM, AS, ER and OC are the continents.
+        example: WR
+        in: query
+        name: recordCode
+        required: false
+        schema:
+          enum:
+          - WR
+          - OR
+          - WJ
+          - AF
+          - AM
+          - AS
+          - ER
+          - OC
+          type: string
+      - description: LCM is the 50 m pool, SCM the 25 m pool.
+        example: LCM
+        in: query
+        name: pool
+        required: false
+        schema:
+          enum:
+          - LCM
+          - SCM
+          type: string
+      - description: F, M or X for the mixed relays.
+        example: F
+        in: query
+        name: gender
+        required: false
+        schema:
+          enum:
+          - F
+          - M
+          - X
+          type: string
+      - description: Most rows.
+        example: 200
+        in: query
+        name: pageSize
+        required: false
+        schema:
+          type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SwimmingRecords'
+          description: OK
+      summary: The current swimming records; holder, time, date and place.
+      x-rows: records
+servers:
+- url: https://api.worldaquatics.com/fina
