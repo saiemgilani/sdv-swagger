@@ -408,6 +408,11 @@ components:
       properties:
         encoding:
           type: string
+        fullNflSchedule:
+          properties:
+            nflSchedule:
+              type: array
+          type: object
         nflSchedule:
           properties:
             matchup:
@@ -1533,7 +1538,8 @@ paths:
   /{season}/export?TYPE=nflSchedule:
     get:
       description: 'The NFL schedule; kickoff, teams, scores, spreads and offence and defence ranks. sdv-py:
-        `mfl_nfl_schedule`.'
+        `mfl_nfl_schedule`. With W=ALL the answer is fullNflSchedule instead, whose nflSchedule is a list
+        of one such object per week. Scores do not change while a game is on.'
       operationId: NflSchedule
       parameters:
       - description: Season (YYYY).

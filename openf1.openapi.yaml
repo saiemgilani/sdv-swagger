@@ -104,10 +104,12 @@ components:
           gap_to_leader:
             type:
             - number
+            - string
             - 'null'
           interval:
             type:
             - number
+            - string
             - 'null'
           meeting_key:
             type: integer
@@ -123,21 +125,31 @@ components:
           driver_number:
             type: integer
           duration_sector_1:
-            type: number
+            type:
+            - number
+            - 'null'
           duration_sector_2:
-            type: number
+            type:
+            - number
+            - 'null'
           duration_sector_3:
-            type: number
+            type:
+            - number
+            - 'null'
           i1_speed:
             type:
             - integer
             - 'null'
           i2_speed:
-            type: integer
+            type:
+            - integer
+            - 'null'
           is_pit_out_lap:
             type: boolean
           lap_duration:
-            type: number
+            type:
+            - number
+            - 'null'
           lap_number:
             type: integer
           meeting_key:
@@ -159,7 +171,9 @@ components:
           session_key:
             type: integer
           st_speed:
-            type: integer
+            type:
+            - integer
+            - 'null'
         type: object
       type: array
     Location:
@@ -326,12 +340,14 @@ components:
           duration:
             type:
             - number
+            - array
             - 'null'
           gap_to_leader:
             type:
-            - integer
             - number
             - string
+            - array
+            - 'null'
           meeting_key:
             type: integer
           number_of_laps:
@@ -479,7 +495,9 @@ paths:
         name: session_key
         required: false
         schema:
-          type: integer
+          type:
+          - integer
+          - string
       - description: Car number.
         example: 4
         in: query
@@ -524,7 +542,9 @@ paths:
         name: session_key
         required: false
         schema:
-          type: integer
+          type:
+          - integer
+          - string
       - description: Car number.
         in: query
         name: driver_number
@@ -551,7 +571,9 @@ paths:
         name: session_key
         required: false
         schema:
-          type: integer
+          type:
+          - integer
+          - string
       - description: Team (McLaren).
         in: query
         name: team_name
@@ -578,13 +600,17 @@ paths:
         name: session_key
         required: false
         schema:
-          type: integer
+          type:
+          - integer
+          - string
       - description: Race weekend id, from Meetings; latest is the current or last one.
         in: query
         name: meeting_key
         required: false
         schema:
-          type: integer
+          type:
+          - integer
+          - string
       - description: Car number.
         in: query
         name: driver_number
@@ -612,7 +638,9 @@ paths:
         name: session_key
         required: false
         schema:
-          type: integer
+          type:
+          - integer
+          - string
       - description: Car number.
         example: 4
         in: query
@@ -654,7 +682,9 @@ paths:
         name: session_key
         required: false
         schema:
-          type: integer
+          type:
+          - integer
+          - string
       - description: Car number.
         example: 4
         in: query
@@ -689,7 +719,9 @@ paths:
         name: session_key
         required: false
         schema:
-          type: integer
+          type:
+          - integer
+          - string
       - description: Car number.
         example: 4
         in: query
@@ -739,7 +771,9 @@ paths:
         name: meeting_key
         required: false
         schema:
-          type: integer
+          type:
+          - integer
+          - string
       - description: Country in English (Singapore).
         in: query
         name: country_name
@@ -766,7 +800,9 @@ paths:
         name: session_key
         required: false
         schema:
-          type: integer
+          type:
+          - integer
+          - string
       - description: Car number of the driver who gained the place.
         in: query
         name: overtaking_driver_number
@@ -799,7 +835,9 @@ paths:
         name: session_key
         required: false
         schema:
-          type: integer
+          type:
+          - integer
+          - string
       - description: Car number.
         in: query
         name: driver_number
@@ -826,7 +864,9 @@ paths:
         name: session_key
         required: false
         schema:
-          type: integer
+          type:
+          - integer
+          - string
       - description: Car number.
         in: query
         name: driver_number
@@ -853,7 +893,9 @@ paths:
         name: session_key
         required: false
         schema:
-          type: integer
+          type:
+          - integer
+          - string
       - description: Car number.
         in: query
         name: driver_number
@@ -883,7 +925,9 @@ paths:
       x-rows: ''
   /session_result:
     get:
-      description: 'A session''s classification; position, laps, points, time and gap. sdv-py: `openf1_session_result`.'
+      description: 'A session''s classification; position, laps, points, time and gap. sdv-py: `openf1_session_result`.
+        In qualifying duration and gap_to_leader are lists of three, for Q1, Q2 and Q3; a lapped car''s
+        gap is text (+1 LAP).'
       operationId: SessionResult
       parameters:
       - description: Session id, from Sessions; latest is the current or last one.
@@ -892,13 +936,17 @@ paths:
         name: session_key
         required: false
         schema:
-          type: integer
+          type:
+          - integer
+          - string
       - description: Race weekend id, from Meetings; latest is the current or last one.
         in: query
         name: meeting_key
         required: false
         schema:
-          type: integer
+          type:
+          - integer
+          - string
       - description: Car number.
         in: query
         name: driver_number
@@ -931,7 +979,9 @@ paths:
         name: meeting_key
         required: false
         schema:
-          type: integer
+          type:
+          - integer
+          - string
       - description: Session id.
         in: query
         name: session_key
@@ -976,7 +1026,9 @@ paths:
         name: meeting_key
         required: false
         schema:
-          type: integer
+          type:
+          - integer
+          - string
       - description: Car number.
         in: query
         name: driver_number
@@ -1003,7 +1055,9 @@ paths:
         name: session_key
         required: false
         schema:
-          type: integer
+          type:
+          - integer
+          - string
       - description: Car number.
         in: query
         name: driver_number
@@ -1030,7 +1084,9 @@ paths:
         name: session_key
         required: false
         schema:
-          type: integer
+          type:
+          - integer
+          - string
       - description: Car number.
         in: query
         name: driver_number
@@ -1058,7 +1114,9 @@ paths:
         name: session_key
         required: false
         schema:
-          type: integer
+          type:
+          - integer
+          - string
       responses:
         '200':
           content:
