@@ -27,7 +27,8 @@ Coverage by provider:
   projections: `nba-stats-nba`, `nba-stats-wnba`, `nba-stats-gleague`, `nba-stats-summer`);
   `nba-live-cdn.openapi.yaml` (concrete CDN file-level URLs, `cdn.nba.com`/`cdn.wnba.com`);
   `nba-openapi.json` (data.nba.com), `pbpstats.json` (api.pbpstats.com),
-  `cbbd-openapi.json` (CBBD, `api.collegebasketballdata.com`).
+  `cbbd-openapi.json` (CBBD, `api.collegebasketballdata.com`); 29 international specs (`genius-livestats`, `atrium-embed`,
+  `fiba-*`, one per league site), listed in the README's *International basketball* table.
 - **Football** — `nfl_api_openapi.yaml` (NFL.com Shield), `cfbd-swagger.json` (CFBD, `api.collegefootballdata.com`),
   `247sports-recruit-database.openapi.yaml` (RDB, guest-JWT) + `247sports-site-pages.openapi.yaml`
   (247sports.com front-end page-JSON, auth-free, 35 routes),
